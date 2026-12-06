@@ -392,6 +392,80 @@ input:focus-visible,select:focus-visible{outline:none}
 @media(max-height:700px){.lgx-plate{margin-bottom:1.2rem}.lgx-h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.lgx-hx,.lgx-hero-in,#lgw .lg-card{animation:none}}
 html[data-tema=escuro] #lgw{filter:none}
+/* ═══ FALTOMETRO (visual) ═══ */
+.flx-hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:center;border-radius:18px;padding:1.3rem 1.5rem;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(700px 300px at 85% 10%,rgba(30,91,198,.9),rgba(30,91,198,0) 70%),radial-gradient(500px 300px at 0% 100%,rgba(192,57,43,.35),rgba(192,57,43,0) 70%),linear-gradient(135deg,#0A1F4A,#00348F);box-shadow:0 14px 40px rgba(10,31,74,.22)}
+.flx-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.04)}
+.flx-tt{display:flex;align-items:center;gap:12px}
+.flx-ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.flx-tt h1{font-size:28px;font-weight:800;margin:0;color:#fff!important;letter-spacing:-.3px}
+.flx-sub{font-size:12.5px;color:rgba(255,255,255,.7)}
+.flx-fil{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 1.1rem;position:relative;z-index:1}
+.flx-fil label{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:.15rem .55rem;font-size:15px;color:#9cc8ff}
+.flx-fil select{background:transparent;border:none;color:#fff;font-weight:700;font-size:13px;padding:.35rem 1.4rem .35rem .2rem;cursor:pointer;width:auto;min-width:0}
+.flx-fil select option{color:#1d2735}
+.flx-pdf{display:flex;align-items:center;gap:6px;background:#fff;color:#00348F;border:none;border-radius:10px;padding:.45rem .9rem;font-weight:800;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.flx-pdf:hover{transform:translateY(-1px)}
+.flx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.flx-k{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:.6rem .75rem}
+.flx-k b{display:block;font-size:22px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flx-k span{font-size:11.5px;color:rgba(255,255,255,.68)}
+.flx-k.lk{cursor:pointer;transition:background .15s}.flx-k.lk:hover{background:rgba(255,255,255,.16)}
+.flx-gw{text-align:center;position:relative;z-index:1}
+.flx-gauge{width:220px;height:auto;display:block;margin:0 auto}
+.flx-gv{font-size:34px;font-weight:800;margin-top:-4px;letter-spacing:-.5px;line-height:1.1}
+.flx-gl{font-size:12px;color:rgba(255,255,255,.7)}
+.flx-dif{display:inline-flex;align-items:center;gap:4px;margin-top:.45rem;font-size:12px;font-weight:700;border-radius:20px;padding:.2rem .6rem;background:rgba(255,255,255,.12)}
+.flx-dif.up{background:rgba(231,76,60,.3);color:#ffd2cc}.flx-dif.dn{background:rgba(46,204,113,.25);color:#c9f5d9}
+.flx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.flx-card{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:.9rem 1rem .8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;box-shadow:0 1px 3px rgba(10,31,74,.05)}
+.flx-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.flx-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,31,74,.12)}
+.flx-ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flx-tn{font-weight:800;color:var(--c);font-size:14px;letter-spacing:.3px}
+.flx-pos{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#5b4a00;background:color-mix(in srgb,var(--s) 22%,#fff);border-radius:20px;padding:.15rem .55rem}
+.flx-pos i{color:var(--s);font-size:14px}
+.flx-cb{display:flex;align-items:center;gap:14px;margin-top:.55rem}
+.flx-rw{position:relative;width:76px;height:76px;flex-shrink:0}
+.flx-ring{width:76px;height:76px}
+.flx-rv{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:14px;color:#1d2735}
+.flx-cs{font-size:12.5px;color:#5f6b7a;line-height:1.55}.flx-cs b{color:#1d2735;font-size:14px}
+.flx-ac{font-size:11.5px;color:#8a94a0}
+.flx-sw{display:flex;align-items:flex-end;gap:8px;margin-top:.35rem}
+.flx-spk{width:100%;height:38px}
+.flx-sw span{font-size:10px;color:#b0b8c1;white-space:nowrap}
+.flx-ver{font-size:11.5px;font-weight:700;color:var(--c);margin-top:.2rem;opacity:0;transition:opacity .15s}
+.flx-card:hover .flx-ver{opacity:1}
+.flx-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.fal-tab td.flx-lk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.fal-tab td.flx-lk:hover{background:#fdecea!important}
+/* podio com brilho */
+.fal-blk{position:relative;overflow:hidden}
+.fal-blk::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:flxSh 4.5s ease-in-out infinite}
+@keyframes flxSh{0%,60%{left:-60%}100%{left:130%}}
+.fal-star{animation:flxSt 3s ease-in-out infinite}
+@keyframes flxSt{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+/* detalhe */
+.flx-mdl{overflow:hidden}
+.flx-mh{display:flex;align-items:flex-start;justify-content:space-between;padding:1.1rem 1.35rem;color:#fff;background:linear-gradient(135deg,var(--c),#0A1F4A)}
+.flx-mk{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.75)}
+.flx-mt{font-size:24px;font-weight:800;margin-top:2px}.flx-mt span{font-size:15px;font-weight:600;color:rgba(255,255,255,.75);margin-left:6px}
+.flx-mks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.flx-mks div{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:12px;padding:.6rem .8rem}
+.flx-mks b{display:block;font-size:22px;font-weight:800;color:#1d2735}.flx-mks span{font-size:11.5px;color:#8a94a0}
+.flx-tw{max-height:52vh;overflow:auto;border:1px solid #eef1f5;border-radius:10px}
+.flx-dt td{vertical-align:middle}
+.flx-n{color:#9aa3ad;font-weight:700}
+.flx-nm{font-weight:800;color:#1d2735}.flx-fn{font-size:11.5px;color:#8a94a0}
+.flx-bar{display:inline-block;width:70px;height:7px;background:#eef1f5;border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.flx-bar i{display:block;height:100%;border-radius:4px}
+.flx-q{font-size:16px;color:#c0392b;vertical-align:middle}
+.flx-ds{white-space:normal!important;max-width:420px}
+.flx-chip{display:inline-block;background:#fdecea;color:#a93226;border-radius:6px;padding:.08rem .4rem;font-size:11.5px;font-weight:700;margin:1px 2px}
+.flx-chip small{font-weight:500;color:#c0392b;opacity:.75}
+.flx-tp{font-size:11.5px;color:#5f6b7a;white-space:nowrap}
+@media(max-width:1100px){.flx-hero{grid-template-columns:1fr}.flx-cards{grid-template-columns:1fr}.flx-kpis,.flx-mks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fal-blk::after,.fal-star{animation:none}}
 #adv-print-area{display:none}
 @media print{
   html.adv-printing,html.adv-printing body{background:#fff!important;filter:none!important;min-height:0!important}
@@ -9740,48 +9814,6 @@ function falPodio(tit,sub,rk,vazio){
 }
 function falSet(k,v){if(k==="ano"){falAno=v;falMes=null;}else if(k==="mes")falMes=v;else if(k==="ver")falVer=v;else if(k==="ft")falFt=v;rFal();}
 function falFtNome(ft){if(!ft)return "Todas as faltas";var f=fTipos().find(function(x){return x.id===ft;});return f?f.nome:"Todas as faltas";}
-function rFal(){
-  var ano=falAnoSel(),ms=falMesSel(),mi=+ms-1,C=falCalc(ano),cm=curMes();
-  var ateAcu=falAteAcu(ano,mi);
-  var rkM=falRankMes(C,mi),rkA=falRankAcu(C,ateAcu);
-  var lbAcu="Jan"+(ateAcu>0?" a "+MOS[ateAcu]:"")+"/"+ano;
-  var pods="<div class='ux-g2'>"
-    +falPodio("Pódio do mês - "+MOSL[mi]+"/"+ano,"turno com menor % de faltas no mês (faltas ÷ colaboradores CLT)",rkM,ano+"-"+ms>cm?"Mês ainda não chegou.":"Nenhuma falta de CLT lançada em "+MOSL[mi]+"/"+ano+(ano+"-"+ms===cm?" até agora":"")+".")
-    +falPodio("Pódio acumulado - "+lbAcu,"média ponderada: soma das faltas ÷ soma dos colaboradores de cada mês",rkA,"Sem dados no período.")
-    +"</div>";
-  var meses=falVer==="ano"?[0,1,2,3,4,5,6,7,8,9,10,11]:[mi];
-  function stIc(j,t){return C.star[j][t]?" <i class='ti ti-star-filled' style='color:#E6A817' title='Menor % de faltas do mês'></i>":"";}
-  var h1="<tr><th rowspan='2' class='fal-tl'>Turno</th>"+meses.map(function(j){return "<th colspan='3' class='c fal-mg'>"+MOSL[j]+"</th>";}).join("")+"<th colspan='3' class='c fal-mg fal-ac'>Acumulado "+lbAcu+"</th></tr>";
-  var h2="<tr>"+meses.map(function(){return "<th class='c fal-mg'>Faltas</th><th class='c'>Colab.</th><th class='c'>%</th>";}).join("")+"<th class='c fal-mg fal-ac'>Faltas</th><th class='c fal-ac'>Colab. (média)</th><th class='c fal-ac'>%</th></tr>";
-  var tf=[0,0,0,0,0,0,0,0,0,0,0,0],tn=[0,0,0,0,0,0,0,0,0,0,0,0];
-  var body=C.rows.map(function(r){
-    var a=falAcu(r,ateAcu);
-    meses.forEach(function(j){tf[j]+=r.f[j];tn[j]+=r.n[j];});
-    return "<tr><td class='fal-tl'>"+esc(r.t)+"</td>"
-      +meses.map(function(j){var fut=ano+"-"+String(j+1).padStart(2,"0")>cm,p=falPct(r.f[j],r.n[j]);
-        if(fut)return "<td class='c fal-mg z'>—</td><td class='c z'>—</td><td class='c z'>—</td>";
-        return "<td class='c fal-mg"+(r.f[j]?" fal-f":" z")+"'>"+r.f[j]+"</td><td class='c'>"+r.n[j]+"</td><td class='c fal-p"+(C.star[j][r.t]?" fal-best":"")+"'>"+falFmtP(p)+stIc(j,r.t)+"</td>";}).join("")
-      +"<td class='c fal-mg fal-ac"+(a.f?" fal-f":"")+"'>"+a.f+"</td><td class='c fal-ac'>"+(Math.round(a.med*10)/10).toLocaleString("pt-BR")+"</td><td class='c fal-ac fal-p'>"+falFmtP(a.p)+"</td></tr>";
-  }).join("");
-  var aT={f:0,n:0},mesesComN=0;
-  for(var i=0;i<=ateAcu;i++){var nn=0;C.rows.forEach(function(r){aT.f+=r.f[i];aT.n+=r.n[i];nn+=r.n[i];});if(nn)mesesComN++;}
-  var foot="<tr><td class='fal-tl'>Total 1º, 2º e 3º turno</td>"+meses.map(function(j){var fut=ano+"-"+String(j+1).padStart(2,"0")>cm;
-      return fut?"<td class='c fal-mg'>—</td><td class='c'>—</td><td class='c'>—</td>":"<td class='c fal-mg'>"+tf[j]+"</td><td class='c'>"+tn[j]+"</td><td class='c'>"+falFmtP(falPct(tf[j],tn[j]))+"</td>";}).join("")
-    +"<td class='c fal-mg'>"+aT.f+"</td><td class='c'>"+(mesesComN?(Math.round(aT.n/mesesComN*10)/10).toLocaleString("pt-BR"):"0")+"</td><td class='c'>"+falFmtP(falPct(aT.f,aT.n))+"</td></tr>";
-  var tab="<div class='fal-wrap'><table class='ux-tab fal-tab'><thead>"+h1+h2+"</thead><tbody>"+body+"</tbody><tfoot>"+foot+"</tfoot></table></div>";
-  var ftOpts="<option value=''>Todas as faltas</option>"+fTipos().map(function(f){return "<option value='"+esc(f.id)+"'"+(f.id===falFt?" selected":"")+">"+esc(f.nome)+"</option>";}).join("");
-  document.getElementById("p-faltometro").innerHTML=
-    "<div class='pg-hd'><div><h1 class='h1'>Faltômetro</h1><div class='sub'>Faltas do 1º, 2º e 3º turno &middot; só colaboradores CLT &middot; menor % de faltas ganha a estrela</div></div>"
-    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"
-    +"<div class='mes-fil'><i class='ti ti-filter'></i><select onchange=\"falSet('ft',this.value)\">"+ftOpts+"</select></div>"
-    +"<div class='mes-fil'><i class='ti ti-calendar'></i><select onchange=\"falSet('mes',this.value)\">"+MOSL.map(function(m,i){var v=String(i+1).padStart(2,"0");return "<option value='"+v+"'"+(v===ms?" selected":"")+">"+m+"</option>";}).join("")+"</select>"
-    +"<select onchange=\"falSet('ano',this.value)\">"+falAnos().map(function(a){return "<option value='"+a+"'"+(a===ano?" selected":"")+">"+a+"</option>";}).join("")+"</select></div>"
-    +"<button class='btnp btn-ic' onclick='falPdfModal()'><i class='ti ti-printer'></i>Imprimir PDF</button></div></div>"
-    +pods
-    +uxCard("Faltas por turno - "+ano,"faltas, colaboradores CLT e % (faltas ÷ colaboradores) &middot; <i class='ti ti-star-filled' style='color:#E6A817'></i> menor % do mês","#c0392b","ti-table",
-      tab+"<div class='hint'>Ex.: 10 faltas em um turno de 100 colaboradores = 10%; 10 faltas em um turno de 20 colaboradores = 50%. Turno: Matutino = 1º, Vespertino = 2º, Noturno = 3º (campo Horário do cadastro) ou o turno da categoria. Comercial e sem turno ficam fora.</div>",
-      "<div class='seg'><button class='seg-b"+(falVer==="ano"?" on":"")+"' onclick=\"falSet('ver','ano')\"><i class='ti ti-calendar-month'></i>Janeiro a Dezembro</button><button class='seg-b"+(falVer==="mes"?" on":"")+"' onclick=\"falSet('ver','mes')\"><i class='ti ti-calendar-event'></i>Só "+MOSL[mi]+"</button></div>");
-}
 // ── Impressao ──
 var falPdfTipo="mes";
 function falPdfModal(){
@@ -10744,6 +10776,261 @@ function indXLSX(){
   gira();
   loop();
 })();
+// ── Faltometro: visual novo (painel, cards por turno, grafico, mapa de calor) e detalhe das faltas ──
+var falChart=null;
+var FAL_TCOR={"1º TURNO":"#1E5BC6","2º TURNO":"#0e7c86","3º TURNO":"#7b3fa0"};
+// lancamentos de falta por turno e mes (mesmos filtros do falCalc)
+function falOcs(ano,ft){
+  if(ft===undefined)ft=falFt;
+  var ocV=ocVisF(),mp={},R={};
+  FAL_TURNOS.forEach(function(t){R[t]=[[],[],[],[],[],[],[],[],[],[],[],[]];});
+  DB.emp.forEach(function(e){mp[e.id]=e;});
+  DB.oc.forEach(function(o){
+    if(o.tipo!=="falta"||!o.data||o.data.slice(0,4)!==ano||!ocV(o))return;
+    if(ft&&(o.ftipo||"")!==ft)return;
+    var e=mp[o.eid];if(!falClt(e))return;
+    var t=falTurno(e);if(t)R[t][+o.data.slice(5,7)-1].push(o);
+  });
+  return R;
+}
+function falHeat(p){
+  if(p===null||p===undefined)return "";
+  var k=Math.min(p/40,1),h=Math.round(140-140*k);
+  return "background:hsl("+h+",72%,"+(94-k*6)+"%);color:hsl("+h+",65%,"+(28-k*4)+"%)";
+}
+function falGauge(p){
+  var max=50,v=p===null?0:Math.min(p,max),a=Math.PI*(1-v/max),cx=110,cy=104,r=82;
+  var x=cx+r*Math.cos(a),y=cy-r*Math.sin(a),lg=v/max>.5?1:0;
+  var arc="M"+(cx-r)+" "+cy+" A"+r+" "+r+" 0 0 1 "+(cx+r)+" "+cy;
+  var val=v>0?"M"+(cx-r)+" "+cy+" A"+r+" "+r+" 0 "+(lg?0:0)+" 1 "+x.toFixed(1)+" "+y.toFixed(1):"";
+  var nx=cx+(r-18)*Math.cos(a),ny=cy-(r-18)*Math.sin(a);
+  return "<svg viewBox='0 0 220 124' class='flx-gauge'><defs><linearGradient id='flxg' x1='0' x2='1'><stop offset='0' stop-color='#2ecc71'/><stop offset='.45' stop-color='#f1c40f'/><stop offset='1' stop-color='#e74c3c'/></linearGradient></defs>"
+    +"<path d='"+arc+"' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='16' stroke-linecap='round'/>"
+    +(val?"<path d='"+val+"' fill='none' stroke='url(#flxg)' stroke-width='16' stroke-linecap='round'/>":"")
+    +"<line x1='"+cx+"' y1='"+cy+"' x2='"+nx.toFixed(1)+"' y2='"+ny.toFixed(1)+"' stroke='#fff' stroke-width='3.5' stroke-linecap='round'/><circle cx='"+cx+"' cy='"+cy+"' r='7' fill='#fff'/>"
+    +"<text x='"+(cx-r)+"' y='"+(cy+18)+"' fill='rgba(255,255,255,.5)' font-size='10' text-anchor='middle'>0%</text><text x='"+(cx+r)+"' y='"+(cy+18)+"' fill='rgba(255,255,255,.5)' font-size='10' text-anchor='middle'>"+max+"%+</text></svg>";
+}
+function falSpark(vals,cor,mx){
+  var w=160,h=38,pts=[];
+  vals.forEach(function(v,i){if(v!==null)pts.push([i*(w/11),h-4-(mx?v/mx:0)*(h-8)]);});
+  if(pts.length<2)return "<svg viewBox='0 0 "+w+" "+h+"' class='flx-spk'></svg>";
+  var d=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+  var ar=d+" L"+pts[pts.length-1][0].toFixed(1)+" "+h+" L"+pts[0][0].toFixed(1)+" "+h+" Z",lp=pts[pts.length-1];
+  return "<svg viewBox='0 0 "+w+" "+h+"' class='flx-spk' preserveAspectRatio='none'><path d='"+ar+"' fill='"+cor+"' opacity='.12'/><path d='"+d+"' fill='none' stroke='"+cor+"' stroke-width='2.2' stroke-linejoin='round'/><circle cx='"+lp[0].toFixed(1)+"' cy='"+lp[1].toFixed(1)+"' r='3.2' fill='"+cor+"'/></svg>";
+}
+function falRing(p,cor){
+  var r=30,c=2*Math.PI*r,k=p===null?0:Math.min(p/50,1);
+  return "<svg viewBox='0 0 76 76' class='flx-ring'><circle cx='38' cy='38' r='"+r+"' fill='none' stroke='#eef1f5' stroke-width='8'/>"
+    +"<circle cx='38' cy='38' r='"+r+"' fill='none' stroke='"+cor+"' stroke-width='8' stroke-linecap='round' stroke-dasharray='"+(c*k).toFixed(1)+" "+c.toFixed(1)+"' transform='rotate(-90 38 38)'/></svg>";
+}
+function rFal(){
+  var ano=falAnoSel(),ms=falMesSel(),mi=+ms-1,C=falCalc(ano),cm=curMes(),fut=ano+"-"+ms>cm;
+  var ateAcu=falAteAcu(ano,mi),rkM=falRankMes(C,mi),rkA=falRankAcu(C,ateAcu);
+  var lbAcu="Jan"+(ateAcu>0?" a "+MOS[ateAcu]:"")+"/"+ano;
+  function tot(j){var f=0,n=0;C.rows.forEach(function(r){f+=r.f[j];n+=r.n[j];});return {f:f,n:n,p:falPct(f,n)};}
+  var TM=tot(mi),TP=mi>0?tot(mi-1):null,aT={f:0,n:0};
+  for(var i=0;i<=ateAcu;i++){var q=tot(i);aT.f+=q.f;aT.n+=q.n;}
+  var dif=TP&&TP.p!==null&&TM.p!==null?TM.p-TP.p:null;
+  var ftOpts="<option value=''>Todas as faltas</option>"+fTipos().map(function(f){return "<option value='"+esc(f.id)+"'"+(f.id===falFt?" selected":"")+">"+esc(f.nome)+"</option>";}).join("");
+  // painel
+  var hero="<div class='flx-hero'>"
+    +"<div class='flx-hl'><div class='flx-tt'><span class='flx-ic'><i class='ti ti-gauge'></i></span><div><h1>Faltômetro</h1><div class='flx-sub'>1º, 2º e 3º turno &middot; colaboradores CLT &middot; menor % de faltas ganha a estrela</div></div></div>"
+    +"<div class='flx-fil'>"
+    +"<label><i class='ti ti-filter'></i><select onchange=\"falSet('ft',this.value)\">"+ftOpts+"</select></label>"
+    +"<label><i class='ti ti-calendar'></i><select onchange=\"falSet('mes',this.value)\">"+MOSL.map(function(m,i){var v=String(i+1).padStart(2,"0");return "<option value='"+v+"'"+(v===ms?" selected":"")+">"+m+"</option>";}).join("")+"</select>"
+    +"<select onchange=\"falSet('ano',this.value)\">"+falAnos().map(function(a){return "<option value='"+a+"'"+(a===ano?" selected":"")+">"+a+"</option>";}).join("")+"</select></label>"
+    +"<button class='flx-pdf' onclick='falPdfModal()'><i class='ti ti-printer'></i>Imprimir PDF</button></div>"
+    +"<div class='flx-kpis'>"
+    +"<div class='flx-k lk' onclick='falDet(null,"+mi+")' title='Ver as faltas do mês'><b>"+(fut?"—":TM.f)+"</b><span>faltas em "+MOSL[mi]+"</span></div>"
+    +"<div class='flx-k'><b>"+(fut?"—":TM.n)+"</b><span>colaboradores CLT</span></div>"
+    +"<div class='flx-k'><b>"+(rkM[0]?esc(rkM[0].t):"—")+"</b><span>melhor turno do mês</span></div>"
+    +"<div class='flx-k lk' onclick='falDet(null,-1)' title='Ver as faltas do ano'><b>"+falFmtP(falPct(aT.f,aT.n))+"</b><span>acumulado "+lbAcu+"</span></div>"
+    +"</div></div>"
+    +"<div class='flx-gw'>"+falGauge(fut?null:TM.p)+"<div class='flx-gv'>"+(fut?"—":falFmtP(TM.p))+"</div><div class='flx-gl'>de faltas em "+MOSL[mi]+"</div>"
+    +(dif!==null?"<div class='flx-dif "+(dif>0?"up":dif<0?"dn":"")+"'><i class='ti ti-trending-"+(dif>0?"up":dif<0?"down":"flat")+"'></i>"+(dif>0?"+":"")+dif.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" p.p. vs "+MOSL[mi-1]+"</div>":"")+"</div>"
+    +"</div>";
+  // cards por turno
+  var mxS=0;C.rows.forEach(function(r){for(var j=0;j<12;j++){var p=falPct(r.f[j],r.n[j]);if(p!==null&&ano+"-"+String(j+1).padStart(2,"0")<=cm&&p>mxS)mxS=p;}});
+  var cards="<div class='flx-cards'>"+C.rows.map(function(r){
+    var cor=FAL_TCOR[r.t]||"#1E5BC6",p=fut?null:falPct(r.f[mi],r.n[mi]),a=falAcu(r,ateAcu),pos=rkM.findIndex(function(x){return x.t===r.t;});
+    var sp=r.f.map(function(f,j){return ano+"-"+String(j+1).padStart(2,"0")>cm?null:falPct(f,r.n[j]);});
+    var st=pos>=0&&pos<3?FAL_STAR[pos]:null;
+    return "<div class='flx-card' style='--c:"+cor+"' onclick=\"falDet('"+r.t+"',"+mi+")\" title='Ver as faltas do "+r.t.toLowerCase()+" em "+MOSL[mi]+"'>"
+      +"<div class='flx-ch'><span class='flx-tn'>"+r.t+"</span>"+(st?"<span class='flx-pos' style='--s:"+st.c+"'><i class='ti ti-star-filled'></i>"+(pos+1)+"º no mês</span>":"")+"</div>"
+      +"<div class='flx-cb'><div class='flx-rw'>"+falRing(p,cor)+"<div class='flx-rv'>"+falFmtP(p)+"</div></div>"
+      +"<div class='flx-cs'><div><b>"+(fut?"—":r.f[mi])+"</b> falta"+(r.f[mi]!==1?"s":"")+"</div><div><b>"+(fut?"—":r.n[mi])+"</b> colaboradores</div><div class='flx-ac'>Acumulado: <b>"+falFmtP(a.p)+"</b> &middot; "+a.f+" faltas</div></div></div>"
+      +"<div class='flx-sw'>"+falSpark(sp,cor,mxS)+"<span>Jan – Dez</span></div>"
+      +"<div class='flx-ver'>Ver faltas <i class='ti ti-arrow-right'></i></div></div>";
+  }).join("")+"</div>";
+  var pods="<div class='ux-g2'>"
+    +falPodio("Pódio do mês - "+MOSL[mi]+"/"+ano,"turno com menor % de faltas no mês (faltas ÷ colaboradores CLT)",rkM,fut?"Mês ainda não chegou.":"Nenhuma falta de CLT lançada em "+MOSL[mi]+"/"+ano+(ano+"-"+ms===cm?" até agora":"")+".")
+    +falPodio("Pódio acumulado - "+lbAcu,"média ponderada: soma das faltas ÷ soma dos colaboradores de cada mês",rkA,"Sem dados no período.")
+    +"</div>";
+  var graf=uxCard("Evolução do % de faltas - "+ano,"% de faltas por turno em cada mês (faltas ÷ colaboradores CLT)","#1E5BC6","ti-chart-line","<div style='height:270px;position:relative'><canvas id='ch-fal'></canvas></div>","","margin-bottom:12px");
+  // tabela com mapa de calor
+  var meses=falVer==="ano"?[0,1,2,3,4,5,6,7,8,9,10,11]:[mi];
+  function stIc(j,t){return C.star[j][t]?" <i class='ti ti-star-filled' style='color:#E6A817' title='Menor % de faltas do mês'></i>":"";}
+  var h1="<tr><th rowspan='2' class='fal-tl'>Turno</th>"+meses.map(function(j){return "<th colspan='3' class='c fal-mg'>"+MOSL[j]+"</th>";}).join("")+"<th colspan='3' class='c fal-mg fal-ac'>Acumulado "+lbAcu+"</th></tr>";
+  var h2="<tr>"+meses.map(function(){return "<th class='c fal-mg'>Faltas</th><th class='c'>Colab.</th><th class='c'>%</th>";}).join("")+"<th class='c fal-mg fal-ac'>Faltas</th><th class='c fal-ac'>Colab. (média)</th><th class='c fal-ac'>%</th></tr>";
+  var tf=[0,0,0,0,0,0,0,0,0,0,0,0],tn=[0,0,0,0,0,0,0,0,0,0,0,0];
+  var body=C.rows.map(function(r){
+    var a=falAcu(r,ateAcu);
+    meses.forEach(function(j){tf[j]+=r.f[j];tn[j]+=r.n[j];});
+    return "<tr><td class='fal-tl'><span class='flx-dot' style='background:"+(FAL_TCOR[r.t]||"#1E5BC6")+"'></span>"+esc(r.t)+"</td>"
+      +meses.map(function(j){var fu=ano+"-"+String(j+1).padStart(2,"0")>cm,p=falPct(r.f[j],r.n[j]);
+        if(fu)return "<td class='c fal-mg z'>—</td><td class='c z'>—</td><td class='c z'>—</td>";
+        return "<td class='c fal-mg"+(r.f[j]?" fal-f flx-lk' onclick=\"falDet('"+r.t+"',"+j+")\" title='Ver as faltas'":" z'")+">"+r.f[j]+"</td><td class='c'>"+r.n[j]+"</td><td class='c fal-p"+(C.star[j][r.t]?" fal-best":"")+"' style='"+(C.star[j][r.t]?"":falHeat(p))+"'>"+falFmtP(p)+stIc(j,r.t)+"</td>";}).join("")
+      +"<td class='c fal-mg fal-ac"+(a.f?" fal-f flx-lk' onclick=\"falDet('"+r.t+"',-1)\" title='Ver as faltas do período'":"'")+">"+a.f+"</td><td class='c fal-ac'>"+(Math.round(a.med*10)/10).toLocaleString("pt-BR")+"</td><td class='c fal-ac fal-p'>"+falFmtP(a.p)+"</td></tr>";
+  }).join("");
+  var mesesComN=0;for(var k=0;k<=ateAcu;k++){if(C.rows.some(function(r){return r.n[k];}))mesesComN++;}
+  var foot="<tr><td class='fal-tl'>Total 1º, 2º e 3º turno</td>"+meses.map(function(j){var fu=ano+"-"+String(j+1).padStart(2,"0")>cm;
+      return fu?"<td class='c fal-mg'>—</td><td class='c'>—</td><td class='c'>—</td>":"<td class='c fal-mg"+(tf[j]?" flx-lk' onclick='falDet(null,"+j+")' title='Ver as faltas do mês'":"'")+">"+tf[j]+"</td><td class='c'>"+tn[j]+"</td><td class='c'>"+falFmtP(falPct(tf[j],tn[j]))+"</td>";}).join("")
+    +"<td class='c fal-mg"+(aT.f?" flx-lk' onclick='falDet(null,-1)' title='Ver as faltas do período'":"'")+">"+aT.f+"</td><td class='c'>"+(mesesComN?(Math.round(aT.n/mesesComN*10)/10).toLocaleString("pt-BR"):"0")+"</td><td class='c'>"+falFmtP(falPct(aT.f,aT.n))+"</td></tr>";
+  var tab="<div class='fal-wrap'><table class='ux-tab fal-tab'><thead>"+h1+h2+"</thead><tbody>"+body+"</tbody><tfoot>"+foot+"</tfoot></table></div>";
+  document.getElementById("p-faltometro").innerHTML=hero+cards+pods+graf
+    +uxCard("Faltas por turno - "+ano,"clique no número de faltas para ver quem faltou e imprimir &middot; cor do %: verde = poucas faltas, vermelho = muitas &middot; <i class='ti ti-star-filled' style='color:#E6A817'></i> menor % do mês","#c0392b","ti-table",
+      tab+"<div class='hint'>Ex.: 10 faltas em um turno de 100 colaboradores = 10%; 10 faltas em um turno de 20 colaboradores = 50%. Turno: Matutino = 1º, Vespertino = 2º, Noturno = 3º (campo Horário do cadastro) ou o turno da categoria. Comercial e sem turno ficam fora.</div>",
+      "<div class='seg'><button class='seg-b"+(falVer==="ano"?" on":"")+"' onclick=\"falSet('ver','ano')\"><i class='ti ti-calendar-month'></i>Janeiro a Dezembro</button><button class='seg-b"+(falVer==="mes"?" on":"")+"' onclick=\"falSet('ver','mes')\"><i class='ti ti-calendar-event'></i>Só "+MOSL[mi]+"</button></div>");
+  falGrafico(C,ano);
+}
+function falGrafico(C,ano){
+  if(falChart){try{falChart.destroy();}catch(e){}falChart=null;}
+  var cv=document.getElementById("ch-fal");if(!cv||typeof Chart==="undefined")return;
+  var cm=curMes();
+  function serie(f,n){return f.map(function(x,j){return ano+"-"+String(j+1).padStart(2,"0")>cm?null:(n[j]?+(x/n[j]*100).toFixed(1):null);});}
+  var tf=[],tn=[];for(var j=0;j<12;j++){var a=0,b=0;C.rows.forEach(function(r){a+=r.f[j];b+=r.n[j];});tf.push(a);tn.push(b);}
+  var ds=C.rows.map(function(r){var c=FAL_TCOR[r.t]||"#1E5BC6";return {label:r.t,data:serie(r.f,r.n),borderColor:c,backgroundColor:c,borderWidth:2.6,tension:.3,pointRadius:4,pointHoverRadius:6,pointBackgroundColor:"#fff",pointBorderWidth:2.2,spanGaps:true};});
+  ds.push({label:"Total",data:serie(tf,tn),borderColor:"#c0392b",backgroundColor:"rgba(192,57,43,.08)",borderDash:[6,5],borderWidth:2,tension:.3,pointRadius:0,fill:"origin",spanGaps:true});
+  falChart=new Chart(cv,{type:"line",data:{labels:MOS,datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"top",align:"end",labels:{usePointStyle:true,boxWidth:8,font:{size:12,weight:600}}},datalabels:{display:false},
+        tooltip:{callbacks:{label:function(c){return c.dataset.label+": "+(c.raw===null?"—":c.raw.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%");}}}},
+      scales:{x:{grid:{display:false}},y:{beginAtZero:true,grace:"10%",ticks:{callback:function(v){return v+"%";}},grid:{color:"#eef1f5"}}}}});
+}
+// ── Detalhe das faltas (turno ou todos; mes ou acumulado) ──
+var falDetEst=null;
+function falDetDados(turno,mi){
+  var ano=falAnoSel(),O=falOcs(ano),cm=curMes(),ate=mi<0?falAteAcu(ano,+falMesSel()-1):mi,de=mi<0?0:mi;
+  var C=falCalc(ano),ocs=[],nCol=0,nk=0;
+  (turno?[turno]:FAL_TURNOS).forEach(function(t){for(var j=de;j<=ate;j++)ocs=ocs.concat(O[t][j]);});
+  if(mi>=0){C.rows.forEach(function(r){if(!turno||r.t===turno)nCol+=r.n[mi];});}
+  else{for(var j=0;j<=ate;j++){var s=0;C.rows.forEach(function(r){if(!turno||r.t===turno)s+=r.n[j];});if(s){nCol+=s;nk++;}}}
+  var mp={},G={};DB.emp.forEach(function(e){mp[e.id]=e;});
+  ocs.forEach(function(o){var g=G[o.eid];if(!g){var e=mp[o.eid];g=G[o.eid]={e:e,t:falTurno(e),l:[]};}g.l.push(o);});
+  var L=Object.keys(G).map(function(k){var g=G[k];g.l.sort(function(a,b){return a.data.localeCompare(b.data);});return g;})
+    .sort(function(a,b){return b.l.length-a.l.length||a.e.nome.localeCompare(b.e.nome);});
+  var per=mi<0?"Jan"+(ate>0?" a "+MOS[ate]:"")+"/"+ano:MOSL[mi]+"/"+ano;
+  var tipos={};ocs.forEach(function(o){var f=ftInfo(o.ftipo),n=f?f.nome:"Falta";tipos[n]=(tipos[n]||0)+1;});
+  return {ano:ano,turno:turno,mi:mi,per:per,ocs:ocs,L:L,nFal:ocs.length,nCol:mi<0?(nk?nCol/nk:0):nCol,pct:falPct(ocs.length,mi<0?nCol:nCol),tipos:tipos,ft:falFt};
+}
+function falDet(turno,mi){
+  var D=falDetDados(turno,mi);falDetEst={turno:turno,mi:mi};
+  var cor=turno?(FAL_TCOR[turno]||"#1E5BC6"):"#c0392b",mx=D.L.length?D.L[0].l.length:1;
+  var rows=D.L.map(function(g,i){
+    var e=g.e,ds=g.l.map(function(o){return "<span class='flx-chip' title='"+esc((ftInfo(o.ftipo)||{nome:"Falta"}).nome+(o.obs?" - "+o.obs:""))+"'>"+fmtD(o.data).slice(0,5)+" <small>"+DSEM[new Date(o.data+"T12:00:00").getDay()]+"</small></span>";}).join("");
+    var tp={};g.l.forEach(function(o){var f=ftInfo(o.ftipo),n=f?f.nome:"Falta";tp[n]=(tp[n]||0)+1;});
+    return "<tr><td class='c flx-n'>"+(i+1)+"</td><td><div class='flx-nm'>"+esc(e.nome)+"</div><div class='flx-fn'>"+esc(e.func||"")+(turno?"":" &middot; "+esc(g.t||""))+"</div></td>"
+      +"<td class='c'><div class='flx-bar'><i style='width:"+(g.l.length/mx*100)+"%;background:"+cor+"'></i></div><b class='flx-q'>"+g.l.length+"</b></td>"
+      +"<td class='flx-ds'>"+ds+"</td><td class='flx-tp'>"+Object.keys(tp).map(function(k){return esc(k)+(tp[k]>1?" ("+tp[k]+")":"");}).join("<br>")+"</td></tr>";
+  }).join("");
+  pcFechar("md-faldet");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-faldet";div.style.zIndex="9500";
+  div.innerHTML="<div class='mdl flx-mdl' role='dialog' aria-modal='true' style='width:980px'>"
+    +"<div class='flx-mh' style='--c:"+cor+"'><div><div class='flx-mk'><i class='ti ti-user-exclamation'></i>Faltas &middot; "+esc(falFtNome(D.ft))+"</div>"
+    +"<div class='flx-mt'>"+(turno?esc(turno):"1º, 2º e 3º turno")+" <span>"+D.per+"</span></div></div>"
+    +"<button class='mdl-x' onclick=\"pcFechar('md-faldet')\" style='color:#fff'><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd'>"
+    +"<div class='flx-mks'>"
+    +"<div><b>"+D.nFal+"</b><span>faltas</span></div>"
+    +"<div><b>"+D.L.length+"</b><span>colaboradores com falta</span></div>"
+    +"<div><b>"+(Math.round(D.nCol*10)/10).toLocaleString("pt-BR")+"</b><span>colaboradores "+(D.mi<0?"(média)":"no turno")+"</span></div>"
+    +"<div><b>"+falFmtP(D.pct)+"</b><span>% de faltas</span></div></div>"
+    +(D.L.length?"<div class='flx-tw'><table class='ux-tab flx-dt'><thead><tr><th class='c'>#</th><th>Colaborador</th><th class='c' style='width:130px'>Faltas</th><th>Datas</th><th>Tipo</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+      :"<div class='empty'><i class='ti ti-mood-happy'></i>Nenhuma falta no período.</div>")
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-faldet')\">Fechar</button>"+(D.L.length?"<button class='btnp btn-ic' onclick='falDetPDF()'><i class='ti ti-printer'></i>Imprimir PDF</button>":"")+"</div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-faldet");});
+}
+function falDetPDF(){
+  if(!(window.jspdf&&window.jspdf.jsPDF)){alert("A biblioteca de PDF ainda esta carregando. Aguarde alguns segundos e tente novamente.");return;}
+  if(!falDetEst)return;
+  var D=falDetDados(falDetEst.turno,falDetEst.mi);
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+  var pageW=210,pageH=297,mg=13,cw=pageW-mg*2,y,pag=1;
+  var INK=[10,31,74],LINE=[226,231,238],DEEP=[0,52,143],RED=[192,57,43];
+  var hx=(D.turno?(FAL_TCOR[D.turno]||"#1E5BC6"):"#c0392b").replace("#",""),COR=[parseInt(hx.slice(0,2),16),parseInt(hx.slice(2,4),16),parseInt(hx.slice(4,6),16)];
+  var tit="Faltas - "+(D.turno?D.turno.replace("º TURNO","º Turno"):"1º, 2º e 3º turno");
+  function header(){
+    doc.setFillColor(COR[0],COR[1],COR[2]);doc.rect(0,0,pageW,3,"F");
+    if(window._logoPNG)doc.addImage(window._logoPNG,"PNG",mg-1.5,6.5,28.6,13);
+    else{doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(DEEP[0],DEEP[1],DEEP[2]);doc.text("TIMBÓ",mg,14);}
+    doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(INK[0],INK[1],INK[2]);doc.text(tit,pageW-mg,12.5,{align:"right"});
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(95,105,120);doc.text(D.per+"  ·  colaboradores CLT  ·  "+falFtNome(D.ft),pageW-mg,18,{align:"right"});
+    var ag=new Date();doc.setFontSize(7);doc.setTextColor(150,158,170);
+    doc.text("Gerado em "+ag.toLocaleDateString("pt-BR")+" as "+ag.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),pageW-mg,22.5,{align:"right"});
+    doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(.4);doc.line(mg,26,pageW-mg,26);y=31;
+  }
+  function footer(){
+    doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(.3);doc.line(mg,pageH-10,pageW-mg,pageH-10);
+    doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(150,158,170);
+    doc.text("Timbó - Faltômetro",mg,pageH-6);doc.text("Página "+pag,pageW-mg,pageH-6,{align:"right"});
+  }
+  header();
+  // indicadores
+  var kp=[["Faltas",String(D.nFal),RED],["Colaboradores com falta",String(D.L.length),COR],["Colaboradores "+(D.mi<0?"(média)":"no turno"),(Math.round(D.nCol*10)/10).toLocaleString("pt-BR"),[30,91,198]],["% de faltas",falFmtP(D.pct),[211,84,0]]];
+  var kw=(cw-9)/4;
+  kp.forEach(function(k,i){var x=mg+i*(kw+3);
+    doc.setFillColor(255,255,255);doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(.3);doc.roundedRect(x,y,kw,15,2,2,"FD");
+    doc.setFillColor(k[2][0],k[2][1],k[2][2]);doc.rect(x,y+2,1.2,11,"F");
+    doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(110,118,130);doc.text(k[0].toUpperCase(),x+4,y+5);
+    doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(k[2][0],k[2][1],k[2][2]);doc.text(k[1],x+4,y+12);});
+  y+=21;
+  // tipos
+  var tps=Object.keys(D.tipos);
+  if(tps.length){doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(95,105,120);
+    doc.text("Por tipo: "+tps.map(function(k){return k+" ("+D.tipos[k]+")";}).join("  ·  "),mg,y);y+=5;}
+  // tabela
+  var cols=[{t:"#",w:8,al:"c"},{t:"Colaborador",w:60},{t:"Turno",w:20,al:"c"},{t:"Faltas",w:14,al:"c"},{t:"Datas",w:cw-102}];
+  if(D.turno){cols=[{t:"#",w:8,al:"c"},{t:"Colaborador",w:70},{t:"Faltas",w:14,al:"c"},{t:"Datas",w:cw-92}];}
+  function head(){
+    doc.setFillColor(DEEP[0],DEEP[1],DEEP[2]);doc.rect(mg,y,cw,7,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(255,255,255);
+    var x=mg;cols.forEach(function(c){doc.text(c.t,c.al==="c"?x+c.w/2:x+2,y+4.7,{align:c.al==="c"?"center":"left"});x+=c.w;});y+=7;
+  }
+  head();
+  D.L.forEach(function(g,i){
+    var datas=g.l.map(function(o){var f=ftInfo(o.ftipo);return fmtD(o.data).slice(0,5)+" ("+DSEM[new Date(o.data+"T12:00:00").getDay()]+")"+(f&&f.id!=="ft_injust"?" "+f.nome.replace("Falta ","").toLowerCase():"");}).join(", ");
+    var cDat=cols[cols.length-1];
+    doc.setFont("helvetica","normal");doc.setFontSize(7.8);
+    var ls=doc.splitTextToSize(datas,cDat.w-3),rh=Math.max(10,ls.length*3.4+5);
+    if(y+rh>pageH-14){footer();doc.addPage();pag++;header();head();}
+    if(i%2){doc.setFillColor(248,250,252);doc.rect(mg,y,cw,rh,"F");}
+    doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(.2);doc.line(mg,y+rh,mg+cw,y+rh);
+    var x=mg;
+    cols.forEach(function(c){
+      if(c.t==="#"){doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(120,128,140);doc.text(String(i+1),x+c.w/2,y+5.5,{align:"center"});}
+      else if(c.t==="Colaborador"){doc.setFont("helvetica","bold");doc.setFontSize(8.6);doc.setTextColor(35,42,52);doc.text(doc.splitTextToSize(g.e.nome,c.w-3)[0],x+2,y+4.6);
+        doc.setFont("helvetica","normal");doc.setFontSize(7.2);doc.setTextColor(120,128,140);doc.text(doc.splitTextToSize(g.e.func||"",c.w-3)[0]||"",x+2,y+8.2);}
+      else if(c.t==="Turno"){doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(35,42,52);doc.text(g.t||"",x+c.w/2,y+5.5,{align:"center"});}
+      else if(c.t==="Faltas"){doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(RED[0],RED[1],RED[2]);doc.text(String(g.l.length),x+c.w/2,y+6,{align:"center"});}
+      else{doc.setFont("helvetica","normal");doc.setFontSize(7.8);doc.setTextColor(55,62,72);doc.text(ls,x+2,y+4.4);}
+      x+=c.w;
+    });
+    y+=rh;
+  });
+  doc.setFillColor(238,243,251);doc.rect(mg,y,cw,7,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(8.6);doc.setTextColor(DEEP[0],DEEP[1],DEEP[2]);
+  doc.text("Total: "+D.L.length+" colaborador"+(D.L.length!==1?"es":"")+" · "+D.nFal+" falta"+(D.nFal!==1?"s":""),mg+2,y+4.7);
+  y+=12;
+  if(y+22>pageH-14){footer();doc.addPage();pag++;header();}
+  doc.setDrawColor(150,158,170);doc.setLineWidth(.3);
+  doc.line(mg+8,y+14,mg+78,y+14);doc.line(pageW-mg-78,y+14,pageW-mg-8,y+14);
+  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(95,105,120);
+  doc.text("Responsável RH",mg+43,y+18,{align:"center"});doc.text("Supervisor do turno",pageW-mg-43,y+18,{align:"center"});
+  footer();
+  doc.save("Faltas_"+(D.turno?D.turno.replace("º TURNO","T").replace(/\s/g,""):"Turnos")+"_"+D.per.replace("/","-").replace(/\s/g,"")+".pdf");
+}
+
 // ═══ RELATORIO - ANALISE DO PAGAMENTO DO PREMIO CARTAO ═══
 var relModo="mes",ORGc="#d35400";
 function pct1(v){return (v||0).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";}
