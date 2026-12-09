@@ -1623,6 +1623,33 @@ html[data-tema=escuro] .cp-q img{filter:none!important}
 .epi-alerta>i{font-size:28px;color:#d35400;flex-shrink:0}.epi-alerta b{display:block;font-size:13.5px}.epi-alerta small{display:block;font-size:12px;opacity:.85}
 .nb-bdg.epi{background:#d35400}
 @media(max-width:800px){.epi-lin{grid-template-columns:1fr 1fr}}
+
+/* Campo de pesquisa com lista (Nova entrega de EPI) */
+.ee-col{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ee-col .seg{flex-shrink:0}
+.ee-col .cbx{flex:1;min-width:260px}
+.ee-tp-n{font-size:10.5px;font-weight:800;opacity:.65;margin-left:1px}
+.cbx{position:relative;width:100%;min-width:0}
+.cbx input.cbx-in{padding-left:2.05rem;padding-right:2rem;font-weight:600}
+.cbx-ic{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:#9aa4b0;font-size:16px;pointer-events:none}
+.cbx-x{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);border:none;background:transparent;color:#9aa4b0;padding:5px;cursor:pointer;line-height:1;border-radius:6px}
+.cbx-x:hover{background:#eef1f5;color:#c0392b}
+.cbx-dd{position:fixed;z-index:100000;background:#fff;border:1px solid #d5dce6;border-radius:10px;box-shadow:0 16px 42px rgba(10,31,74,.2);overflow-y:auto;display:none;padding:4px}
+.cbx-op{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:.42rem .6rem;border-radius:7px;cursor:pointer}
+.cbx-op.hi{background:#eef4fc}
+.cbx-op.sel .cbx-op-n{color:#1E5BC6}
+.cbx-op-n{font-size:13px;font-weight:700;color:#1f2a37;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbx-op-s{grid-column:1/-1;font-size:11px;color:#8a94a0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.cbx-op mark{background:#ffe9a3;color:inherit;padding:0;border-radius:2px}
+.cbx-tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);white-space:nowrap}
+.cbx-mais,.cbx-vz{padding:.6rem .65rem;font-size:11.5px;color:#8a94a0}
+/* Modal de relatorio PDF */
+.rel-ori .rel-opt,.rel-col .rel-opt{flex:1}
+.rel-col{flex-direction:column}
+.rel-opt span{display:flex;flex-direction:column;line-height:1.25}
+.rel-opt span small{font-size:10.5px;font-weight:500;color:#8a94a0}
+.rel-ck{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
+.rel-ck input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -13466,7 +13493,7 @@ function rCipaDash(){
   var head="<div class='pg-hd'><div><h1 class='h1'>CIPA · Dashboard e Relatórios</h1><div class='sub'>Indicadores de acidentes, incidentes e afastamentos dos colaboradores</div></div>"
     +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
     +"<div class='seg'><button class='seg-b"+(rel?"":" on")+"' onclick=\"cpSet('view','dash')\"><i class='ti ti-chart-pie'></i>Dashboard</button><button class='seg-b"+(rel?" on":"")+"' onclick=\"cpSet('view','rel')\"><i class='ti ti-report'></i>Relatórios</button></div>"
-    +"</div></div>";
+    +"<button class='btng btn-ic' onclick=\"relPdfAbrir('cipadash')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button></div></div>";
   var el=document.getElementById("p-cipadash");
   if(!cpAcids().length){
     el.innerHTML=head+cpBanner()+"<div class='ux-card'><div class='empty'><i class='ti ti-shield-check'></i>Nenhum acidente registrado ainda. Use <b>CIPA › Registro de Acidentes</b> para lançar o primeiro.</div></div>";
@@ -13782,7 +13809,7 @@ function rCipaAcid(){
     "<div class='pg-hd'><div><h1 class='h1'>CIPA · Registro de Acidentes</h1><div class='sub'>Acidentes típicos, de trajeto, incidentes e doenças ocupacionais por colaborador</div></div>"
     +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
     +(!ro&&cpFaltam().length&&cpCfg().imp==="oculto"?"<button class='btng btn-ic' onclick=\"cpImportar('2026')\" title='Lançar os acidentes de 2026 da planilha'><i class='ti ti-download'></i>Lançar 2026 da planilha</button>":"")
-    +"<button class='btng btn-ic' onclick='cpAcidExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button>"
+    +"<button class='btng btn-ic' onclick='cpAcidExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button>"+"<button class='btng btn-ic' onclick=\"relPdfAbrir('cipaacid')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button>"
     +(ro?"":"<button class='btnp btn-ic' onclick=\"cpForm('')\"><i class='ti ti-plus'></i>Novo acidente</button>")+"</div></div>"
     +cpBanner()+cpKpis(L0)
     +uxCard("Acidentes - "+esc(cpPerLb()),"clique nos ícones para checklist, carta e plano de ação","#c0392b","ti-first-aid-kit",tab,
@@ -13902,6 +13929,7 @@ function rCipaCheck(){
   cpIni();var ro=cpRO("cipacheck");
   var L0=cpAcids().filter(function(a){return cpNoPer(a);}).sort(cpOrd),L=cpFiltraQ(L0);
   if(cpF.pend)L=L.filter(function(a){return cpDocProg(a).pend.length;});
+  window._cpChkL=L;
   var P=L0.map(cpDocProg),okT=P.reduce(function(s,p){return s+p.ok;},0),tT=P.reduce(function(s,p){return s+p.tot;},0),
     comp=P.filter(function(p){return !p.pend.length;}).length;
   var kp="<div class='ux-kpis'>"
@@ -13927,7 +13955,7 @@ function rCipaCheck(){
   document.getElementById("p-cipacheck").innerHTML=
     "<div class='pg-hd'><div><h1 class='h1'>CIPA · Checklist de Acidentes</h1><div class='sub'>Documentos para anexar em cada acidente (Check List de ACIDENTES - revisão "+CP_REV+")</div></div>"
     +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
-    +"<div class='seg'><button class='seg-b"+(cpF.pend?"":" on")+"' onclick=\"cpSet('pend',false)\">Todos</button><button class='seg-b"+(cpF.pend?" on":"")+"' onclick=\"cpSet('pend',true)\"><i class='ti ti-alert-circle'></i>Só pendentes</button></div></div></div>"
+    +"<div class='seg'><button class='seg-b"+(cpF.pend?"":" on")+"' onclick=\"cpSet('pend',false)\">Todos</button><button class='seg-b"+(cpF.pend?" on":"")+"' onclick=\"cpSet('pend',true)\"><i class='ti ti-alert-circle'></i>Só pendentes</button></div>"+"<button class='btng btn-ic' onclick=\"relPdfAbrir('cipacheck')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button></div></div>"
     +kp+uxCard("Documentos por acidente - "+esc(cpPerLb()),L.length+" acidente"+(L.length!==1?"s":""),"#0e7c86","ti-checklist",leg+tab,
       "<input type='text' id='cpc-q' value='"+esc(cpF.q||"")+"' placeholder='Buscar colaborador...' "+cpBusca("q","cpc-q")+" style='width:220px'/>");
 }
@@ -14522,13 +14550,14 @@ function rEpiCad(){
   var ro=epiRO("epicad"),forn=epiF.tab==="forn";
   var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Cadastro de EPI e Fornecedores</h1><div class='sub'>Produtos, certificado de aprovação (CA), vida útil para troca, custo e fornecedor</div></div>"
     +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><div class='seg'><button class='seg-b"+(forn?"":" on")+"' onclick=\"epiF.tab='prod';go(pg)\"><i class='ti ti-shield-half'></i>EPIs</button><button class='seg-b"+(forn?" on":"")+"' onclick=\"epiF.tab='forn';go(pg)\"><i class='ti ti-truck-delivery'></i>Fornecedores</button></div>"
-    +(ro?"":"<button class='btnp btn-ic' onclick=\""+(forn?"epiFornForm('')":"epiProdForm('')")+"\"><i class='ti ti-plus'></i>"+(forn?"Novo fornecedor":"Novo EPI")+"</button>")+"</div></div>";
+    +"<button class='btng btn-ic' onclick=\"relPdfAbrir('epicad')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button>"+(ro?"":"<button class='btnp btn-ic' onclick=\""+(forn?"epiFornForm('')":"epiProdForm('')")+"\"><i class='ti ti-plus'></i>"+(forn?"Novo fornecedor":"Novo EPI")+"</button>")+"</div></div>";
   document.getElementById("p-epicad").innerHTML=head+(forn?epiFornTela(ro):epiProdTela(ro));
 }
 function epiProdTela(ro){
   var M=epiIdx(),q=sbNorm(epiF.q||"").trim(),P=epiK("prod");
   var L=P.filter(function(p){return (!epiF.cat||p.cat===epiF.cat)&&(!q||sbNorm([p.nome,p.cat,p.ca,(epiGet(p.fid)||{}).nome].join(" ")).indexOf(q)>=0);})
     .sort(function(a,b){return EPI_CATS.indexOf(a.cat)-EPI_CATS.indexOf(b.cat)||a.nome.localeCompare(b.nome);});
+  window._epiProdL=L;
   var nEnt={};epiK("ent").forEach(function(x){nEnt[x.pid]=(nEnt[x.pid]||0)+1;});
   var caV=P.filter(epiCaVenc).length,semCA=P.filter(function(p){return p.ativo!==false&&!p.ca;}).length,semF=P.filter(function(p){return p.ativo!==false&&!p.fid;}).length;
   var kp="<div class='ux-kpis'>"+uxKpi("EPIs cadastrados",P.filter(function(p){return p.ativo!==false;}).length,P.length+" no total","#1E5BC6","ti-shield-half")
@@ -14641,7 +14670,7 @@ function rEpiEnt(){
   var seg=[["trocas","Trocas previstas","ti-calendar-repeat"],["hist","Entregas","ti-list-details"],["ficha","Ficha do colaborador","ti-id-badge-2"]];
   var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Entrega de EPI</h1><div class='sub'>Entrega ao colaborador, data prevista de troca, aviso e ciência</div></div>"
     +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><div class='seg'>"+seg.map(function(s){return "<button class='seg-b"+(s[0]===t?" on":"")+"' onclick=\"epiF.etab='"+s[0]+"';go(pg)\"><i class='ti "+s[2]+"'></i>"+s[1]+"</button>";}).join("")+"</div>"
-    +(ro?"":"<button class='btnp btn-ic' onclick=\"epiEntForm('')\"><i class='ti ti-plus'></i>Nova entrega</button>")+"</div></div>";
+    +"<button class='btng btn-ic' onclick=\"relPdfAbrir('epient')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button>"+(ro?"":"<button class='btnp btn-ic' onclick=\"epiEntForm('')\"><i class='ti ti-plus'></i>Nova entrega</button>")+"</div></div>";
   var kp="<div class='ux-kpis'>"+uxKpi("Trocas vencidas",nV,"EPI em uso com prazo passado",nV?"#c0392b":"#1a7a4a","ti-alarm")
     +uxKpi("Trocar hoje",nH,fmtD(hj),"#d35400","ti-calendar-event")+uxKpi("Próximos 7 dias",n7,"trocas previstas","#b8820a","ti-calendar-week")
     +uxKpi("Aguardando ciência",nC,"aviso aparece ao abrir o sistema",nC?"#7b3fa0":"#1a7a4a","ti-bell-ringing")
@@ -14652,6 +14681,7 @@ function rEpiEnt(){
 function epiTrocasTela(ro,at){
   var lim=epiAddDias(hoje(),30),L=at.filter(function(x){return x.troca<=lim;}).sort(function(a,b){return a.troca.localeCompare(b.troca);});
   var q=sbNorm(epiF.q||"").trim();if(q)L=L.filter(function(x){return sbNorm(epiEmpNome(x.eid)+" "+epiProdNome(x.pid)).indexOf(q)>=0;});
+  window._epiTrocas=L;
   var rows=L.map(function(x){var s=epiSit(x,false),e=cpEmp(x.eid);
     return "<tr"+(s.k==="venc"?" style='background:#fff6f5'":"")+"><td><div style='font-weight:700'>"+esc(epiEmpNome(x.eid))+"</div><div class='hint' style='margin:0'>"+esc(e&&e.func||"")+" · "+esc(epiCC(x.eid))+"</div></td>"
       +"<td style='font-weight:700'>"+esc(epiProdNome(x.pid))+"</td><td class='c'>"+fmtD(x.data)+"</td><td class='c' style='font-weight:800'>"+fmtD(x.troca)+"</td><td class='c'>"+epiBdg(s)+"</td>"
@@ -14695,8 +14725,8 @@ function epiEntForm(id,pre){
   var eid=x?x.eid:(pre.eid||"");
   epiMdl("md-epie",(x?"Editar entrega":"Nova entrega de EPI"),"ti-package",820,
     "<input type='hidden' id='ee-id' value='"+(x?x.id:"")+"'/>"
-    +"<div class='fr'><label class='lbl'>Colaborador</label><div style='display:flex;gap:6px'><input type='text' id='ee-q' placeholder='Filtrar...' oninput='epiFiltEmp()' style='width:140px'/>"
-    +"<select id='ee-eid' onchange='epiEntEmp()' style='flex:1;min-width:0'><option value=''>Selecione o colaborador...</option>"+emps.map(function(e){return "<option value='"+e.id+"'"+(e.id===eid?" selected":"")+">"+esc(e.nome)+(e.func?" - "+esc(e.func):"")+"</option>";}).join("")+"</select></div>"
+    +"<div class='fr'><label class='lbl'>Colaborador</label><div class='ee-col'>"+epiTpSeg(emps)
+    +cbxHtml("ee-eid",emps.map(epiEmpItem),eid,"Digite o nome do colaborador...",function(){epiEntEmp();},function(it){var f=epiF.tpCol||"";return !f||it.tp===f;},function(){epiEntEmp();})+"</div>"
     +"<div id='ee-info' class='hint'></div></div>"
     +"<div class='fr2'><div class='fr'><label class='lbl'>Data da entrega</label><input type='date' id='ee-data' value='"+(x?x.data:hoje())+"' onchange='epiLinhasRecalc(true)'/></div>"
     +"<div class='fr'><label class='lbl'>Motivo</label>"+cpSel("ee-mot",x?x.mot:(pre.mot||"prim"),Object.keys(EPI_MOT).map(function(k){return [k,EPI_MOT[k]];}))+"</div></div>"
@@ -14707,12 +14737,29 @@ function epiEntForm(id,pre){
     +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-epie')\">Cancelar</button><button class='btnp' onclick='epiEntSalvar()'>Salvar entrega</button></div>",9600);
   epiLinhasRender(!x);epiEntEmp();
 }
-function epiFiltEmp(){var q=sbNorm(gv("ee-q")),s=document.getElementById("ee-eid");if(!s)return;Array.prototype.forEach.call(s.options,function(o){if(o.value)o.hidden=!!q&&sbNorm(o.textContent).indexOf(q)<0;});}
+// Vinculo para o filtro da entrega: Terceirizado = C.C. terceirizado, categoria PJ ou MEI; demais = CLT
+function epiTpEmp(e){try{return isTerceirizado(e)||isMEI(e)?"terc":"clt";}catch(x){return "clt";}}
+function epiEmpItem(e){
+  var tp=epiTpEmp(e);
+  return {v:e.id,lb:e.nome,sub:[e.func,epiCC(e.id)].filter(Boolean).join(" · ")+(isAtivo(e)?"":" · inativo"),tp:tp,tag:tp==="terc"?"Terceirizado":"CLT",tagc:tp==="terc"?"#7b3fa0":"#1E5BC6"};
+}
+function epiTpSeg(emps){
+  var n={"":emps.length,clt:0,terc:0};emps.forEach(function(e){n[epiTpEmp(e)]++;});
+  var f=epiF.tpCol||"";
+  return "<div class='seg' id='ee-tp'>"+[["","Todos","ti-users"],["clt","CLT","ti-id-badge-2"],["terc","Terceirizado","ti-briefcase"]].map(function(o){
+    return "<button type='button' class='seg-b"+(o[0]===f?" on":"")+"' data-tp='"+o[0]+"' onmousedown='event.preventDefault()' onclick=\"epiTpCol('"+o[0]+"')\"><i class='ti "+o[2]+"'></i>"+o[1]+" <span class='ee-tp-n'>"+n[o[0]]+"</span></button>";}).join("")+"</div>";
+}
+function epiTpCol(v){
+  epiF.tpCol=v;
+  Array.prototype.forEach.call(document.querySelectorAll("#ee-tp .seg-b"),function(b){b.classList.toggle("on",b.getAttribute("data-tp")===v);});
+  var t=document.getElementById("ee-eid-t");if(!t)return;
+  if(document.activeElement===t)cbxRender("ee-eid",gv("ee-eid")?"":t.value);else t.focus();
+}
 function epiEntEmp(){
   var eid=gv("ee-eid"),i=document.getElementById("ee-info");if(!i)return;
   if(!eid){i.innerHTML="";return;}
-  var at=epiAtivas().filter(function(x){return x.eid===eid;});
-  i.innerHTML="<i class='ti ti-building'></i> "+esc(epiCC(eid))+(at.length?" · <b>Em uso:</b> "+at.map(function(x){var s=epiSit(x,false);return esc(epiProdNome(x.pid))+" ("+(s.k==="venc"||s.k==="hoje"?"<span style='color:#c0392b;font-weight:700'>"+esc(s.lb.toLowerCase())+"</span>":"troca "+fmtD(x.troca))+")";}).join(", "):" · nenhum EPI em uso registrado");
+  var at=epiAtivas().filter(function(x){return x.eid===eid;}),it=epiEmpItem(cpEmp(eid)||{id:eid});
+  i.innerHTML="<span class='cbx-tag' style='--c:"+it.tagc+"'>"+it.tag+"</span> <i class='ti ti-building'></i> "+esc(epiCC(eid))+(at.length?" · <b>Em uso:</b> "+at.map(function(x){var s=epiSit(x,false);return esc(epiProdNome(x.pid))+" ("+(s.k==="venc"||s.k==="hoje"?"<span style='color:#c0392b;font-weight:700'>"+esc(s.lb.toLowerCase())+"</span>":"troca "+fmtD(x.troca))+")";}).join(", "):" · nenhum EPI em uso registrado");
 }
 function epiLinhasLer(){epiLinhas=epiLinhas.map(function(l,i){return {pid:gv("ee-p"+i),qtd:Math.max(1,parseInt(gv("ee-q"+i),10)||1),custo:+gv("ee-c"+i)||0,troca:gv("ee-t"+i)};});}
 function epiLinhasRecalc(auto){if(document.getElementById("ee-p0"))epiLinhasLer();epiLinhasRender(auto);}
@@ -14721,9 +14768,10 @@ function epiLinhasRender(auto){
   var data=gv("ee-data")||hoje(),P=epiK("prod").filter(function(p){return p.ativo!==false||epiLinhas.some(function(l){return l.pid===p.id;});})
     .sort(function(a,b){return EPI_CATS.indexOf(a.cat)-EPI_CATS.indexOf(b.cat)||a.nome.localeCompare(b.nome);});
   epiLinhas.forEach(function(l){var p=epiGet(l.pid);if(p&&(auto||!l.troca))l.troca=epiAddDias(data,p.vida||0);if(p&&(l.custo===undefined||l.custo===""))l.custo=+p.custo||0;});
+  var itens=P.map(function(p){var cor=EPI_CAT_COR[p.cat]||"#5d6d7e";
+    return {v:p.id,lb:p.nome,sub:[p.ca?"CA "+p.ca:"sem CA",p.un||"",(+p.vida||0)+" dias de vida útil",fmtBRL(+p.custo||0)].filter(Boolean).join(" · ")+(p.ativo===false?" · inativo":""),key:p.ca||"",tag:p.cat||"",tagc:cor};});
   w.innerHTML=epiLinhas.map(function(l,i){
-    var opts="<option value=''>Selecione o EPI...</option>"+EPI_CATS.map(function(c){var g=P.filter(function(p){return p.cat===c;});return g.length?"<optgroup label='"+esc(c)+"'>"+g.map(function(p){return "<option value='"+p.id+"'"+(p.id===l.pid?" selected":"")+">"+esc(p.nome)+(p.ca?" (CA "+esc(p.ca)+")":"")+"</option>";}).join("")+"</optgroup>":"";}).join("");
-    return "<div class='epi-lin'><div class='fr' style='margin:0'><label class='lbl'>EPI</label><select id='ee-p"+i+"' onchange='epiLinhaEpi("+i+")'>"+opts+"</select></div>"
+    return "<div class='epi-lin'><div class='fr' style='margin:0'><label class='lbl'>EPI</label>"+cbxHtml("ee-p"+i,itens,l.pid,"Digite o nome do EPI ou CA...",function(){epiLinhaEpi(i);})+"</div>"
       +"<div class='fr' style='margin:0'><label class='lbl'>Qtd.</label><input type='number' id='ee-q"+i+"' min='1' step='1' value='"+(l.qtd||1)+"'/></div>"
       +"<div class='fr' style='margin:0'><label class='lbl'>Custo unit.</label><input type='number' id='ee-c"+i+"' min='0' step='0.01' value='"+(l.custo!==undefined&&l.custo!==""?l.custo:"")+"'/></div>"
       +"<div class='fr' style='margin:0'><label class='lbl'>Troca prevista</label><input type='date' id='ee-t"+i+"' value='"+esc(l.troca||"")+"'/></div>"
@@ -14731,7 +14779,7 @@ function epiLinhasRender(auto){
   }).join("");
 }
 function epiLinhaEpi(i){epiLinhasLer();var p=epiGet(epiLinhas[i].pid);if(p){epiLinhas[i].custo=+p.custo||0;epiLinhas[i].troca=epiAddDias(gv("ee-data")||hoje(),p.vida||0);}epiLinhasRender(false);}
-function epiLinhaAdd(){epiLinhasLer();epiLinhas.push({pid:"",qtd:1});epiLinhasRender(false);}
+function epiLinhaAdd(){epiLinhasLer();epiLinhas.push({pid:"",qtd:1});epiLinhasRender(false);var t=document.getElementById("ee-p"+(epiLinhas.length-1)+"-t");if(t)t.focus();}
 function epiLinhaDel(i){epiLinhasLer();if(epiLinhas.length<2)return;epiLinhas.splice(i,1);epiLinhasRender(false);}
 function epiEntSalvar(){
   if(epiRO())return;epiLinhasLer();
@@ -14836,7 +14884,7 @@ function rEpiDash(){
     porCat=epiSoma(L,function(x){return (epiGet(x.pid)||{}).cat;}),porForn=epiSoma(L,function(x){var p=epiGet(x.pid),f=p&&epiGet(p.fid);return f?f.nome:"Sem fornecedor";}),lead=epiLead(M);
   var hb=function(n){return Math.max(200,Math.min(n,12)*26+30);};
   var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Dashboard de EPI</h1><div class='sub'>Gastos com EPI por centro de custo, produto e colaborador, lead time de troca e pendências</div></div>"
-    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+epiFiltroPer()+"<button class='btng btn-ic' onclick='epiDashExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button></div></div>";
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+epiFiltroPer()+"<button class='btng btn-ic' onclick='epiDashExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button>"+"<button class='btng btn-ic' onclick=\"relPdfAbrir('epidash')\" title='Relatório em PDF (paisagem ou retrato)'><i class='ti ti-file-type-pdf'></i>PDF</button></div></div>";
   var kp="<div class='ux-kpis cp-k7'>"+uxKpi("Total gasto com EPI",epiMoney(tot),per,"#0A1F4A","ti-report-money")
     +uxKpi("Itens entregues",L.reduce(function(s,x){return s+(+x.qtd||0);},0),L.length+" entrega(s)","#1E5BC6","ti-package")
     +uxKpi("Colaboradores atendidos",nCol,"no período","#0e7c86","ti-users")
@@ -14862,7 +14910,7 @@ function rEpiDash(){
     +"<div class='ux-g2'>"+uxCard("Gasto por fornecedor",per,"#5d6d7e","ti-truck-delivery",cpChBox("ch-epi-forn",230,porForn.length?"":"Sem entregas no período"))
     +uxCard("Situação dos EPIs em uso","colaboradores ativos, hoje","#1a7a4a","ti-shield-check",cpChBox("ch-epi-sit",230,at.length?"":"Nenhum EPI em uso"),"<button class='btng btn-ic cp-ib' onclick=\"epiF.etab='trocas';go('epient')\"><i class='ti ti-arrow-right'></i>Trocas</button>")+"</div>"
     +uxCard("Lead time de troca - detalhe","comparação com a vida útil do cadastro","#0e7c86","ti-table",leadTab,"","margin-bottom:12px");
-  window._epiDash={porCC:porCC,porEpi:porEpi,porCol:porCol,lead:lead,tot:tot};
+  window._epiDash={porCC:porCC,porEpi:porEpi,porCol:porCol,lead:lead,tot:tot,porCat:porCat,porForn:porForn};
   epiDashCharts(L,porCC,porEpi,porCol,lead,porCat,porForn,at);
 }
 function epiHBarV(id,arr,cor,fmt,tip){
@@ -14913,6 +14961,430 @@ function epiDashExcel(){
     .concat([["","","",""],["COLABORADOR","","",""]]).concat(D.porCol.map(function(x){return [x.lb,x.q,x.n,x.v];}))
     .concat([["","","",""],["LEAD TIME (dias) - EPI","Lead time médio","Trocas medidas","Vida útil"]]).concat(D.lead.map(function(r){return [r.lb,r.med,r.n,r.vida];}));
   cpXlsx("epi-dashboard-"+cpSlug(epiPerLb()),"Dashboard de EPI",epiPerLb()+" · total "+fmtBRL(D.tot),{cols:[["Item",""],["Qtd. itens","c"],["Entregas","c"],["Valor (R$)","c"]],rows:rows,foot:["Total geral","","",D.tot]});
+}
+
+
+// ═══ CAMPO DE PESQUISA COM LISTA (digita o nome e aparecem so os que combinam) ═══
+var CBX={};
+function cbxHtml(id,items,sel,ph,onpick,flt,onclear){
+  CBX[id]={items:items,onpick:onpick,flt:flt||null,onclear:onclear||null,hi:0,vis:[]};
+  var it=items.find(function(x){return x.v===sel;});
+  return "<div class='cbx'><i class='ti ti-search cbx-ic'></i>"
+    +"<input type='text' id='"+id+"-t' class='cbx-in' autocomplete='off' spellcheck='false' placeholder='"+esc(ph)+"' value='"+esc(it?it.lb:"")+"'"
+    +" onfocus=\"cbxAbre('"+id+"')\" onclick=\"cbxAbre('"+id+"')\" oninput=\"cbxDigita('"+id+"')\" onkeydown=\"cbxTecla(event,'"+id+"')\" onblur=\"cbxFecha('"+id+"')\"/>"
+    +"<button type='button' class='cbx-x' id='"+id+"-x' tabindex='-1' title='Limpar' onmousedown=\"event.preventDefault();cbxLimpa('"+id+"')\""+(it?"":" style='display:none'")+"><i class='ti ti-x'></i></button>"
+    +"<input type='hidden' id='"+id+"' value='"+esc(it?it.v:"")+"'/></div>";
+}
+function cbxDD(){
+  var d=document.getElementById("cbx-dd");
+  if(!d){d=document.createElement("div");d.id="cbx-dd";d.className="cbx-dd";d.addEventListener("mousedown",function(e){e.preventDefault();});document.body.appendChild(d);}
+  return d;
+}
+function cbxEsconde(){var d=document.getElementById("cbx-dd");if(d){d.style.display="none";d.removeAttribute("data-id");}}
+function cbxPos(id){
+  var t=document.getElementById(id+"-t"),d=document.getElementById("cbx-dd");if(!d)return;
+  if(!t||!document.body.contains(t)){cbxEsconde();return;}
+  var r=t.getBoundingClientRect(),ab=window.innerHeight-r.bottom-12,ac=r.top-12,up=ab<230&&ac>ab;
+  var w=Math.max(r.width,300),l=Math.min(r.left,window.innerWidth-w-8);
+  d.style.left=Math.max(8,l)+"px";d.style.width=w+"px";d.style.maxHeight=Math.max(140,Math.min(360,up?ac:ab))+"px";
+  if(up){d.style.top="auto";d.style.bottom=(window.innerHeight-r.top+4)+"px";}else{d.style.bottom="auto";d.style.top=(r.bottom+4)+"px";}
+}
+function cbxNorm(x){return x._n||(x._n=sbNorm(x.lb+" "+(x.sub||"")+" "+(x.key||"")+" "+(x.tag||"")));}
+function cbxMarca(s,tk){
+  s=String(s||"");if(!tk.length)return esc(s);
+  var ch=Array.from(s),n=ch.map(function(c){return sbNorm(c).charAt(0)||c;}).join("");
+  if(n.length!==ch.length)return esc(s);
+  var on=ch.map(function(){return false;});
+  tk.forEach(function(t){var i=n.indexOf(t);if(i>=0)for(var j=i;j<i+t.length&&j<on.length;j++)on[j]=true;});
+  var o="",m=false;ch.forEach(function(c,i){if(on[i]&&!m){o+="<mark>";m=true;}if(!on[i]&&m){o+="</mark>";m=false;}o+=esc(c);});
+  return o+(m?"</mark>":"");
+}
+function cbxRender(id,q){
+  var st=CBX[id];if(!st)return;
+  var d=cbxDD(),sel=gv(id),tk=sbNorm(q||"").trim().split(/\s+/).filter(Boolean);
+  var L=st.items.filter(function(x){return !st.flt||st.flt(x)||x.v===sel;});
+  if(tk.length){
+    L=L.filter(function(x){var s=cbxNorm(x);return tk.every(function(t){return s.indexOf(t)>=0;});});
+    var q0=tk.join(" "),rk=function(x){var n=sbNorm(x.lb);return n.indexOf(q0)===0?0:(" "+n).indexOf(" "+tk[0])>=0?1:sbNorm(x.lb).indexOf(tk[0])>=0?2:3;};
+    L=L.map(function(x,i){return {x:x,r:rk(x),i:i};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(o){return o.x;});
+  }
+  var tot=L.length;st.vis=L.slice(0,120);
+  if(st.hi>=st.vis.length||st.hi<0)st.hi=0;
+  d.innerHTML=st.vis.length?st.vis.map(function(x,i){
+      return "<div class='cbx-op"+(i===st.hi?" hi":"")+(x.v===sel?" sel":"")+"' data-i='"+i+"' onmousedown=\"cbxPick('"+id+"',"+i+")\" onmousemove=\"cbxHi('"+id+"',"+i+")\">"
+        +"<div class='cbx-op-n'>"+(x.v===sel?"<i class='ti ti-check'></i> ":"")+cbxMarca(x.lb,tk)+"</div>"+(x.tag?"<span class='cbx-tag' style='--c:"+(x.tagc||"#5d6d7e")+"'>"+esc(x.tag)+"</span>":"<span></span>")
+        +(x.sub?"<div class='cbx-op-s'>"+esc(x.sub)+"</div>":"")+"</div>";}).join("")
+      +(tot>st.vis.length?"<div class='cbx-mais'>+"+(tot-st.vis.length)+" resultado(s) - continue digitando para refinar</div>":"")
+    :"<div class='cbx-vz'><i class='ti ti-search-off'></i> Nenhum resultado"+(q?" para \""+esc(q)+"\"":"")+"</div>";
+  d.setAttribute("data-id",id);d.style.display="block";cbxPos(id);
+  var h=d.querySelector(".cbx-op.hi");if(h&&h.scrollIntoView)h.scrollIntoView({block:"nearest"});
+}
+function cbxAbre(id){
+  var st=CBX[id],t=document.getElementById(id+"-t");if(!st||!t)return;
+  var d=document.getElementById("cbx-dd");if(d&&d.style.display==="block"&&d.getAttribute("data-id")===id)return;
+  var sel=gv(id);
+  if(sel){var L=st.items.filter(function(x){return !st.flt||st.flt(x)||x.v===sel;});st.hi=Math.max(0,L.findIndex(function(x){return x.v===sel;}));if(st.hi>=120)st.hi=0;t.select();cbxRender(id,"");}
+  else{st.hi=0;cbxRender(id,t.value);}
+}
+function cbxDigita(id){
+  var st=CBX[id],t=document.getElementById(id+"-t"),h=document.getElementById(id),x=document.getElementById(id+"-x");if(!st||!t||!h)return;
+  if(h.value){var it=st.items.find(function(i){return i.v===h.value;});if(!it||it.lb!==t.value){h.value="";if(st.onclear)st.onclear();}}
+  if(x)x.style.display=t.value?"":"none";
+  st.hi=0;cbxRender(id,t.value);
+}
+function cbxHi(id,i){var st=CBX[id];if(!st||st.hi===i)return;st.hi=i;cbxHiUpd();}
+function cbxHiUpd(){var d=document.getElementById("cbx-dd"),st=d&&CBX[d.getAttribute("data-id")];if(!st)return;
+  Array.prototype.forEach.call(d.querySelectorAll(".cbx-op"),function(o){o.classList.toggle("hi",+o.getAttribute("data-i")===st.hi);});
+  var h=d.querySelector(".cbx-op.hi");if(h&&h.scrollIntoView)h.scrollIntoView({block:"nearest"});}
+function cbxPick(id,i){
+  var st=CBX[id],x=st&&st.vis[i];if(!x)return;
+  var h=document.getElementById(id),t=document.getElementById(id+"-t"),b=document.getElementById(id+"-x");
+  if(h)h.value=x.v;if(t)t.value=x.lb;if(b)b.style.display="";
+  cbxEsconde();if(st.onpick)st.onpick(x.v);
+}
+function cbxLimpa(id){
+  var st=CBX[id],h=document.getElementById(id),t=document.getElementById(id+"-t"),b=document.getElementById(id+"-x");
+  var tinha=h&&h.value;if(h)h.value="";if(t){t.value="";t.focus();}if(b)b.style.display="none";
+  if(tinha&&st&&st.onclear)st.onclear();if(st){st.hi=0;cbxRender(id,"");}
+}
+function cbxTecla(ev,id){
+  var st=CBX[id],d=document.getElementById("cbx-dd");if(!st)return;
+  var open=d&&d.style.display==="block"&&d.getAttribute("data-id")===id;
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();if(!open){cbxAbre(id);return;}var n=st.vis.length;if(!n)return;st.hi=(st.hi+(ev.key==="ArrowDown"?1:-1)+n)%n;cbxHiUpd();}
+  else if(ev.key==="Enter"){if(open&&st.vis.length){ev.preventDefault();cbxPick(id,st.hi);}}
+  else if(ev.key==="Escape"){if(open){ev.preventDefault();ev.stopPropagation();cbxEsconde();}}
+  else if(ev.key==="Tab"){var t=document.getElementById(id+"-t");if(open&&st.vis.length&&t&&t.value&&!gv(id))cbxPick(id,st.hi);}
+}
+function cbxFecha(id){
+  setTimeout(function(){
+    var t=document.getElementById(id+"-t"),st=CBX[id];if(t&&document.activeElement===t)return;
+    var d=document.getElementById("cbx-dd");if(d&&d.getAttribute("data-id")===id){
+      // um unico resultado digitado: escolhe automaticamente
+      if(st&&t&&t.value&&!gv(id)&&st.vis.length===1){cbxPick(id,0);return;}
+      cbxEsconde();
+    }
+  },120);
+}
+window.addEventListener("scroll",function(){var d=document.getElementById("cbx-dd");if(d&&d.style.display==="block")cbxPos(d.getAttribute("data-id"));},true);
+window.addEventListener("resize",function(){var d=document.getElementById("cbx-dd");if(d&&d.style.display==="block")cbxPos(d.getAttribute("data-id"));});
+(function(){var o=window.pcFechar;if(typeof o==="function")window.pcFechar=function(){cbxEsconde();return o.apply(this,arguments);};})();
+
+// ═══ RELATORIOS PDF - EPI E CIPA (paisagem ou retrato, com logo e cabecalho) ═══
+var REL_TELAS={epidash:"EPI · Dashboard de EPI",epient:"EPI · Entrega de EPI",epicad:"EPI · Cadastro de EPI e Fornecedores",
+  cipacheck:"CIPA · Checklist de Acidentes",cipaacid:"CIPA · Registro de Acidentes",cipadash:"CIPA · Dashboard e Relatórios"};
+var relPdfOri=(function(){try{return localStorage.getItem("relPdfOri")||"landscape";}catch(e){return "landscape";}})();
+function relPdfAbrir(tela){
+  pcFechar("md-relpdf");
+  var r=function(nm,v,lb,on,sub){return "<label class='pdf-opt rel-opt'><input type='radio' name='"+nm+"' value='"+v+"'"+(on?" checked":"")+"/><span>"+lb+(sub?"<small>"+sub+"</small>":"")+"</span></label>";};
+  var ck=function(id,lb,on){return "<label class='rel-ck'><input type='checkbox' id='"+id+"'"+(on?" checked":"")+"/> "+lb+"</label>";};
+  var temGraf=tela==="epidash"||tela==="cipadash",cont="";
+  if(tela==="cipadash"){
+    var rel=cpF.view==="rel",Rn=(CP_RELS.find(function(x){return x[0]===cpF.rel;})||CP_RELS[0])[1];
+    cont="<div class='fr'><label class='lbl'>Conteúdo</label><div class='pdf-opts rel-col'>"
+      +r("rp-cont","dash","Dashboard completo",!rel,"indicadores, gráficos e tabelas-resumo")
+      +r("rp-cont","rel","Relatório selecionado",rel,esc(Rn))
+      +r("rp-cont","todos","Todos os relatórios",false,CP_RELS.length+" tabelas: geral, colaborador, local, máquina, parte do corpo, turno, mensal, afastamentos e pendências")+"</div></div>";
+  }
+  var aba="";
+  if(tela==="epient")aba=({trocas:"Trocas previstas",hist:"Entregas",ficha:"Ficha do colaborador"})[epiF.etab]||"";
+  if(tela==="epicad")aba=epiF.tab==="forn"?"Fornecedores":"EPIs";
+  epiMdl("md-relpdf","Relatório em PDF","ti-file-type-pdf",500,
+    "<div class='hint' style='margin:0 0 .8rem'><b>"+esc(REL_TELAS[tela]||"")+"</b>"+(aba?" · aba "+esc(aba):"")+" · usa os filtros e a busca da tela.</div>"
+    +"<div class='fr'><label class='lbl'>Orientação da página</label><div class='pdf-opts rel-ori'>"
+    +r("rp-ori","landscape","<i class='ti ti-rectangle'></i> Paisagem",relPdfOri!=="portrait","A4 deitado")
+    +r("rp-ori","portrait","<i class='ti ti-rectangle-vertical'></i> Retrato",relPdfOri==="portrait","A4 em pé")+"</div></div>"
+    +cont
+    +"<div class='fr'><label class='lbl'>Incluir</label><div style='display:flex;gap:16px;flex-wrap:wrap'>"+ck("rp-kpi","Indicadores (cards)",true)+(temGraf?ck("rp-graf","Gráficos",true):"")+"</div></div>"
+    +"<div class='hint' style='margin:0'>Cabeçalho com logo, título, período e data de geração; rodapé com número de página. Tabelas longas continuam na página seguinte com o cabeçalho repetido.</div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-relpdf')\">Cancelar</button><button class='btnp btn-ic' onclick=\"relPdfGerar('"+tela+"')\"><i class='ti ti-download'></i>Gerar PDF</button></div>",9800);
+}
+function relRadio(nm){var e=document.querySelector("input[name='"+nm+"']:checked");return e?e.value:"";}
+function relCk(id){var e=document.getElementById(id);return !!(e&&e.checked);}
+function relPdfGerar(tela){
+  if(!(window.jspdf&&window.jspdf.jsPDF)){alert("A biblioteca de PDF ainda está carregando. Aguarde alguns segundos e tente novamente.");return;}
+  var o={ori:relRadio("rp-ori")||"landscape",cont:relRadio("rp-cont"),kpi:relCk("rp-kpi"),graf:relCk("rp-graf")};
+  relPdfOri=o.ori;try{localStorage.setItem("relPdfOri",o.ori);}catch(e){}
+  pcFechar("md-relpdf");
+  // graficos e indicadores sao lidos da tela: garante que a tela certa esteja aberta e desenhada
+  var precisaDash=tela==="cipadash"&&o.cont==="dash"&&cpF.view==="rel",volta=null;
+  if(precisaDash){volta=function(){cpF.view="rel";go(pg);};cpF.view="dash";go(pg);}
+  showSync("Gerando PDF...",false);
+  setTimeout(function(){
+    try{
+      var S=relSpec(tela,o);if(!S){showSync("Nada para gerar",false,true);return;}
+      relPdfMontar(S,o.ori);
+      showSync("PDF gerado",true);setTimeout(function(){var sb=document.getElementById("sync-bar");if(sb)sb.style.display="none";},2000);
+    }catch(err){console.error(err);showSync("Erro ao gerar PDF",false,true);alert("Erro ao gerar o PDF: "+(err&&err.message||err));}
+    if(volta)volta();
+  },precisaDash?650:60);
+}
+// cor CSS (#hex) -> [r,g,b]
+function relCor(c){
+  c=String(c||"").trim();var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(!m)return [0,52,143];
+  var h=m[1];if(h.length===3)h=h.split("").map(function(x){return x+x;}).join("");
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+}
+function relKpisDom(pid){
+  return Array.prototype.map.call(document.querySelectorAll("#"+pid+" .ux-kpi"),function(k){
+    var g=function(s){var e=k.querySelector(s);return e?e.textContent.replace(/\s+/g," ").trim():"";};
+    return {lb:g(".k-l"),v:g(".k-v"),sub:g(".k-s"),c:relCor(k.style.getPropertyValue("--c"))};
+  });
+}
+function relKpisHtml(html){var d=document.createElement("div");d.id="rel-tmp-kpi";d.style.cssText="position:fixed;left:-99999px;top:0";d.innerHTML=html;document.body.appendChild(d);var k=relKpisDom("rel-tmp-kpi");d.remove();return k;}
+function relChartsDom(pid){
+  return Array.prototype.map.call(document.querySelectorAll("#"+pid+" .ux-card"),function(cd){
+    var cv=cd.querySelector("canvas");if(!cv||!cv.width||!cv.height)return null;
+    var ch=window.Chart&&Chart.getChart?Chart.getChart(cv):null,img;
+    try{if(ch){ch.stop();ch.update("none");img=ch.toBase64Image("image/png",1);}else img=cv.toDataURL("image/png");}catch(e){return null;}
+    var b=cd.querySelector(".ux-ch-t b"),s=cd.querySelector(".ux-ch-t small");
+    return {img:img,w:cv.width,h:cv.height,tit:b?b.textContent.trim():"",sub:s?s.textContent.trim():"",c:relCor(cd.style.getPropertyValue("--c"))};
+  }).filter(Boolean);
+}
+function relPctS(v,t){return t?(v/t*100).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%":"0%";}
+function relSoma(arr,head){
+  var tot=arr.reduce(function(s,x){return s+x.v;},0);
+  return {cols:[[head,"w"],["Qtd. itens","c"],["Entregas","c"],["Valor","c"],["% do total","c"]],
+    rows:arr.map(function(x){return [x.lb,x.q,x.n,fmtBRL(x.v),relPctS(x.v,tot)];}),
+    foot:["Total",arr.reduce(function(s,x){return s+x.q;},0),arr.reduce(function(s,x){return s+x.n;},0),fmtBRL(tot),tot?"100%":"0%"]};
+}
+function relSitTxt(s){return s.lb;}
+// Monta o conteudo de cada tela
+function relSpec(tela,o){
+  var B=[],tit=REL_TELAS[tela]||"Relatório",per="",arq=tela,pid="p-"+tela;
+  var kp=function(){if(o.kpi){var k=relKpisDom(pid);if(k.length)B.push({t:"kpis",it:k});}};
+  var gr=function(){if(o.graf){var g=relChartsDom(pid);if(g.length)B.push({t:"charts",it:g});}};
+  if(tela==="epidash"){
+    var D=window._epiDash;per=epiPerLb()+(D?" · total "+fmtBRL(D.tot):"");arq="epi-dashboard-"+cpSlug(epiPerLb());
+    kp();
+    if(!D){B.push({t:"nota",txt:"Nenhuma entrega de EPI registrada."});return {tit:tit,per:per,arq:arq,B:B};}
+    gr();
+    B.push({t:"tab",tit:"Gasto por centro de custo",c:[211,84,0],R:relSoma(D.porCC,"Centro de custo")});
+    B.push({t:"tab",tit:"Gasto por EPI",c:[192,57,43],R:relSoma(D.porEpi,"EPI")});
+    B.push({t:"tab",tit:"Gasto por colaborador",c:[123,63,160],R:relSoma(D.porCol,"Colaborador")});
+    if(D.porCat)B.push({t:"tab",tit:"Gasto por categoria",c:[22,160,133],R:relSoma(D.porCat,"Categoria")});
+    if(D.porForn)B.push({t:"tab",tit:"Gasto por fornecedor",c:[93,109,126],R:relSoma(D.porForn,"Fornecedor")});
+    if(D.lead.length)B.push({t:"tab",tit:"Lead time de troca por EPI",c:[14,124,134],
+      R:{cols:[["EPI","w"],["Lead time médio","c"],["Vida útil cadastrada","c"],["Diferença","c"],["Mín. / máx.","c"],["Trocas medidas","c"]],
+        rows:D.lead.map(function(r){var df=r.med-r.vida;return [r.lb,r.med+" dias",r.vida?r.vida+" dias":"—",r.vida?(df>0?"+":"")+df+" dias":"—",r.min+" / "+r.max,r.n];}),
+        cor:function(r,i){if(i!==3||r[3]==="—")return null;return /^-/.test(r[3])?[192,57,43]:/^\+/.test(r[3])?[184,130,10]:[26,122,74];},
+        nota:"Lead time = dias entre entregas seguidas do mesmo EPI ao mesmo colaborador. Negativo: troca antes da vida útil (desgaste, perda ou dano). Positivo: troca depois do previsto."}});
+  }
+  else if(tela==="epient"){
+    var t=epiF.etab,M=epiIdx();kp();
+    if(t==="hist"){
+      var L=window._epiHist||[],tot=L.reduce(function(s,x){return s+epiVal(x);},0);
+      tit="EPI · Entregas de EPI";per=epiPerLb()+(epiF.q?" · busca: "+epiF.q:"");arq="epi-entregas-"+cpSlug(epiPerLb());
+      B.push({t:"tab",tit:"Entregas - "+epiPerLb(),c:[30,91,198],sub:L.length+" entrega(s) · "+fmtBRL(tot),
+        R:{cols:[["Data","c"],["Colaborador",""],["C.C. Senior",""],["EPI","w"],["CA","c"],["Qtd.","c"],["Valor","c"],["Troca prevista","c"],["Motivo",""],["Situação","c"]],
+          rows:L.map(function(x){var l=M[x.eid+"|"+x.pid]||[],p=epiGet(x.pid)||{};return [fmtD(x.data),epiEmpNome(x.eid),epiCC(x.eid),epiProdNome(x.pid),p.ca||"",(+x.qtd||0)+" "+(p.un||""),fmtBRL(epiVal(x)),fmtD(x.troca),EPI_MOT[x.mot]||"",epiSit(x,l[l.length-1]!==x).lb];}),
+          foot:["Total",L.length+" entrega(s)","","","","",fmtBRL(tot),"","",""],cor:relCorSit(9)}});
+    }else if(t==="ficha"){
+      var e=cpEmp(epiF.fe);if(!e){alert("Selecione o colaborador na aba Ficha do colaborador.");return null;}
+      var Lf=epiK("ent").filter(function(x){return x.eid===e.id;}).sort(function(a,b){return (a.data||"").localeCompare(b.data||"");}),tf=Lf.reduce(function(s,x){return s+epiVal(x);},0);
+      tit="EPI · Ficha do colaborador";per=e.nome;arq="epi-ficha-"+cpSlug(e.nome);
+      B=[{t:"info",it:[["Colaborador",e.nome],["CPF",e.cpf||"—"],["Função",e.func||"—"],["C.C. Senior",epiCC(e.id)],["Admissão",fmtD(e.adm||"")||"—"],["Vínculo",epiTpEmp(e)==="terc"?"Terceirizado":"CLT"]]}];
+      B.push({t:"tab",tit:"EPIs entregues",c:[14,124,134],sub:Lf.length+" entrega(s) · "+fmtBRL(tf),
+        R:{cols:[["Data","c"],["EPI","w"],["CA","c"],["Qtd.","c"],["Motivo",""],["Valor","c"],["Troca prevista","c"],["Situação","c"]],
+          rows:Lf.map(function(x){var l=M[x.eid+"|"+x.pid]||[],p=epiGet(x.pid)||{};return [fmtD(x.data),epiProdNome(x.pid),p.ca||"",(+x.qtd||0)+" "+(p.un||""),EPI_MOT[x.mot]||"",fmtBRL(epiVal(x)),fmtD(x.troca),epiSit(x,l[l.length-1]!==x).lb];}),
+          foot:["Total",Lf.length+" entrega(s)","","","",fmtBRL(tf),"",""],cor:relCorSit(7)}});
+    }else{
+      var Lt=window._epiTrocas||[];
+      tit="EPI · Trocas previstas";per="Vencidas e próximos 30 dias · posição de "+fmtD(hoje())+(epiF.q?" · busca: "+epiF.q:"");arq="epi-trocas-"+hoje();
+      B.push({t:"tab",tit:"Trocas previstas",c:[192,57,43],sub:Lt.length+" troca(s)",
+        R:{cols:[["Colaborador",""],["Função",""],["C.C. Senior",""],["EPI","w"],["Entregue em","c"],["Troca prevista","c"],["Situação","c"],["Ciência",""]],
+          rows:Lt.map(function(x){var e=cpEmp(x.eid)||{};return [epiEmpNome(x.eid),e.func||"",epiCC(x.eid),epiProdNome(x.pid),fmtD(x.data),fmtD(x.troca),epiSit(x,false).lb,
+            x.cie?"Ciente "+fmtD((x.cie.em||"").slice(0,10))+" - "+String(x.cie.por||"").split("@")[0]:x.troca<=epiAddDias(hoje(),epiAviso())?"Pendente":"—"];}),
+          cor:relCorSit(6)}});
+    }
+  }
+  else if(tela==="epicad"){
+    if(epiF.tab==="forn"){
+      tit="EPI · Fornecedores";per=epiK("forn").length+" fornecedor(es) · posição de "+fmtD(hoje());arq="epi-fornecedores";
+      var Mv={};epiK("ent").forEach(function(x){var p=epiGet(x.pid);if(p&&p.fid)Mv[p.fid]=(Mv[p.fid]||0)+epiVal(x);});
+      var F=epiK("forn").sort(function(a,b){return a.nome.localeCompare(b.nome);});
+      B.push({t:"tab",tit:"Fornecedores",c:[14,124,134],R:{cols:[["Fornecedor","w"],["CNPJ","c"],["Contato",""],["Telefone","c"],["E-mail",""],["EPIs","c"],["Total entregue","c"]],
+        rows:F.map(function(f){return [f.nome,f.cnpj||"",f.contato||"",f.fone||"",f.email||"",epiK("prod").filter(function(p){return p.fid===f.id;}).length,fmtBRL(Mv[f.id]||0)];}),
+        foot:["Total",F.length+" fornecedor(es)","","","","",fmtBRL(F.reduce(function(s,f){return s+(Mv[f.id]||0);},0))]}});
+    }else{
+      kp();
+      var P=window._epiProdL||[],nE={};epiK("ent").forEach(function(x){nE[x.pid]=(nE[x.pid]||0)+1;});
+      tit="EPI · Cadastro de EPI";per=(epiF.cat||"Todas as categorias")+(epiF.q?" · busca: "+epiF.q:"")+" · posição de "+fmtD(hoje());arq="epi-cadastro";
+      B.push({t:"tab",tit:"EPIs cadastrados",c:[30,91,198],sub:P.length+" item(ns)",R:{cols:[["EPI","w"],["Categoria",""],["CA","c"],["Validade do CA","c"],["Unid.","c"],["Vida útil","c"],["Custo unit.","c"],["Fornecedor",""],["Entregas","c"],["Situação","c"]],
+        rows:P.map(function(p){var f=epiGet(p.fid);return [p.nome,p.cat||"",p.ca||"sem CA",p.caVal?(epiCaVenc(p)?"vencido ":"")+fmtD(p.caVal):"",p.un||"",(+p.vida||0)+" dias",fmtBRL(+p.custo||0),f?f.nome:"—",nE[p.id]||0,p.ativo===false?"Inativo":"Ativo"];}),
+        cor:function(r,i){if(i===2&&r[2]==="sem CA")return [211,84,0];if(i===3&&/^vencido/.test(r[3]))return [192,57,43];if(i===9&&r[9]==="Inativo")return [140,140,140];return null;}}});
+    }
+  }
+  else if(tela==="cipacheck"){
+    kp();var Lc=window._cpChkL||[],sg={ok:"OK",pend:"PEND.",na:"N/A"};
+    per=cpPerLb()+(cpF.tipo?" · "+CP_TIPOS[cpF.tipo].lb:"")+(cpF.pend?" · só pendentes":"")+(cpF.q?" · busca: "+cpF.q:"");arq="cipa-checklist-"+cpSlug(cpPerLb());
+    var nd=CP_DOCS.length;
+    B.push({t:"tab",tit:"Documentos por acidente",c:[14,124,134],sub:Lc.length+" acidente(s)",R:{cols:[["Nº","c"],["Data","c"],["Colaborador",""],["Tipo",""]].concat(CP_DOCS.map(function(d){return [d.sg,"c"];})).concat([["Entregues","c"],["Pendentes","w"]]),
+      rows:Lc.map(function(a){var dp=cpDocProg(a);return [a.num||"",fmtD(a.data),cpNome(a),cpTipo(a).lb].concat(CP_DOCS.map(function(d){return sg[cpDocSt(a,d.k)];})).concat([dp.ok+"/"+dp.tot,dp.pend.join(", ")||"—"]);}),
+      cor:function(r,i){if(i<4||i>=4+nd)return null;return r[i]==="OK"?[26,122,74]:r[i]==="PEND."?[192,57,43]:[160,160,160];},
+      nota:"OK = entregue · PEND. = pendente · N/A = não se aplica. Documentos: "+CP_DOCS.map(function(d){return d.sg+" = "+d.lb;}).join("; ")+"."}});
+  }
+  else if(tela==="cipaacid"){
+    kp();var La=cpFiltraQ(cpAcids().filter(function(a){return cpNoPer(a);}));
+    var Rg=cpRelDados("geral",La);
+    Rg.retrato=[0,1,3,4,5,6,8,10,16,13,17,18];
+    per=cpPerLb()+(cpF.tipo?" · "+CP_TIPOS[cpF.tipo].lb:"")+(cpF.q?" · busca: "+cpF.q:"");arq="cipa-registro-acidentes-"+cpSlug(cpPerLb());
+    B.push({t:"tab",tit:"Acidentes - "+cpPerLb(),c:[192,57,43],sub:La.length+" registro(s)",R:Rg});
+    if(o.ori==="portrait")B.push({t:"nota",txt:"Retrato traz as colunas principais; para hora, região do corpo, descrição, atestado e INSS gere em paisagem."});
+  }
+  else if(tela==="cipadash"){
+    var Ld=cpAcids().filter(function(a){return cpNoPer(a);});
+    per=cpPerLb()+(cpF.tipo?" · "+CP_TIPOS[cpF.tipo].lb:"");arq="cipa-dashboard-"+cpSlug(cpPerLb());
+    var add=function(k,c){var R=cpRelDados(k,Ld);if(k==="geral")R.retrato=[0,1,3,4,5,6,8,10,16,13,17,18];B.push({t:"tab",tit:R.tit+(k==="mensal"?" - "+R.ano:""),c:c||[10,31,74],sub:R.rows.length+" linha(s)",R:R});};
+    var kc=function(){if(o.kpi){var k=relKpisHtml(cpKpis(Ld));if(k.length)B.push({t:"kpis",it:k});}};
+    if(o.cont==="rel"){var R=cpRelDados(cpF.rel||CP_RELS[0][0],Ld);tit="CIPA · "+R.tit;per=R.per;arq="cipa-"+cpSlug(R.tit)+"-"+cpSlug(R.per);kc();add(R.k);}
+    else if(o.cont==="todos"){tit="CIPA · Relatórios";arq="cipa-relatorios-"+cpSlug(cpPerLb());kc();CP_RELS.forEach(function(r){add(r[0]);});}
+    else{
+      tit="CIPA · Dashboard";kc();gr();
+      [["colab",[192,57,43]],["local",[211,84,0]],["parte",[123,63,160]],["turno",[30,91,198]],["maq",[93,109,126]],["mensal",[10,31,74]]].forEach(function(x){add(x[0],x[1]);});
+    }
+  }
+  return {tit:tit,per:per,arq:arq,B:B};
+}
+function relCorSit(ix){return function(r,i){if(i!==ix)return null;var v=String(r[i]);return /^Vencida/.test(v)?[192,57,43]:/^Trocar hoje/.test(v)?[211,84,0]:/^Em \d/.test(v)?[184,130,10]:/^Substitu/.test(v)?[140,140,140]:/^Em uso/.test(v)?[26,122,74]:null;};}
+// a fonte padrao do PDF (WinAnsi) nao tem setas e alguns simbolos: troca por equivalentes
+function relTxt(s){
+  return String(s==null?"":s).replace(/[↔⇄⇔]/g,"/").replace(/[→⇒➜›]/g,">").replace(/[←⇐‹]/g,"<").replace(/≈/g,"~").replace(/[✓✔]/g,"OK").replace(/[✗✘]/g,"X")
+    .replace(/[\u00a0\u2007\u2009\u202f]/g," ").replace(/[^\x00-\xff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026\u20ac\u2030\u2122\u0152\u0153\u0160\u0161\u0178\u017d\u017e]/g,"");
+}
+function relFmt(v){
+  if(v===null||v===undefined)return "";
+  if(typeof v==="number"){if(Number.isInteger(v))return Math.abs(v)>=10000?v.toLocaleString("pt-BR"):String(v);return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  return relTxt(v);
+}
+// Tabela com quebra de linha nas celulas, larguras automaticas e cabecalho repetido a cada pagina
+function relTab(K,y,R,o){
+  var doc=K.doc,C=K.C,retr=K.H>K.W;
+  var idx=R.cols.map(function(c,i){return i;});if(retr&&R.retrato)idx=R.retrato.filter(function(i){return i<R.cols.length;});
+  var cols=idx.map(function(i){return R.cols[i];}),nc=cols.length;
+  var pick=function(r){return idx.map(function(i){return relFmt(r[i]);});};
+  var rows=R.rows.map(function(r){return {v:pick(r),o:r};}),foot=R.foot?pick(R.foot):null;
+  var fs=nc>15?5.8:nc>12?6.2:nc>9?6.8:7.4;if(retr&&nc>7)fs-=.5;fs=Math.max(5.4,fs);
+  var pad=1.5,lh=fs*0.3528*1.18,vp=1.35,maxL=R.maxL||7,tw=K.cw;
+  // largura natural de cada coluna
+  var amostra=rows.slice(0,500).map(function(r){return r.v;}).concat(foot?[foot]:[]);
+  var W=cols.map(function(c,j){
+    doc.setFont("helvetica","bold");doc.setFontSize(fs+.2);
+    var hw=Math.max.apply(null,String(c[0]).split(/\s+/).map(function(w){return doc.getTextWidth(w);}))+pad*2;
+    doc.setFont("helvetica","normal");doc.setFontSize(fs);
+    var mx=doc.getTextWidth(String(c[0]))*0.6+pad*2,lw=0;
+    amostra.forEach(function(r){var s=r[j];if(!s)return;if(s.length>240)s=s.slice(0,240);var w=doc.getTextWidth(s)+pad*2;if(w>mx)mx=w;
+      var lg=Math.max.apply(null,s.split(/\s+/).map(function(x){return doc.getTextWidth(x);}));if(lg>lw)lw=lg;});
+    var mn=Math.max(hw,Math.min(lw+pad*2,22),7);
+    return {min:mn,nat:Math.max(mn,Math.min(mx,c[1]==="w"?130:62))};
+  });
+  W.forEach(function(w,j){w.k=cols[j][1]==="w"?2.2:1;});
+  var soma=function(t){return W.reduce(function(s,w){return s+Math.max(w.min,Math.min(w.nat,t*w.k));},0);};
+  var natT=W.reduce(function(s,w){return s+w.nat;},0),ws;
+  if(natT<=tw)ws=W.map(function(w){return w.nat*tw/natT;});
+  else{
+    var minT=W.reduce(function(s,w){return s+w.min;},0);
+    if(minT>=tw)ws=W.map(function(w){return w.min*tw/minT;});
+    else{var a=0,b=Math.max.apply(null,W.map(function(w){return w.nat;}));for(var k=0;k<40;k++){var m=(a+b)/2;if(soma(m)>tw)b=m;else a=m;}
+      ws=W.map(function(w){return Math.max(w.min,Math.min(w.nat,a*w.k));});var s2=ws.reduce(function(s,x){return s+x;},0);ws=ws.map(function(x){return x*tw/s2;});}
+  }
+  var x0=K.mg,lim=K.H-13;
+  function linhas(s,w,mx){doc.setFontSize(fs);var l=s?doc.splitTextToSize(s,w-pad*2):[""];if(l.length>mx){l=l.slice(0,mx);var u=l[mx-1];while(u.length>1&&doc.getTextWidth(u+"…")>w-pad*2)u=u.slice(0,-1);l[mx-1]=u+"…";}return l;}
+  function txtCel(l,j,yy,h,bold){
+    var c=cols[j],al=c[1]==="c"?"center":"left",x=al==="center"?xs[j]+ws[j]/2:xs[j]+pad;
+    var y1=yy+(h-l.length*lh)/2+lh*0.78;
+    l.forEach(function(t,k){doc.text(t,x,y1+k*lh,{align:al});});
+  }
+  var xs=[];ws.reduce(function(acc,w,j){xs[j]=acc;return acc+w;},x0);
+  function cab(){
+    doc.setFont("helvetica","bold");doc.setFontSize(fs+.2);
+    var L=cols.map(function(c,j){return linhas(c[0],ws[j],3);}),h=Math.max.apply(null,L.map(function(l){return l.length;}))*lh+vp*2+.6;
+    K.fill(o.cor||C.b);doc.rect(x0,y,tw,h,"F");doc.setTextColor(255,255,255);
+    doc.setFont("helvetica","bold");doc.setFontSize(fs+.2);
+    L.forEach(function(l,j){txtCel(l,j,y,h);});
+    y+=h;
+  }
+  function quebra(h){if(y+h>lim){doc.addPage();y=K.header();K.section((o.titulo||"")+" (continuação)",y,o.cor);y+=4;cab();}}
+  if(!rows.length){K.font(8.5);K.txt([150,150,150]);doc.text("Nenhum registro.",x0+2,y+5);return y+9;}
+  cab();
+  var hl=R.k==="mensal"?function(r){return /^(Total|Taxa)/.test(String(r[0]));}:null;
+  rows.forEach(function(r,i){
+    var dest=hl&&hl(r.o),crs=r.v.map(function(s,j){return R.cor?R.cor(r.o,idx[j]):null;}),bd=r.v.map(function(s,j){return !!(dest||crs[j]||(j===0&&cols[0][1]!=="c"));});
+    var L=r.v.map(function(s,j){doc.setFont("helvetica",bd[j]?"bold":"normal");return linhas(s,ws[j],cols[j][1]==="w"?maxL:4);}),h=Math.max.apply(null,L.map(function(l){return l.length;}))*lh+vp*2;
+    quebra(h);
+    if(dest){K.fill([227,236,248]);doc.rect(x0,y,tw,h,"F");}else if(i%2===1){K.fill([246,248,251]);doc.rect(x0,y,tw,h,"F");}
+    doc.setDrawColor(232,236,242);doc.setLineWidth(.15);doc.line(x0,y+h,x0+tw,y+h);
+    L.forEach(function(l,j){
+      var cr=crs[j];
+      doc.setFont("helvetica",bd[j]?"bold":"normal");doc.setFontSize(fs);
+      var c=cr||(dest?C.b:C.txt);doc.setTextColor(c[0],c[1],c[2]);txtCel(l,j,y,h);
+    });
+    y+=h;
+  });
+  if(foot){
+    doc.setFont("helvetica","bold");doc.setFontSize(fs);
+    var Lf=foot.map(function(s,j){return linhas(s,ws[j],3);}),hf=Math.max.apply(null,Lf.map(function(l){return l.length;}))*lh+vp*2+.4;
+    quebra(hf);K.fill([226,236,246]);doc.rect(x0,y,tw,hf,"F");doc.setTextColor(C.b[0],C.b[1],C.b[2]);
+    doc.setFont("helvetica","bold");doc.setFontSize(fs);Lf.forEach(function(l,j){txtCel(l,j,y,hf);});y+=hf;
+  }
+  doc.setDrawColor(C.line[0],C.line[1],C.line[2]);doc.setLineWidth(.3);doc.line(x0,y,x0+tw,y);
+  return y;
+}
+function relPdfMontar(S,ori){
+  var K=mkPdfKit(relTxt(S.tit),relTxt(S.per),ori),doc=K.doc,C=K.C,E=advEmpDados(),retr=ori==="portrait";
+  var t0=doc.text.bind(doc),sp0=doc.splitTextToSize.bind(doc);
+  doc.text=function(t,x,y,o){return t0(Array.isArray(t)?t.map(relTxt):relTxt(t),x,y,o);};
+  doc.splitTextToSize=function(t,w,o){return sp0(relTxt(t),w,o);};
+  var h0=K.header;
+  K.header=function(){var y=h0();var lin=[E.razao,E.cnpj?"CNPJ "+E.cnpj:""].filter(Boolean).join(" · ");
+    if(lin){K.font(6.6);K.txt([120,128,140]);doc.text(lin,K.mg,K.BANDH-2);}return y;};
+  var y=K.header(),lim=K.H-13;
+  function pagina(h){if(y+h>lim){doc.addPage();y=K.header();}}
+  S.B.forEach(function(b){
+    if(b.t==="kpis"){
+      var n=b.it.length,mxp=retr?4:7,rws=Math.ceil(n/mxp),pp=Math.ceil(n/rws),gap=3,w=(K.cw-gap*(pp-1))/pp,h=19;
+      pagina(rws*(h+gap));
+      b.it.forEach(function(k,i){var r=Math.floor(i/pp),c=i%pp;K.kpi(K.mg+c*(w+gap),y+r*(h+gap),w,h,k.lb,k.v,k.sub,k.c);});
+      y+=rws*(h+gap)+3;
+    }
+    else if(b.t==="info"){
+      var cl=retr?2:3,rw=Math.ceil(b.it.length/cl),ih=rw*6.2+4,cwi=K.cw/cl;
+      pagina(ih+4);K.panel(K.mg,y,K.cw,ih);
+      b.it.forEach(function(p,i){var cx=K.mg+3+(i%cl)*cwi,cy=y+6+Math.floor(i/cl)*6.2;
+        K.font(7,true);K.txt(C.mut);doc.text(String(p[0]).toUpperCase()+":",cx,cy);var lw=doc.getTextWidth(String(p[0]).toUpperCase()+": ");
+        K.font(8.6,true);K.txt(C.ink);var v=String(p[1]||"");while(v.length>3&&doc.getTextWidth(v)>cwi-lw-6)v=v.slice(0,-2);doc.text(v,cx+lw,cy);});
+      y+=ih+5;
+    }
+    else if(b.t==="charts"){
+      var cw2=(K.cw-4)/2,mxH=retr?66:78;
+      for(var i=0;i<b.it.length;i+=2){
+        var par=b.it.slice(i,i+2),dims=par.map(function(g){var iw=cw2-8,ih=iw*g.h/g.w;if(ih>mxH){iw=iw*mxH/ih;ih=mxH;}return {iw:iw,ih:ih};});
+        var ph=Math.max.apply(null,dims.map(function(d){return d.ih;}))+14;
+        if(i===0)pagina(ph+12);else pagina(ph+4);
+        if(i===0){y+=3;K.section("Gráficos",y,C.b);y+=4;}
+        par.forEach(function(g,j){var x=K.mg+j*(cw2+4),d=dims[j];
+          K.panel(x,y,cw2,ph);K.font(8.6,true);K.txt(g.c);
+          var t=g.tit;while(t.length>4&&doc.getTextWidth(t)>cw2-8)t=t.slice(0,-2);doc.text(t,x+4,y+6.2);
+          if(g.sub){K.font(6.4);K.txt(C.mut);var s=g.sub;while(s.length>4&&doc.getTextWidth(s)>cw2-8)s=s.slice(0,-2);doc.text(s,x+4,y+9.6);}
+          doc.setDrawColor(C.line[0],C.line[1],C.line[2]);doc.setLineWidth(.2);doc.line(x+4,y+11.2,x+cw2-4,y+11.2);
+          try{doc.addImage(g.img,"PNG",x+(cw2-d.iw)/2,y+12.4,d.iw,d.ih,undefined,"FAST");}catch(e){}
+        });
+        y+=ph+4;
+      }
+      y+=2;
+    }
+    else if(b.t==="tab"){
+      pagina(26);y+=4;K.section(b.tit,y,b.c);
+      if(b.sub){K.font(7.2);K.txt(C.mut);doc.text(b.sub,K.W-K.mg,y,{align:"right"});}
+      y+=3.5;
+      y=relTab(K,y,b.R,{titulo:b.tit,cor:b.c});
+      if(b.R.nota){K.font(6.6);K.txt(C.mut);var nl=doc.splitTextToSize(b.R.nota,K.cw);pagina(nl.length*3+3);doc.text(nl,K.mg,y+3.6);y+=nl.length*3+2;}
+      y+=5;
+    }
+    else if(b.t==="nota"){
+      K.font(7.4);K.txt(C.mut);var tl=doc.splitTextToSize(b.txt,K.cw);pagina(tl.length*3.4+4);doc.text(tl,K.mg,y+3);y+=tl.length*3.4+4;
+    }
+  });
+  K.finalizar(S.arq+"-"+(retr?"retrato":"paisagem")+".pdf");
 }
 
 </script>
