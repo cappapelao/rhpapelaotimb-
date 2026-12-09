@@ -78,7 +78,7 @@ var _db = {
 };
 
 // Cada tabela em uma linha separada
-var COLECOES = ["emp","oc","pr","idx","cc","oc5","motivos","sensos","motdem","motafas","reaj","grupos","receita","folhafech","percap","orcrh","pcd","adv"];
+var COLECOES = ["emp","oc","pr","idx","cc","oc5","motivos","sensos","motdem","motafas","reaj","grupos","receita","folhafech","percap","orcrh","pcd","adv","cipa","epi"];
 
 window._fbLoad = function(){
   return _sb.from(TABELA).select("id,conteudo").in("id", COLECOES).then(function(r){
@@ -1554,6 +1554,75 @@ select.etab-txt{cursor:pointer;padding-right:1.2rem!important}
 .bal-leg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:11.5px;color:#6b7580;background:#fff;border-radius:10px;padding:.55rem .8rem;margin-top:1rem;box-shadow:0 1px 3px rgba(10,31,74,.05)}
 .bal-leg .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 html[data-tema=azul] .bal-leg{background:rgba(255,255,255,.95)}
+/* ═══ CIPA ═══ */
+.cp-imp{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#e8f5ee,#f3faf6);border:1px solid #bfe3cc;border-radius:12px;padding:.75rem .9rem;margin-bottom:1rem}
+.cp-imp>i{font-size:28px;color:#1a7a4a;flex-shrink:0}
+.cp-imp>div{flex:1;min-width:0}.cp-imp b{display:block;font-size:13px;color:#14532d}.cp-imp small{display:block;font-size:11.5px;color:#4b6b57;margin-top:2px}
+.cp-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#14532d 0%,#1a7a4a 55%,#22a061 100%);color:#fff;border-radius:14px;padding:.85rem 1.2rem;margin-bottom:1rem;box-shadow:0 6px 18px rgba(20,83,45,.22)}
+.cp-hero-ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.cp-hero-n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cp-hero-t{flex:1;min-width:0}.cp-hero-t b{display:block;font-size:15px}.cp-hero-t small{display:block;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-hero-r{text-align:right;background:rgba(255,255,255,.12);border-radius:10px;padding:.4rem .75rem;flex-shrink:0}
+.cp-hero-r span{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.85}.cp-hero-r b{font-size:18px}
+.cp-tab td.wrap,.cp-tab th.wrap{white-space:normal;min-width:180px;max-width:320px}
+.cp-tab td{vertical-align:middle}
+.cp-tab tbody td{white-space:normal}
+.cp-tab td .hint{line-height:1.3}
+.cp-tab .ibedt,.cp-tab .ibdel{font-size:16px;padding:2px}
+.cp-chk th{font-size:9.5px!important;letter-spacing:.2px!important;white-space:normal!important;min-width:58px;line-height:1.15}
+.cp-doc{width:28px;height:26px;border-radius:7px;border:none;display:inline-flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;padding:0;transition:transform .1s}
+.cp-doc:not([disabled]):hover{transform:scale(1.12)}
+.cp-doc.ok{background:#dcf1e4;color:#1a7a4a}.cp-doc.pend{background:#fbe2de;color:#c0392b}.cp-doc.na{background:#f1f3f6;color:#b3bac4}
+.cp-doc[disabled]{cursor:default}
+.cp-leg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:.7rem;font-size:12px;font-weight:700;color:#5f6b7a}
+.cp-leg>span{display:inline-flex;align-items:center;gap:6px}.cp-leg .cp-doc{width:22px;height:20px;font-size:12px}
+.cp-prog{display:flex;align-items:center;gap:6px;min-width:86px}
+.cp-prog-b{flex:1;height:6px;background:#eef1f6;border-radius:4px;overflow:hidden}.cp-prog-b div{height:100%;border-radius:4px}
+.cp-prog span{font-size:11px;font-weight:800;color:#5f6b7a;min-width:30px;text-align:right}
+.cp-ib{padding:.25rem .55rem!important;font-size:12px!important}
+.cp-sec{font-size:11px;font-weight:800;color:#0A1F4A;text-transform:uppercase;letter-spacing:.4px;margin:.5rem 0 .55rem;display:flex;align-items:center;gap:6px;border-bottom:1px solid #eef1f6;padding-bottom:.3rem}
+.cp-sec i{font-size:15px;color:#1a7a4a}
+.cp-fr4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.cp-late{color:#c0392b;font-weight:800}
+.cp-rels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cp-rel{border:1.5px solid #dfe5ee;background:#fff;color:#4b5563;font-size:12px;font-weight:700;border-radius:9px;padding:.4rem .75rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cp-rel i{font-size:15px;color:#8a94a0}.cp-rel:hover{border-color:#b9c6d8}
+.cp-rel.on{background:#0A1F4A;border-color:#0A1F4A;color:#fff}.cp-rel.on i{color:#9cc3ff}
+.cp-hht{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cp-chip{display:inline-flex;align-items:center;gap:8px;background:#e8f0fc;color:#0A1F4A;border-radius:10px;padding:.4rem .5rem .4rem .75rem;font-size:12.5px;margin-bottom:12px}
+.cp-chip>i{color:#1E5BC6}.cp-chip button{background:#fff;border:none;border-radius:7px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:#5f6b7a;cursor:pointer}
+html[data-tema=azul] .cp-chip{background:rgba(255,255,255,.92)}
+.cp-land{page:cpland}
+@page cpland{size:A4 landscape;margin:10mm 12mm}
+@media(max-width:900px){.cp-fr4{grid-template-columns:1fr 1fr}.cp-hht{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-hero{flex-wrap:wrap}}
+.cp-chk td:nth-child(3){min-width:150px}
+.ux-kpis.cp-k7{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+@media print{html.adv-printing #adv-print-area .adv-body{min-height:0}}
+/* Quadro de Seguranca (placar de dias sem acidente) */
+.cp-q-wrap{max-width:900px;margin:0 auto 1rem;background:transparent}
+.cp-q{container-type:inline-size;width:100%;aspect-ratio:1.91;background:#fff;border:3px solid #1a9a48;border-radius:6px;box-shadow:0 8px 28px rgba(10,31,74,.14);font-family:Arial,Helvetica,sans-serif;color:#000;overflow:hidden}
+.cp-q-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:1.4cqw 2.4cqw 1.6cqw;
+  background-image:linear-gradient(#e7ebe8 1px,transparent 1px);background-size:100% 3.3cqw}
+.cp-q-hd{display:flex;align-items:center;justify-content:space-between;gap:2cqw;border-bottom:.25cqw solid #e2e6e3;padding-bottom:1.2cqw}
+.cp-q-logo{width:20cqw;display:flex;align-items:center}.cp-q-logo img{width:100%;height:auto;display:block}
+.cp-q-tt{flex:1;text-align:center;color:#1fae4f;font-weight:800;font-size:6.2cqw;letter-spacing:.1cqw;line-height:1}
+.cp-q-selo{width:10cqw;height:10cqw}.cp-q-selo svg{width:100%;height:100%;display:block}
+.cp-q-l{text-align:center;font-weight:800;font-size:5.6cqw;line-height:1.12;white-space:nowrap}
+.cp-q-box{display:inline-block;min-width:12cqw;padding:0 1.6cqw;border:.25cqw solid #222;color:#f00;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums;vertical-align:baseline}
+.cp-q-box.wide{min-width:19cqw}
+.cp-q-fr{text-align:center;color:#1fae4f;font-weight:800;font-size:2.3cqw;font-style:normal}
+html[data-tema=escuro] .cp-q{filter:invert(1) hue-rotate(180deg)}
+html[data-tema=escuro] .cp-q img{filter:none!important}
+.cp-q-wrap:fullscreen{max-width:none;margin:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+.cp-q-wrap:fullscreen .cp-q{width:min(96vw,calc(96vh*1.91));border-width:6px;box-shadow:none}
+@media print{html.adv-printing #adv-print-area.cp-qprint{width:270mm}html.adv-printing .cp-qprint .cp-q{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* ═══ CONTROLE DE EPI ═══ */
+.epi-lin{display:grid;grid-template-columns:minmax(0,3fr) 70px 110px 150px 30px;gap:8px;align-items:end;padding:.5rem .6rem;background:#f6f8fb;border:1px solid #e6ebf2;border-radius:10px;margin-bottom:6px}
+.epi-lin .ibdel{margin-bottom:6px}
+.epi-alerta{display:flex;gap:12px;align-items:center;background:#fdebd9;border:1px solid #f5c9a0;color:#7a3d06;border-radius:10px;padding:.7rem .85rem;margin-bottom:.8rem}
+.epi-alerta>i{font-size:28px;color:#d35400;flex-shrink:0}.epi-alerta b{display:block;font-size:13.5px}.epi-alerta small{display:block;font-size:12px;opacity:.85}
+.nb-bdg.epi{background:#d35400}
+@media(max-width:800px){.epi-lin{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1583,6 +1652,7 @@ html[data-tema=azul] .bal-leg{background:rgba(255,255,255,.95)}
         <span><i class="ti ti-chart-infographic"></i>Indicadores de RH</span>
         <span><i class="ti ti-file-alert"></i>Advertências</span>
         <span><i class="ti ti-wheelchair"></i>PCD e Aprendizes</span>
+        <span><i class="ti ti-shield-check"></i>CIPA e Acidentes</span>
       </div>
     </div>
     <div class="lgx-foot">© <span id="lgx-ano"></span> Timbó Papéis Especiais</div>
@@ -1644,6 +1714,17 @@ html[data-tema=azul] .bal-leg{background:rgba(255,255,255,.95)}
       <button class="nb" id="nb-aprendiz" onclick="go('aprendiz')" title="Gestão de Menor Aprendiz"><i class="ti ti-school" style="font-size:18px;flex-shrink:0"></i><span class="nl">Gestão de Menor Aprendiz</span></button>
       <button class="nb" id="nb-retencao" onclick="go('retencao')" title="Retenção de Colaboradores"><i class="ti ti-user-check" style="font-size:18px;flex-shrink:0"></i><span class="nl">Retenção de Colaboradores</span></button>
       <button class="nb" id="nb-advertencias" onclick="go('advertencias')" title="Advertências e Suspensões"><i class="ti ti-file-alert" style="font-size:18px;flex-shrink:0"></i><span class="nl">Advertências e Suspensões</span></button>
+      <div class="nb-sec"><span class="nl">CIPA</span></div>
+      <button class="nb" id="nb-cipaquadro" onclick="go('cipaquadro')" title="Quadro de Segurança"><i class="ti ti-shield-check" style="font-size:18px;flex-shrink:0"></i><span class="nl">Quadro de Segurança</span></button>
+      <button class="nb" id="nb-cipadash" onclick="go('cipadash')" title="Dashboard e Relatórios"><i class="ti ti-chart-pie" style="font-size:18px;flex-shrink:0"></i><span class="nl">Dashboard e Relatórios</span></button>
+      <button class="nb" id="nb-cipaacid" onclick="go('cipaacid')" title="Registro de Acidentes"><i class="ti ti-first-aid-kit" style="font-size:18px;flex-shrink:0"></i><span class="nl">Registro de Acidentes</span></button>
+      <button class="nb" id="nb-cipacheck" onclick="go('cipacheck')" title="Checklist de Acidentes"><i class="ti ti-checklist" style="font-size:18px;flex-shrink:0"></i><span class="nl">Checklist de Acidentes</span></button>
+      <button class="nb" id="nb-cipacarta" onclick="go('cipacarta')" title="Carta de Acidente"><i class="ti ti-mail" style="font-size:18px;flex-shrink:0"></i><span class="nl">Carta de Acidente</span></button>
+      <button class="nb" id="nb-cipaplano" onclick="go('cipaplano')" title="Plano de Ação"><i class="ti ti-list-check" style="font-size:18px;flex-shrink:0"></i><span class="nl">Plano de Ação</span><span class="nb-bdg" id="nb-bdg-cipa"></span></button>
+      <div class="nb-sec"><span class="nl">Controle de EPI's</span></div>
+      <button class="nb" id="nb-epidash" onclick="go('epidash')" title="Dashboard de EPI"><i class="ti ti-chart-pie-2" style="font-size:18px;flex-shrink:0"></i><span class="nl">Dashboard de EPI</span></button>
+      <button class="nb" id="nb-epient" onclick="go('epient')" title="Entrega de EPI"><i class="ti ti-package" style="font-size:18px;flex-shrink:0"></i><span class="nl">Entrega de EPI</span><span class="nb-bdg epi" id="nb-bdg-epi"></span></button>
+      <button class="nb" id="nb-epicad" onclick="go('epicad')" title="Cadastro de EPI e Fornecedores"><i class="ti ti-shield-half" style="font-size:18px;flex-shrink:0"></i><span class="nl">Cadastro de EPI e Fornecedores</span></button>
       <div class="nb-sec"><span class="nl">Alocação de Custos</span></div>
       <button class="nb" id="nb-centros" onclick="go('centros')" title="C.C. Senior"><i class="ti ti-building" style="font-size:18px;flex-shrink:0"></i><span class="nl">C.C. Senior</span></button>
       <button class="nb" id="nb-vincularcc" onclick="go('vincularcc')" title="Vincular C.C. Senior"><i class="ti ti-link" style="font-size:18px;flex-shrink:0"></i><span class="nl">Vincular C.C. Senior</span></button>
@@ -1705,6 +1786,15 @@ html[data-tema=azul] .bal-leg{background:rgba(255,255,255,.95)}
     <div id="p-retencao" class="page"></div>
     <div id="p-faltometro" class="page"></div>
     <div id="p-advertencias" class="page"></div>
+    <div id="p-cipaquadro" class="page"></div>
+    <div id="p-cipadash" class="page"></div>
+    <div id="p-cipaacid" class="page"></div>
+    <div id="p-cipacheck" class="page"></div>
+    <div id="p-cipacarta" class="page"></div>
+    <div id="p-cipaplano" class="page"></div>
+    <div id="p-epidash" class="page"></div>
+    <div id="p-epient" class="page"></div>
+    <div id="p-epicad" class="page"></div>
     <div id="p-indrh" class="page"></div>
     <div id="p-backup" class="page"></div>
     <div id="p-acessos" class="page"></div>
@@ -1721,7 +1811,7 @@ html[data-tema=azul] .bal-leg{background:rgba(255,255,255,.95)}
 // ═══════════════════════════════════════
 // DB GLOBAL
 // ═══════════════════════════════════════
-var DB={emp:[],oc:[],pr:[],idx:[],cc:[],oc5:[],motivos:[],sensos:[],motdem:[],motafas:[],reaj:[],grupos:[],receita:[],folhafech:[],percap:[],orcrh:[],pcd:[],adv:[]};
+var DB={emp:[],oc:[],pr:[],idx:[],cc:[],oc5:[],motivos:[],sensos:[],motdem:[],motafas:[],reaj:[],grupos:[],receita:[],folhafech:[],percap:[],orcrh:[],pcd:[],adv:[],cipa:[],epi:[]};
 var SAVE_TIMER=null;
 
 function dbLoad(){
@@ -1868,6 +1958,7 @@ function entrarApp(){
     if(!t0){throw new Error("Nenhuma tela liberada para este usuario.");}
     go(t0);
     if(typeof checkAniversarios==="function"&&permTela("employees")!=="nenhum")setTimeout(checkAniversarios,400);
+    if(typeof epiAlerta==="function")setTimeout(epiAlerta,1300);
     _resetInat();
     if(permTela("employees")==="editar")aplicarSeedColab();
     if(typeof autoBackup==="function")setTimeout(autoBackup,1500);
@@ -2315,11 +2406,11 @@ function go(p){
   pg=p;
   try{sbBadge();}catch(e){}
   document.getElementById("main").classList.toggle("ro-mode",!!ACESSO&&permTela(p)==="ver");
-  ({dashboard:rDash,centros:rCC,vincularcc:rVcc,employees:function(){empCtx='cad';rEmp();},reajustes:rReaj,grupos:rGrupos,direcionar:rDir,balanc:rBal,resumo:function(){empCtx='res';rResumo();},folha:rFolha,percap:rPercap,faltantes:rFaltantes,orcrh:rOrc,categorias:rCats,monitor:rMon,"5s":r5S,lancamento:rLanc,premios:rPrem,indices:rIdx,encargos:rEnc,motivos:rMotivos,relatorio:rRel,calendario:rCal,pcd:rPcd,aprendiz:rApr,retencao:rRet,faltometro:rFal,advertencias:rAdv,indrh:rInd,backup:function(){BKP_LISTA=null;rBkp();},acessos:function(){ACS_LISTA=null;rAcessos();}})[p]();
+  ({dashboard:rDash,centros:rCC,vincularcc:rVcc,employees:function(){empCtx='cad';rEmp();},reajustes:rReaj,grupos:rGrupos,direcionar:rDir,balanc:rBal,resumo:function(){empCtx='res';rResumo();},folha:rFolha,percap:rPercap,faltantes:rFaltantes,orcrh:rOrc,categorias:rCats,monitor:rMon,"5s":r5S,lancamento:rLanc,premios:rPrem,indices:rIdx,encargos:rEnc,motivos:rMotivos,relatorio:rRel,calendario:rCal,pcd:rPcd,aprendiz:rApr,retencao:rRet,faltometro:rFal,advertencias:rAdv,cipaquadro:rCipaQuadro,cipadash:rCipaDash,cipaacid:rCipaAcid,cipacheck:rCipaCheck,cipacarta:rCipaCarta,cipaplano:rCipaPlano,epidash:rEpiDash,epient:rEpiEnt,epicad:rEpiCad,indrh:rInd,backup:function(){BKP_LISTA=null;rBkp();},acessos:function(){ACS_LISTA=null;rAcessos();}})[p]();
 }
 // Oculta o subtitulo da secao quando nenhuma tela dela esta liberada
 // ═══ MENU LATERAL: cores por secao, secoes recolhiveis, busca e destaques ═══
-var SB_COR={"PAINÉIS":"#1E5BC6","LANÇAMENTOS":"#c0392b","COLABORADORES":"#0e7c86","ALOCAÇÃO DE CUSTOS":"#7b3fa0","CUSTOS DE PESSOAL":"#d35400","PARÂMETROS":"#5d6d7e","SISTEMA":"#34495e"};
+var SB_COR={"PAINÉIS":"#1E5BC6","LANÇAMENTOS":"#c0392b","COLABORADORES":"#0e7c86","CIPA":"#1a7a4a","CONTROLE DE EPI'S":"#d35400","ALOCAÇÃO DE CUSTOS":"#7b3fa0","CUSTOS DE PESSOAL":"#d35400","PARÂMETROS":"#5d6d7e","SISTEMA":"#34495e"};
 function sbFechadas(){try{return JSON.parse(localStorage.getItem("timbo_menu_fech")||"[]");}catch(e){return [];}}
 function sbSetFechadas(a){try{localStorage.setItem("timbo_menu_fech",JSON.stringify(a));}catch(e){}}
 function sbSecItens(sc){var l=[],el=sc.nextElementSibling;while(el&&!el.classList.contains("nb-sec")){if(el.classList.contains("nb"))l.push(el);el=el.nextElementSibling;}return l;}
@@ -4367,6 +4458,15 @@ var TELAS=[
   {k:"aprendiz",lb:"Gestão de Menor Aprendiz",ic:"ti-school"},
   {k:"retencao",lb:"Retenção de Colaboradores",ic:"ti-user-check",soVer:true},
   {k:"advertencias",lb:"Advertências e Suspensões",ic:"ti-file-alert"},
+  {k:"cipaquadro",lb:"CIPA - Quadro de Segurança",ic:"ti-shield-check"},
+  {k:"cipadash",lb:"CIPA - Dashboard e Relatórios",ic:"ti-chart-pie"},
+  {k:"cipaacid",lb:"CIPA - Registro de Acidentes",ic:"ti-first-aid-kit"},
+  {k:"cipacheck",lb:"CIPA - Checklist de Acidentes",ic:"ti-checklist"},
+  {k:"cipacarta",lb:"CIPA - Carta de Acidente",ic:"ti-mail"},
+  {k:"cipaplano",lb:"CIPA - Plano de Ação",ic:"ti-list-check"},
+  {k:"epidash",lb:"EPI - Dashboard de EPI",ic:"ti-chart-pie-2"},
+  {k:"epient",lb:"EPI - Entrega de EPI (aviso de troca)",ic:"ti-package"},
+  {k:"epicad",lb:"EPI - Cadastro de EPI e Fornecedores",ic:"ti-shield-half"},
   {k:"centros",lb:"C.C. Senior",ic:"ti-building"},
   {k:"vincularcc",lb:"Vincular C.C. Senior",ic:"ti-link"},
   {k:"grupos",lb:"C.C. Infomódulus",ic:"ti-category"},
@@ -13190,6 +13290,1631 @@ function cbSalvar(){
   dbSave();balFechar();cbEst=null;filtEmp();if(typeof empMesInfo==="function")empMesInfo();
   showSync("Cesta basica atualizada para "+n+" colaborador"+(n>1?"es":"")+" em "+fmtM(m),true);setTimeout(function(){var sb=document.getElementById("sync-bar");if(sb)sb.style.display="none";},2400);
 }
+</script>
+<script>
+// ═══════════════════════════════════════
+// CIPA - ACIDENTES, CHECKLIST, CARTA DE ACIDENTE, PLANO DE ACAO, DASHBOARD E RELATORIOS
+// Tudo fica na colecao DB.cipa:
+//  {id:"cfg",k:"cfg",hht:{"AAAA-MM":horas},modelo:html,imp:data}            configuracao
+//  {id,k:"acid",num,data,hora,turno,tipo,eid,nome,func,setor,local,maq,parte,reg,desc,
+//   epi,cat,atest,diasAt,inss,diasInss,aso,asoHora,ret,docs:{k:"ok"|"pend"|"na"},obs,html}   acidente
+//  {id,k:"acao",aid,oque,porque,onde,resp,respNome,prazo,como,quanto,st,concl,efic,obs}    plano de acao (5W2H)
+// O colaborador vem do Cadastro de Colaborador (eid). Terceiros/nao cadastrados ficam so com o nome.
+// ═══════════════════════════════════════
+var CP_TIPOS={tipico:{lb:"Típico",c:"#c0392b",bg:"#fbe9e7",ic:"ti-alert-octagon"},
+  trajeto:{lb:"Trajeto",c:"#d35400",bg:"#fdebd9",ic:"ti-road"},
+  incidente:{lb:"Incidente",c:"#b8820a",bg:"#fdf3e1",ic:"ti-alert-triangle"},
+  doenca:{lb:"Doença Ocupacional",c:"#7b3fa0",bg:"#f3eaf8",ic:"ti-stethoscope"}};
+var CP_TURNOS=["1°","2°","3°","Comercial","Terceiro"];
+var CP_REG=["Cabeça","Olho","Tronco / Costas","Braço","Mão","Dedo","Perna","Joelho","Tornozelo","Pé","Corpo / Múltiplas"];
+var CP_REGX=[["Olho",/olho/],["Cabeça",/cabeca|rosto|face|testa/],["Dedo",/dedo|polegar|dedao|mindinho/],["Mão",/\bmaos?\b|palma|carpo|punho/],
+  ["Braço",/braco|ombro|cotovelo|\bm\.\s?s\b/],["Tronco / Costas",/costas|coluna|tronco|torax|abdom|lombar/],["Joelho",/joelho/],
+  ["Perna",/perna|coxa|\bm\.\s?i\b/],["Tornozelo",/tornozelo/],["Pé",/\bpes?\b/]];
+var CP_DOCS=[{k:"inv",lb:"Investigação do Acidente",sg:"Investigação"},{k:"fotos",lb:"Evidências do Acidente (fotos)",sg:"Fotos"},
+  {k:"plano",lb:"Plano de Ações Corretivas e Preventivas",sg:"Plano de ação"},{k:"cat",lb:"Cópia da CAT",sg:"CAT"},
+  {k:"atest",lb:"Cópia do Atestado",sg:"Atestado"},{k:"encinss",lb:"Cópia do Encaminhamento Médico ao INSS",sg:"Enc. INSS"},
+  {k:"req",lb:"Cópia do Requerimento do Benefício",sg:"Req. benefício"},{k:"pericia",lb:"Comunicado de Decisão da Perícia Médica",sg:"Perícia"},
+  {k:"aso",lb:"ASO Retorno ao Trabalho",sg:"ASO retorno"}];
+var CP_ST={pend:{lb:"Pendente",c:"#c0392b",bg:"#fbe9e7",ic:"ti-clock"},and:{lb:"Em andamento",c:"#1E5BC6",bg:"#e8f0fc",ic:"ti-progress"},
+  ok:{lb:"Concluída",c:"#1a7a4a",bg:"#e4f4ea",ic:"ti-circle-check"},canc:{lb:"Cancelada",c:"#6b7580",bg:"#eef1f5",ic:"ti-circle-x"}};
+var CP_REV="05/11/2025";
+var CP_SEED=[{"num":"001/2025","data":"2025-02-28","turno":"2°","tipo":"tipico","nome":"David Schlikmann","func":"Auxiliar de Produção","local":"Calandra","maq":"Calandra","parte":"Carpo direito","desc":"Ao efetuar a limpeza do equipamento colaborador deixou o raspador levantado. Esbarrou na lâmina, causando corte.","cat":"nao","diasAt":2,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"002/2025","data":"2025-05-05","turno":"1°","tipo":"tipico","nome":"Christopher Antunes Ewald","func":"Auxiliar de Produção","local":"Folhadeira 6","maq":"Esteira","parte":"Dedo anelar da mão esquerda","desc":"Ao puxar o papel encostou os dedos em um dos roletes da máquina, que os puxou e prensou.","cat":"sim","diasAt":5,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"003/2025","data":"2025-06-18","turno":"3°","tipo":"tipico","nome":"Kelvin Eduardo de Almeida","func":"Auxiliar de Produção","local":"Folhadeira 5","maq":"Esteira","parte":"Palma da mão esquerda","desc":"Ao fazer empilhamento de folhas, encostou a palma da mão na esteira, que puxou para dentro prensando a mão.","cat":"nao","diasAt":15,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"004/2025","data":"2025-09-05","turno":"3°","tipo":"tipico","nome":"Elton Junior Miranda do Nascimento","func":"Operador de Folheadeira 1-4","local":"Folhadeira 6","maq":"Facão de corte","parte":"Região interior do braço esquerdo e joelho esquerdo","desc":"Colaborador foi regular cilindro com o equipamento ligado,  escorregou na esteira e apoiou-se no mecanismo de corte, acionando o facão.","cat":"nao","diasAt":8,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"005/2025","data":"2025-10-06","turno":"Comercial","tipo":"tipico","nome":"Ivan Ulrich","func":"Expedidor","local":"Expedição","maq":"Paleteira Elétrica","parte":"Dedo anelar da mão esquerda","desc":"Estava realizando o embalamento dos fardos de papel e foi realizar um ajuste na paleteira. O colega que estava operando a paleteira não viu que ele estava com a mão e acionou a descida do equipamento.","cat":"sim","diasAt":7,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"006/2025","data":"2025-10-09","turno":"3°","tipo":"tipico","nome":"Carlos Eduardo Silva dos Santos","func":"Operador de Preparo de Massa","local":"Hidrapulper","maq":"Maquita","parte":"Dedo polegar e anelar da mão direita","desc":"Foi utilizar a maquita para fazer uma \"ferramenta\" de corte e perdeu o controle da ferramenta, ocasionando o corte.","cat":"sim","diasAt":15,"diasInss":33,"inss":"sim","atest":"sim"},{"num":"007/2025","data":"2025-10-18","turno":"3°","tipo":"tipico","nome":"Fernando Pereira Martins","func":"Operador de Calandra","local":"Folhadeira 6","maq":"Paleteira","parte":"Pé direito","desc":"Estava transferindo papel com o uso da paleteira da máquina para a prensa. Escorregou devido a água no piso e a roda da paleteira passou sobre o pé do colaborador que servia de apoio. Resultou em esmagamento e fratura.","cat":"sim","diasAt":15,"diasInss":0,"inss":"sim","atest":"sim","obs":"Afastada em 102 dias"},{"num":"008/2025","data":"2025-10-20","turno":"2°","tipo":"trajeto","nome":"Alexandre Bueno Ribeiro","func":"Operador de Preparo de Massa","local":"Trânsito","maq":"Bicicleta Elétrica","parte":"Cabeça","desc":"Colidiu com outra bicicleta.. Caiu na via e atingiu a cabeça, sendo atendido pelo Corpo de Bombeiros e encaminhado ao Hospital Oase.","cat":"sim","diasAt":15,"diasInss":30,"inss":"sim","atest":"sim"},{"num":"009/2025","data":"2025-11-06","turno":"1°","tipo":"incidente","nome":"Leandro Caua Ferreira Lira","func":"Auxiliar de Produção","local":"Corte","maq":"Paleteira","parte":"Pé esquerdo","cat":"nao","diasAt":15,"diasInss":0,"inss":"sim","atest":"sim","obs":"Afastada em 77 dias"},{"num":"010/2025","data":"2025-11-12","turno":"1°","tipo":"incidente","nome":"Silmara Machado de Jesus Mariano","func":"Operador de Máquina","local":"Folhadeira 6","maq":"Tanques de massa","parte":"Queda","desc":"Ao transitar pela prancha no porão de massa escorregou por conta da massa do tanque que transbordou e caiu.","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"011/2025","data":"2025-11-22","turno":"2°","tipo":"trajeto","nome":"Izael Dalmacio Lima","func":"Operador de máquina","local":"Trânsito","maq":"Moto","parte":"Fratura em perna","desc":"Colidiu contra um carro fronta. No impacto teve escoriações e fratura exposta na perna direita","cat":"sim","diasAt":0,"diasInss":90,"inss":"sim","atest":"nao"},{"num":"012/2025","data":"2025-12-09","turno":"1°","tipo":"trajeto","nome":"Edgar Luciano dos Santos","func":"Operador de Preparo de Massa","local":"Trânsito","maq":"Bicicleta","parte":"Fratura na mão esquerda","desc":"Colidiu contra outra bicicleta. Batendo guidão com guidão, no impacto acabou batendo a mão no guidão e ocasionando a fratura","cat":"sim","diasAt":15,"diasInss":20,"inss":"sim","atest":"sim"},{"num":"001/2026","data":"2026-01-16","tipo":"tipico","nome":"Neri Pereira","func":"Coordenador de Manutenção","local":"Caldeira","maq":"Rosca do queimador da caldeira","parte":"Dedo mindinho M.E","diasAt":60,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"002/2026","data":"2026-01-16","tipo":"incidente","nome":"Alexandre Bueno","func":"Operador de Hidrapulper","local":"Hidrapulper","maq":"Corante","parte":"Olho direito","desc":"Ao colocar corante no hidrapulper respigou no olho","cat":"nao","diasAt":2,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"003/2026","data":"2026-01-24","tipo":"tipico","nome":"Laercio Marcio Bortolotti","func":"Operador de Empilhadeira","local":"Empilhadeira","maq":"Empilhadeira","parte":"Perna","desc":"Ao abrir a tampa para verificar o motor e agua da empilhadeira o radiador acabou estourando e vindo agua no corpo do operador","cat":"nao","diasAt":10,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"004/2026","data":"2026-02-17","tipo":"incidente","nome":"Debora C. Felini","func":"Auxiliar de Produção","local":"Circular","maq":"Palete","parte":"Perna","desc":"Ao movimentar o palete a mesma não viu prego onde o mesmo perfurou a perna","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"005/2026","data":"2026-02-18","tipo":"incidente","nome":"João Emanoel da Silva","func":"Operador de ETE","local":"ETE","maq":"Faca","parte":"Dedão da mão esquerda","desc":"Ao manusear faca para realizar um corte a mesma escapou da mão fazendo um corte no dedo superfical","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"006/2026","data":"2026-02-20","tipo":"incidente","nome":"Ivan Urlch","func":"Expedidor","local":"Expedição","maq":"Palete de papel","parte":"Perna","desc":"Ao passar acabou esbarrando no palete de papel onde pegou uma ponta do papel e fez uma arranhão superficial","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"007/2026","data":"2026-03-08","tipo":"incidente","nome":"Daniel Sabastian Bilat Paz","func":"Operador de Caldeira","local":"Caldeira","maq":"Tambor de cinzas","parte":"Perna","desc":"Ao retirar o tambor de cinzas da caldeira, havia brasa quente ainda e acabou encostando tambor e fazendo queimadura","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"008/2026","data":"2026-03-19","tipo":"incidente","nome":"Alyson Vinicius Leal","func":"Operador de Máquina","local":"Folhadeira","maq":"Facão de Corte MP06","parte":"Dedão da mão esquerda","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"009/2026","data":"2026-04-13","tipo":"trajeto","nome":"Mateus da Luz Dias","func":"Auxiliar de Produção","local":"Folhadeira","maq":"Trajeto","parte":"Mãos, dedos e ombro","desc":"Ao se direcionar para casa o mesmo não viu o buraco e acabou caindo","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao"},{"num":"010/2026","data":"2026-05-07","tipo":"incidente","nome":"Manuela Alejandro","func":"Auxiliar de Produção","local":"Secador 6","maq":"Tela da esteira do secador 6","parte":"Dedo indicador","desc":"Ao colocar papel na esteira, a tela esta soltando onde um ferro soltou acabou encostando dedo e fazendo um corte superficial","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao","obs":"Foi passado para Neri(manutenção) verificar as telas"},{"num":"011/2026","data":"2026-05-26","tipo":"incidente","nome":"Claudio de Oliveira","func":"Auxiliar de Produção","local":"Equalização","maq":"Palete/ Parede","parte":"Dedo polegar","desc":"Ao colocar o palete junto com colega o mesmo deixou dedo onde ao encostar na parede foi prensado contra","cat":"nao","diasAt":3,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"012/2026","data":"2026-07-20","tipo":"tipico","nome":"Priscila ( Terceirizada)","func":"Terceirizada","local":"Carimbadeira","maq":"Rolo Carimbadeira","parte":"Dedo indicador direito","desc":"Prensou a ponta do dedo no rolo da carimbadeira","cat":"nao","diasAt":21,"diasInss":0,"inss":"nao","atest":"sim","turno":"Terceiro"},{"num":"013/2026","data":"2026-07-20","tipo":"incidente","nome":"Evelásio Radatz","func":"Marceneiro","local":"Marcenaria","parte":"Dedo anelar direito","desc":"Estava cortando papel, caiu em cima do dedo e prensou.","cat":"nao","diasAt":0,"diasInss":0,"inss":"nao","atest":"nao","obs":"Phillipe fez curativo e não foi necessário atendimento médico"},{"num":"014/2026","data":"2026-07-20","tipo":"tipico","nome":"Ralf Withoeft","func":"Auxiliar de Produção","local":"Palete","maq":"Palete","parte":"Braço direito","desc":"Tropeçou e para não cair se segurou com braço, ocasionando uma trinca.","cat":"nao","diasAt":45,"diasInss":0,"inss":"nao","atest":"sim","obs":"Cirurgia","setor":"Equalização","hora":"13:30","aso":"2026-09-10"},{"num":"015/2026","data":"2026-08-15","tipo":"incidente","nome":"Daniel Sobreira de Barros","func":"Op de maquina","local":"Equalização","maq":"paleteira","parte":"tornozelo direito","desc":"Ao utilizar paleteira passou por um burraco onde tornceu o pé e passou com a paleteira por cima","cat":"sim","diasAt":4,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"016/2026","data":"2026-09-14","tipo":"incidente","nome":"Jania Alexandra","func":"Auxiliar de Produção","local":"Secador 5","maq":"Queda da prórpria altura","parte":"corpo","desc":"Ao retisr papel do secador acabou na acomapnhando a colega se desquilibrou e caiu","cat":"sim","diasAt":3,"diasInss":0,"inss":"nao","atest":"sim"},{"num":"017/2026","data":"2026-09-21","tipo":"incidente","nome":"Henri Tomasoni","func":"Operador de corte","local":"Calandra 1 e 2","maq":"Queda da prórpria altura","parte":"Costas e braço","desc":"Tropeçou em uma palete e acabou caindo, protegeu a cabeça e acabou batendo costas e braços no chão","cat":"sim","diasAt":3,"diasInss":0,"inss":"nao","atest":"sim"}];
+var cpF={ano:null,mes:"",tipo:"",q:"",view:"dash",rel:"geral",pend:false,st:"abertas",aid:"",qp:""};
+
+// ── Dados ──
+function cpAll(){if(!DB.cipa)DB.cipa=[];return DB.cipa;}
+function cpAcids(){return cpAll().filter(function(x){return x.k==="acid";});}
+function cpAcoes(){return cpAll().filter(function(x){return x.k==="acao";});}
+function cpGet(id){return cpAll().find(function(x){return x.id===id;})||null;}
+function cpPut(o){var l=cpAll(),i=l.findIndex(function(x){return x.id===o.id;});if(i>=0)l[i]=o;else l.push(o);}
+function cpCfg(){return cpAll().find(function(x){return x.id==="cfg";})||{id:"cfg",k:"cfg",hht:{}};}
+function cpSetCfg(fn){var l=cpAll(),c=l.find(function(x){return x.id==="cfg";});if(!c){c={id:"cfg",k:"cfg",hht:{}};l.push(c);}if(!c.hht)c.hht={};fn(c);dbSave();}
+function cpRO(t){return !!ACESSO&&permTela(t||pg)!=="editar";}
+function cpEmp(id){return id?DB.emp.find(function(e){return e.id===id;})||null:null;}
+function cpNome(a){var e=cpEmp(a&&a.eid);return e?e.nome:(a&&a.nome)||"Não informado";}
+function cpFunc(a){if(a.func)return a.func;var e=cpEmp(a.eid);return e&&e.func||"";}
+function cpSetor(a){if(a.setor)return a.setor;var e=cpEmp(a.eid);return e?advCCNome(e):"";}
+function cpTipo(a){return CP_TIPOS[a.tipo]||CP_TIPOS.incidente;}
+function cpDias(a){return (+a.diasAt||0)+(+a.diasInss||0);}
+function cpSN(v){return v==="sim"?"Sim":v==="nao"?"Não":"—";}
+function cpTrim(s){return String(s==null?"":s).replace(/\s+/g," ").trim();}
+function cpPct(n,t){return t?(n/t*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"0%";}
+function cpOrd(a,b){return (b.data||"").localeCompare(a.data||"")||(b.num||"").localeCompare(a.num||"");}
+function cpRegiao(p){
+  var s=sbNorm(p);if(!s.trim())return "Não informado";
+  var f=CP_REGX.filter(function(r){return r[1].test(s);}).map(function(r){return r[0];});
+  if(f.indexOf("Dedo")>=0)f=f.filter(function(x){return x!=="Mão";});
+  return f.length===1?f[0]:"Corpo / Múltiplas";
+}
+function cpReg(a){return a.reg||cpRegiao(a.parte);}
+function cpTurnoEmp(e){
+  var h=sbNorm(e&&e.horario||"");
+  if(/matut|^1/.test(h))return "1°";if(/vesp|^2/.test(h))return "2°";if(/notur|^3/.test(h))return "3°";if(/comerc|admin/.test(h))return "Comercial";
+  return "";
+}
+function cpProxNum(data,ign){
+  var ano=(data||hoje()).slice(0,4),mx=0;
+  cpAcids().forEach(function(a){if(a.id===ign)return;var m=String(a.num||"").match(/^(\d+)\/(\d{4})$/);if(m&&m[2]===ano)mx=Math.max(mx,+m[1]);});
+  return String(mx+1).padStart(3,"0")+"/"+ano;
+}
+// Documentos do checklist: a aplicacao e automatica (CAT so quando houve CAT, INSS so quando houve afastamento INSS...)
+function cpDocAplic(a,k){
+  if(k==="cat")return a.cat==="sim";
+  if(k==="atest")return a.atest==="sim"||(+a.diasAt||0)>0;
+  if(k==="encinss"||k==="req"||k==="pericia")return a.inss==="sim"||(+a.diasInss||0)>0;
+  if(k==="aso")return cpDias(a)>0||a.inss==="sim";
+  return true;
+}
+function cpDocSt(a,k){var v=(a.docs||{})[k];if(v==="ok"||v==="na"||v==="pend")return v;return cpDocAplic(a,k)?"pend":"na";}
+function cpDocProg(a){
+  var ok=0,tot=0,pend=[];
+  CP_DOCS.forEach(function(d){var s=cpDocSt(a,d.k);if(s==="na")return;tot++;if(s==="ok")ok++;else pend.push(d.sg);});
+  return {ok:ok,tot:tot,pend:pend,pct:tot?Math.round(ok/tot*100):100};
+}
+function cpAcoesDe(aid){return cpAcoes().filter(function(p){return p.aid===aid;});}
+function cpAberta(p){return p.st!=="ok"&&p.st!=="canc";}
+function cpAtrasada(p){return cpAberta(p)&&!!p.prazo&&p.prazo<hoje();}
+function cpRespNome(p){var e=cpEmp(p.resp);return e?e.nome:(p.respNome||"");}
+// ── Periodo / filtros ──
+function cpAnos(){var s={};s[hoje().slice(0,4)]=1;cpAcids().forEach(function(a){if(a.data)s[a.data.slice(0,4)]=1;});return Object.keys(s).sort().reverse();}
+function cpIni(){
+  if(cpF.ano!==null)return;
+  var y=hoje().slice(0,4),l=cpAcids();
+  cpF.ano=!l.length||l.some(function(a){return (a.data||"").slice(0,4)===y;})?y:l.map(function(a){return (a.data||"").slice(0,4);}).sort().pop();
+}
+function cpNoPer(a,semMes){
+  var d=a.data||"";
+  if(cpF.ano&&d.slice(0,4)!==cpF.ano)return false;
+  if(!semMes&&cpF.ano&&cpF.mes&&d.slice(5,7)!==cpF.mes)return false;
+  if(cpF.tipo&&a.tipo!==cpF.tipo)return false;
+  return true;
+}
+function cpPerLb(){return cpF.ano?(cpF.mes?MOSL[+cpF.mes-1]+"/"+cpF.ano:"Ano "+cpF.ano):"Todos os anos";}
+function cpSet(k,v){cpF[k]=v;if(k==="ano"&&!v)cpF.mes="";go(pg);}
+function cpBusca(campo,id){
+  return "oninput=\"cpF."+campo+"=this.value;clearTimeout(window._cpQ);window._cpQ=setTimeout(function(){go(pg);var i=document.getElementById('"+id+"');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250)\"";
+}
+function cpFiltros(o){
+  o=o||{};var anos=cpAnos(),h="<div class='mes-fil'><i class='ti ti-calendar'></i>";
+  if(o.mes!==false)h+="<select onchange=\"cpSet('mes',this.value)\""+(cpF.ano?"":" disabled")+" aria-label='Mês'><option value=''>Ano todo</option>"
+    +MOSL.map(function(m,i){var v=String(i+1).padStart(2,"0");return "<option value='"+v+"'"+(v===cpF.mes?" selected":"")+">"+m+"</option>";}).join("")+"</select>";
+  h+="<select onchange=\"cpSet('ano',this.value)\" aria-label='Ano'><option value=''"+(!cpF.ano?" selected":"")+">Todos os anos</option>"
+    +anos.map(function(a){return "<option value='"+a+"'"+(a===cpF.ano?" selected":"")+">"+a+"</option>";}).join("")+"</select></div>";
+  if(o.tipo!==false)h+="<div class='mes-fil'><i class='ti ti-filter'></i><select onchange=\"cpSet('tipo',this.value)\" aria-label='Tipo'><option value=''>Todos os tipos</option>"
+    +Object.keys(CP_TIPOS).map(function(k){return "<option value='"+k+"'"+(k===cpF.tipo?" selected":"")+">"+CP_TIPOS[k].lb+"</option>";}).join("")+"</select></div>";
+  return h;
+}
+function cpBdgTipo(a){var T=cpTipo(a);return "<span class='bdg' style='background:"+T.bg+";color:"+T.c+"'>"+T.lb+"</span>";}
+function cpProg(ok,tot,cor,tit){
+  var p=tot?Math.round(ok/tot*100):100,c=p>=100?"#1a7a4a":p>=50?"#b8820a":"#c0392b";
+  return "<div class='cp-prog' title='"+esc(tit||"")+"'><div class='cp-prog-b'><div style='width:"+p+"%;background:"+(cor||c)+"'></div></div><span>"+ok+"/"+tot+"</span></div>";
+}
+function cpKpis(L){
+  var c={};Object.keys(CP_TIPOS).forEach(function(k){c[k]=0;});L.forEach(function(a){c[a.tipo]=(c[a.tipo]||0)+1;});
+  var dias=L.reduce(function(s,a){return s+cpDias(a);},0),nAf=L.filter(function(a){return cpDias(a)>0;}).length,
+    cat=L.filter(function(a){return a.cat==="sim";}).length,per=cpPerLb(),
+    ab=cpAcoes().filter(cpAberta),at=ab.filter(cpAtrasada).length;
+  return "<div class='ux-kpis cp-k7'>"
+    +uxKpi("Ocorrências",L.length,per,"#0A1F4A","ti-first-aid-kit")
+    +uxKpi("Acidentes típicos",c.tipico,"no ambiente de trabalho",CP_TIPOS.tipico.c,"ti-alert-octagon")
+    +uxKpi("Trajeto",c.trajeto,"casa ↔ empresa",CP_TIPOS.trajeto.c,"ti-road")
+    +uxKpi("Incidentes",c.incidente,"sem ou com lesão leve",CP_TIPOS.incidente.c,"ti-alert-triangle")
+    +uxKpi("Dias de afastamento",dias,nAf+" ocorrência"+(nAf!==1?"s":"")+" com afastamento","#7b3fa0","ti-bed")
+    +uxKpi("CAT emitidas",cat,cpPct(cat,L.length)+" das ocorrências","#1E5BC6","ti-file-certificate")
+    +uxKpi("Ações em aberto",ab.length,at?at+" atrasada"+(at!==1?"s":""):"nenhuma atrasada",at?"#c0392b":"#1a7a4a","ti-list-check")
+    +"</div>";
+}
+// ── Importacao da planilha (Checklist e Relatorio de Acidentes - Indicadores) ──
+function cpAchaEmp(nome){
+  function tk(s){return sbNorm(s).replace(/\(.*?\)/g," ").replace(/[^a-z\s]/g," ").split(/\s+/).filter(function(w){return w.length>1;});}
+  var t=tk(nome);if(t.length<2)return null;
+  var c=DB.emp.filter(function(e){var et=tk(e.nome);return t.every(function(w){return et.indexOf(w)>=0;});});
+  return c.length===1?c[0]:null;
+}
+function cpFaltam(ano){var ja={};cpAcids().forEach(function(a){ja[a.num]=1;});return CP_SEED.filter(function(s){return !ja[s.num]&&(!ano||s.data.slice(0,4)===ano);});}
+function cpBanner(){
+  if(cpCfg().imp==="oculto"||cpRO())return "";
+  var f=cpFaltam();if(!f.length)return "";
+  var n26=cpFaltam("2026").length,n25=cpFaltam("2025").length;
+  return "<div class='cp-imp'><i class='ti ti-file-spreadsheet'></i><div><b>Acidentes da planilha \"Checklist e Relatório de Acidentes - Indicadores\" prontos para lançar"+(n26?" · 2026: "+n26:"")+(n25?" · 2025: "+n25:"")+"</b>"
+    +"<small>Entram com nº, data, turno, tipo, colaborador, função, local, máquina, parte atingida, descrição, CAT e afastamento. Quem for encontrado no Cadastro de Colaborador fica vinculado automaticamente. Nada é duplicado.</small></div>"
+    +"<button class='btng' onclick='cpImpOcultar()'>Agora não</button>"
+    +(n26?"<button class='btnp btn-ic' onclick=\"cpImportar('2026')\"><i class='ti ti-download'></i>Lançar 2026 ("+n26+")</button>":"")
+    +(n25?"<button class='btng btn-ic' onclick=\"cpImportar('2025')\"><i class='ti ti-download'></i>Lançar 2025 ("+n25+")</button>":"")+"</div>";
+}
+function cpImpOcultar(){cpSetCfg(function(c){c.imp="oculto";});go(pg);}
+function cpImportar(ano){
+  if(cpRO())return;
+  var f=cpFaltam(ano);if(!f.length){alert("Os acidentes "+(ano?"de "+ano+" ":"")+"da planilha já estão lançados.");return;}
+  var n=0,v=0,v2=0,agora=new Date().toISOString();
+  f.forEach(function(s){
+    var o=Object.assign({id:uid()+"_"+n,k:"acid",docs:{},em:agora,imp:1},JSON.parse(JSON.stringify(s)));
+    var e=cpAchaEmp(s.nome);if(e){o.eid=e.id;v++;}
+    cpAll().push(o);n++;
+  });
+  if(typeof cpPlanoTrazer==="function")v2=cpPlanoTrazer("pl",true);
+  cpSetCfg(function(c){if(c.imp!=="oculto")c.imp=agora;});
+  if(ano){cpF.ano=ano;cpF.mes="";cpQAno=ano;}else{cpF.ano=null;cpIni();}
+  go(pg);
+  setTimeout(function(){showSync(n+" acidentes"+(ano?" de "+ano:"")+" lançados ("+v+" vinculados ao Cadastro de Colaborador"+(v2?", "+v2+" ação(ões) do plano":"")+")",true);setTimeout(function(){document.getElementById("sync-bar").style.display="none";},4500);},900);
+}
+
+// ═══ TELA: DASHBOARD E RELATORIOS ═══
+function rCipaDash(){
+  cpIni();
+  var L=cpAcids().filter(function(a){return cpNoPer(a);}),rel=cpF.view==="rel";
+  var head="<div class='pg-hd'><div><h1 class='h1'>CIPA · Dashboard e Relatórios</h1><div class='sub'>Indicadores de acidentes, incidentes e afastamentos dos colaboradores</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
+    +"<div class='seg'><button class='seg-b"+(rel?"":" on")+"' onclick=\"cpSet('view','dash')\"><i class='ti ti-chart-pie'></i>Dashboard</button><button class='seg-b"+(rel?" on":"")+"' onclick=\"cpSet('view','rel')\"><i class='ti ti-report'></i>Relatórios</button></div>"
+    +"</div></div>";
+  var el=document.getElementById("p-cipadash");
+  if(!cpAcids().length){
+    el.innerHTML=head+cpBanner()+"<div class='ux-card'><div class='empty'><i class='ti ti-shield-check'></i>Nenhum acidente registrado ainda. Use <b>CIPA › Registro de Acidentes</b> para lançar o primeiro.</div></div>";
+    return;
+  }
+  if(rel){el.innerHTML=head+cpBanner()+cpRelTela(L);return;}
+  el.innerHTML=head+cpBanner()+cpDashHtml(L);
+  cpDashCharts(L);
+}
+function cpHero(){
+  var Q=cpQuadroCalc(hoje().slice(0,4));
+  if(!Q.acs.length&&!cpAcids().length)return "";
+  var last=Q.ultAc,dias=Q.atual.dias;
+  return "<div class='cp-hero' onclick=\"go('cipaquadro')\" style='cursor:pointer' title='Abrir o Quadro de Segurança'><div class='cp-hero-ic'><i class='ti ti-shield-check'></i></div><div class='cp-hero-n'>"+dias+"</div>"
+    +"<div class='cp-hero-t'><b>dia"+(dias!==1?"s":"")+" "+esc(Q.crit.sh)+"</b><small>"+(last?"Último: "+fmtD(last.data)+" · "+esc(cpNome(last))+(last.local?" ("+esc(last.local)+")":""):"Nenhum acidente que zera o quadro em "+Q.ano)+"</small></div>"
+    +"<div class='cp-hero-r'><span>Último período</span><b>"+(Q.ultimo===null?"—":Q.ultimo+" dias")+"</b></div></div>";
+}
+function cpChBox(id,h,vazio){return vazio?"<div class='empty' style='padding:2rem 1rem'><i class='ti ti-chart-bar-off'></i>"+vazio+"</div>":"<div style='height:"+h+"px;position:relative'><canvas id='"+id+"'></canvas></div>";}
+function cpGrp(L,fn){
+  var M={},o=[];
+  L.forEach(function(a){var lb=cpTrim(fn(a))||"Não informado",k=sbNorm(lb);if(!M[k]){M[k]={lb:lb.charAt(0).toUpperCase()+lb.slice(1),n:0,d:0,l:[]};o.push(M[k]);}M[k].n++;M[k].d+=cpDias(a);M[k].l.push(a);});
+  return o.sort(function(a,b){return b.n-a.n||b.d-a.d||a.lb.localeCompare(b.lb);});
+}
+function cpDashHtml(L){
+  var per=esc(cpPerLb()),gl=cpGrp(L,function(a){return a.local;}),gm=cpGrp(L,function(a){return a.maq;}),gr=cpGrp(L,cpReg);
+  var hb=function(n){return Math.max(200,Math.min(n,12)*26+30);};
+  var colab=cpGrp(L,function(a){return cpNome(a);}).map(function(g){return {nome:g.lb,count:g.n};});
+  var aids={};L.forEach(function(a){aids[a.id]=1;});
+  var acs=cpAcoes().filter(function(p){return aids[p.aid];});
+  var ano=cpF.ano;
+  return cpHero()+cpKpis(L)
+    +"<div class='ux-g2'>"
+    +uxCard(ano?"Ocorrências por mês - "+ano:"Ocorrências por ano","por tipo de ocorrência","#0A1F4A","ti-chart-bar",cpChBox("ch-cp-mes",250,L.length?"":"Sem ocorrências no período"))
+    +uxCard("Ocorrências por tipo",per,"#c0392b","ti-chart-donut",cpChBox("ch-cp-tipo",250,L.length?"":"Sem ocorrências no período"))
+    +"</div><div class='ux-g2'>"
+    +uxCard("Local do acidente",per+" · top 12","#d35400","ti-map-pin",cpChBox("ch-cp-local",hb(gl.length),gl.length?"":"Sem dados"))
+    +uxCard("Parte do corpo atingida",per,"#7b3fa0","ti-body-scan",cpChBox("ch-cp-reg",hb(gr.length),gr.length?"":"Sem dados"))
+    +"</div><div class='ux-g2'>"
+    +uxCard("Por turno","quantidade de ocorrências e dias de afastamento","#1E5BC6","ti-clock-hour-4",cpChBox("ch-cp-turno",240,L.length?"":"Sem dados"))
+    +uxCard(ano?"Dias de afastamento por mês - "+ano:"Dias de afastamento por ano","atestado + INSS","#7b3fa0","ti-bed",cpChBox("ch-cp-dias",240,L.length?"":"Sem dados"))
+    +"</div><div class='ux-g2'>"
+    +uxCard("Máquina / equipamento envolvido",per+" · top 12","#5d6d7e","ti-tool",cpChBox("ch-cp-maq",hb(gm.length),gm.length?"":"Sem dados"))
+    +uxCard("Colaboradores com ocorrências",per+" · top 10","#c0392b","ti-users",uxRank(colab,"#c0392b","Nenhum colaborador com ocorrência no período"),"<span class='ux-tag' style='--c:#c0392b'>"+colab.length+" colab.</span>")
+    +"</div><div class='ux-g2'>"
+    +uxCard("Plano de ação","ações dos acidentes do período","#1a7a4a","ti-list-check",cpChBox("ch-cp-acao",230,acs.length?"":"Nenhuma ação cadastrada para os acidentes do período"),"<button class='btng btn-ic cp-ib' onclick=\"go('cipaplano')\"><i class='ti ti-arrow-right'></i>Abrir plano</button>")
+    +uxCard("Checklist de documentos","documentos entregues x pendentes","#0e7c86","ti-checklist",cpChBox("ch-cp-docs",230,L.length?"":"Sem dados"),"<button class='btng btn-ic cp-ib' onclick=\"go('cipacheck')\"><i class='ti ti-arrow-right'></i>Abrir checklist</button>")
+    +"</div>";
+}
+function cpDL(){return typeof ChartDataLabels!=="undefined"?[ChartDataLabels]:[];}
+function cpHBar(id,arr,cor,max){
+  var el=document.getElementById(id);if(!el)return;arr=arr.slice(0,max||12);
+  CH[id]=new Chart(el,{type:"bar",plugins:cpDL(),
+    data:{labels:arr.map(function(x){return x.lb.length>34?x.lb.slice(0,33)+"…":x.lb;}),datasets:[{label:"Ocorrências",data:arr.map(function(x){return x.n;}),dias:arr.map(function(x){return x.d;}),backgroundColor:shade(cor,.2),hoverBackgroundColor:cor,borderRadius:5,borderSkipped:false,maxBarThickness:20}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:26}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){var d=c.dataset.dias[c.dataIndex];return c.raw+" ocorrência"+(c.raw!==1?"s":"")+" · "+d+" dia"+(d!==1?"s":"")+" de afastamento";}}},
+        datalabels:{anchor:"end",align:"right",offset:3,color:cor,font:{size:11.5,weight:800}}},
+      scales:{x:{beginAtZero:true,grace:"8%",ticks:{precision:0,font:{size:10},color:"#7a838c"},grid:{color:"#eef1f6"},border:{display:false}},
+        y:{ticks:{font:{size:11,weight:600},color:"#444"},grid:{display:false}}}}});
+}
+function cpPie(id,lbs,vals,cols,fmt){
+  fmt=fmt||function(v){return v;};
+  var el=document.getElementById(id);if(!el)return;
+  CH[id]=new Chart(el,{type:"doughnut",plugins:cpDL(),
+    data:{labels:lbs,datasets:[{data:vals,backgroundColor:segGrad(cols),hoverBackgroundColor:cols,borderWidth:2,borderColor:"#fff",hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"55%",layout:{padding:4},
+      plugins:{legend:{position:"right",labels:{boxWidth:11,font:{size:11.5},padding:8,
+        generateLabels:function(ch){var l=Chart.overrides.doughnut.plugins.legend.labels.generateLabels(ch);l.forEach(function(it,i){it.fillStyle=cols[i%cols.length];it.text+=" ("+fmt(vals[i])+")";});return l;}}},
+        tooltip:{callbacks:{label:function(c){var t=vals.reduce(function(s,v){return s+v;},0);return c.label+": "+fmt(c.raw)+" ("+cpPct(c.raw,t)+")";}}},
+        datalabels:{display:function(c){return c.dataset.data[c.dataIndex]>0;},color:"#fff",font:{size:13,weight:800},textStrokeColor:"rgba(0,0,0,.25)",textStrokeWidth:2,formatter:function(v){return fmt(v);}}}}});
+}
+function cpDashCharts(L){
+  if(typeof Chart==="undefined")return;
+  var tks=Object.keys(CP_TIPOS),dl=cpDL(),ano=cpF.ano;
+  // base por mes (ano todo, mesmo com mes filtrado) ou por ano
+  var B=ano?cpAcids().filter(function(a){return cpNoPer(a,true);}):L,labels,idx;
+  if(ano){labels=MOS.slice();idx=function(a){return +(a.data||"").slice(5,7)-1;};}
+  else{labels=cpAnos().slice().reverse();idx=function(a){return labels.indexOf((a.data||"").slice(0,4));};}
+  var serie=function(fn){var v=labels.map(function(){return 0;});B.forEach(function(a){var i=idx(a);if(i>=0)v[i]+=fn(a);});return v;};
+  var sets=tks.map(function(k){return {label:CP_TIPOS[k].lb,data:serie(function(a){return a.tipo===k?1:0;}),backgroundColor:CP_TIPOS[k].c,hoverBackgroundColor:CP_TIPOS[k].c,borderRadius:4,borderSkipped:false,maxBarThickness:46};})
+    .filter(function(s){return s.data.some(function(v){return v>0;});});
+  var el=document.getElementById("ch-cp-mes");
+  if(el)CH.cpmes=new Chart(el,{type:"bar",plugins:dl,data:{labels:labels,datasets:sets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:"top",labels:{boxWidth:12,font:{size:11.5},padding:10}},
+        datalabels:{display:function(c){return c.dataset.data[c.dataIndex]>0;},color:"#fff",font:{size:11,weight:800}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:11.5,weight:600},color:"#555"}},
+        y:{stacked:true,beginAtZero:true,grace:"8%",ticks:{precision:0,font:{size:10},color:"#7a838c"},grid:{color:"#eef1f6"},border:{display:false}}}}});
+  // dias por mes/ano
+  el=document.getElementById("ch-cp-dias");
+  if(el)CH.cpdias=new Chart(el,{type:"bar",plugins:dl,
+    data:{labels:labels,datasets:[{label:"Dias de afastamento",data:serie(cpDias),backgroundColor:vGrad("#7b3fa0"),hoverBackgroundColor:"#7b3fa0",borderRadius:6,borderSkipped:false,maxBarThickness:46}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:6}},
+      plugins:{legend:{display:false},datalabels:{display:function(c){return c.dataset.data[c.dataIndex]>0;},anchor:"end",align:"top",offset:2,color:"#7b3fa0",font:{size:11.5,weight:800}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:11.5,weight:600},color:"#555"}},y:{beginAtZero:true,grace:"12%",ticks:{precision:0,font:{size:10},color:"#7a838c"},grid:{color:"#eef1f6"},border:{display:false}}}}});
+  // por tipo
+  var tp=tks.filter(function(k){return L.some(function(a){return a.tipo===k;});});
+  cpPie("ch-cp-tipo",tp.map(function(k){return CP_TIPOS[k].lb;}),tp.map(function(k){return L.filter(function(a){return a.tipo===k;}).length;}),tp.map(function(k){return CP_TIPOS[k].c;}));
+  cpHBar("ch-cp-local",cpGrp(L,function(a){return a.local;}),"#d35400");
+  cpHBar("ch-cp-reg",cpGrp(L,cpReg),"#7b3fa0");
+  cpHBar("ch-cp-maq",cpGrp(L,function(a){return a.maq;}),"#5d6d7e");
+  // turno
+  var tl=CP_TURNOS.slice();if(L.some(function(a){return !a.turno;}))tl.push("Não informado");
+  var tq=tl.map(function(t){return L.filter(function(a){return (a.turno||"Não informado")===t;}).length;}),
+      td=tl.map(function(t){return L.filter(function(a){return (a.turno||"Não informado")===t;}).reduce(function(s,a){return s+cpDias(a);},0);});
+  el=document.getElementById("ch-cp-turno");
+  if(el)CH.cpturno=new Chart(el,{type:"bar",plugins:dl,
+    data:{labels:tl,datasets:[{label:"Ocorrências",data:tq,yAxisID:"y",backgroundColor:vGrad(BL),hoverBackgroundColor:BL,dlc:BL,borderRadius:6,borderSkipped:false,maxBarThickness:40},
+      {label:"Dias de afastamento",data:td,yAxisID:"y1",backgroundColor:vGrad("#7b3fa0"),hoverBackgroundColor:"#7b3fa0",dlc:"#7b3fa0",borderRadius:6,borderSkipped:false,maxBarThickness:40}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:6}},
+      plugins:{legend:{position:"top",labels:{boxWidth:12,font:{size:11.5},padding:10}},
+        datalabels:{display:function(c){return c.dataset.data[c.dataIndex]>0;},anchor:"end",align:"top",offset:2,color:function(c){return c.dataset.dlc;},font:{size:11,weight:800}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:11.5,weight:600},color:"#555"}},
+        y:{beginAtZero:true,grace:"14%",position:"left",title:{display:true,text:"Ocorrências",font:{size:10},color:BL},ticks:{precision:0,font:{size:10},color:"#7a838c"},grid:{color:"#eef1f6"},border:{display:false}},
+        y1:{beginAtZero:true,grace:"14%",position:"right",title:{display:true,text:"Dias",font:{size:10},color:"#7b3fa0"},ticks:{precision:0,font:{size:10},color:"#7a838c"},grid:{display:false},border:{display:false}}}}});
+  // plano de acao
+  var aids={};L.forEach(function(a){aids[a.id]=1;});
+  var acs=cpAcoes().filter(function(p){return aids[p.aid];});
+  if(acs.length){
+    var at=acs.filter(cpAtrasada).length,stk=["pend","and","ok","canc"],lb=[],vv=[],cc=[];
+    if(at){lb.push("Atrasadas");vv.push(at);cc.push("#7f1d1d");}
+    stk.forEach(function(k){var n=acs.filter(function(p){return (p.st||"pend")===k&&!(cpAtrasada(p));}).length;if(n){lb.push(CP_ST[k].lb);vv.push(n);cc.push(CP_ST[k].c);}});
+    cpPie("ch-cp-acao",lb,vv,cc);
+  }
+  // documentos
+  var ok=0,pe=0;L.forEach(function(a){var p=cpDocProg(a);ok+=p.ok;pe+=p.tot-p.ok;});
+  if(ok+pe)cpPie("ch-cp-docs",["Entregues","Pendentes"],[ok,pe],["#1a7a4a","#c0392b"]);
+}
+
+// ═══ RELATORIOS ═══
+var CP_RELS=[["geral","Registro geral","ti-list-details"],["colab","Por colaborador","ti-users"],["local","Por local","ti-map-pin"],["maq","Por máquina","ti-tool"],
+  ["parte","Parte do corpo","ti-body-scan"],["turno","Por turno","ti-clock-hour-4"],["mensal","Mensal e taxas TF/TG","ti-calendar-stats"],
+  ["afast","Afastamentos","ti-bed"],["pend","Pendências","ti-alert-circle"]];
+function cpRelAnoMensal(){return cpF.ano||cpAnos()[0];}
+function cpRelDados(t,L){
+  var tks=Object.keys(CP_TIPOS),tot=L.length,sD=function(l){return l.reduce(function(s,a){return s+cpDias(a);},0);};
+  function grupo(fn,head,extra){
+    var G=cpGrp(L,fn);
+    var cols=[[head,""]].concat(extra?extra.cols:[]).concat([["Ocorrências","c"]]).concat(tks.map(function(k){return [CP_TIPOS[k].lb,"c"];})).concat([["Dias de afastamento","c"],["% do total","c"]]);
+    var rows=G.map(function(g){return [g.lb].concat(extra?extra.fn(g):[]).concat([g.n]).concat(tks.map(function(k){return g.l.filter(function(a){return a.tipo===k;}).length;})).concat([g.d,cpPct(g.n,tot)]);});
+    var foot=["Total"].concat(extra?extra.cols.map(function(){return "";}):[]).concat([tot]).concat(tks.map(function(k){return L.filter(function(a){return a.tipo===k;}).length;})).concat([sD(L),tot?"100%":"0%"]);
+    return {cols:cols,rows:rows,foot:foot};
+  }
+  var R;
+  if(t==="geral"){
+    var Lg=L.slice().sort(function(a,b){return -cpOrd(a,b);});
+    R={land:true,cols:[["Nº","c"],["Data","c"],["Hora","c"],["Turno","c"],["Tipo",""],["Colaborador",""],["Função",""],["Setor",""],["Local",""],["Máquina / equip.",""],["Parte atingida","w"],["Região",""],["Descrição","w"],["CAT","c"],["Atestado","c"],["INSS","c"],["Total dias","c"],["Docs","c"],["Ações","c"]],
+      rows:Lg.map(function(a){var dp=cpDocProg(a),ac=cpAcoesDe(a.id);return [a.num||"",fmtD(a.data),a.hora||"",a.turno||"",cpTipo(a).lb,cpNome(a),cpFunc(a),cpSetor(a),a.local||"",a.maq||"",a.parte||"",cpReg(a),a.desc||"",cpSN(a.cat),
+        +a.diasAt||0,a.inss==="sim"?(+a.diasInss?a.diasInss+" d":"Sim"):"Não",cpDias(a),dp.ok+"/"+dp.tot,ac.length?ac.filter(function(p){return !cpAberta(p);}).length+"/"+ac.length:"—"];}),
+      foot:["Total","","","","",tot+" ocorr.","","","","","","","","",L.reduce(function(s,a){return s+(+a.diasAt||0);},0),L.reduce(function(s,a){return s+(+a.diasInss||0);},0),sD(L),"",""]};
+  }
+  else if(t==="colab"){
+    R=grupo(function(a){return cpNome(a);},"Colaborador",{cols:[["Função",""],["Setor",""],["Última ocorrência","c"]],fn:function(g){var a=g.l.slice().sort(cpOrd)[0];return [cpFunc(a),cpSetor(a),fmtD(a.data)];}});
+  }
+  else if(t==="local")R=grupo(function(a){return a.local;},"Local do acidente");
+  else if(t==="maq")R=grupo(function(a){return a.maq;},"Máquina / equipamento");
+  else if(t==="parte"){
+    R=grupo(cpReg,"Região do corpo",{cols:[["Partes descritas","w"]],fn:function(g){var s={};g.l.forEach(function(a){var p=cpTrim(a.parte);if(p)s[p.charAt(0).toUpperCase()+p.slice(1)]=1;});return [Object.keys(s).join("; ")];}});
+  }
+  else if(t==="turno"){
+    R=grupo(function(a){return a.turno||"Não informado";},"Turno");
+    var ord=CP_TURNOS.concat(["Não informado"]);R.rows.sort(function(a,b){return ord.indexOf(a[0])-ord.indexOf(b[0]);});
+  }
+  else if(t==="mensal"){
+    var ano=cpRelAnoMensal(),La=cpAcids().filter(function(a){return (a.data||"").slice(0,4)===ano&&(!cpF.tipo||a.tipo===cpF.tipo);}),hht=cpCfg().hht||{};
+    var mes=function(fn){var v=[];for(var i=0;i<12;i++){var m=String(i+1).padStart(2,"0");v.push(fn(La.filter(function(a){return a.data.slice(5,7)===m;}),ano+"-"+m));}return v;};
+    var cAf=function(l){return l.filter(function(a){return (a.tipo==="tipico"||a.tipo==="doenca")&&cpDias(a)>0;});};
+    var linha=function(lb,v,tt){return [lb].concat(v).concat([tt===undefined?v.reduce(function(s,x){return s+(typeof x==="number"?x:0);},0):tt]);};
+    var H=mes(function(l,k){return +hht[k]||0;}),nA=mes(function(l){return cAf(l).length;}),dA=mes(function(l){return cAf(l).reduce(function(s,a){return s+cpDias(a);},0);});
+    var sH=H.reduce(function(s,x){return s+x;},0),snA=nA.reduce(function(s,x){return s+x;},0),sdA=dA.reduce(function(s,x){return s+x;},0);
+    var f2=function(v){return v===null?"—":v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});};
+    var TF=H.map(function(h,i){return h?f2(nA[i]*1e6/h):"—";}),TG=H.map(function(h,i){return h?f2(dA[i]*1e6/h):"—";});
+    R={land:true,ano:ano,cols:[["Indicador",""]].concat(MOS.map(function(m){return [m,"c"];})).concat([["Total "+ano,"c"]]),
+      rows:tks.map(function(k){return linha(CP_TIPOS[k].lb,mes(function(l){return l.filter(function(a){return a.tipo===k;}).length;}));})
+        .concat([linha("Total de ocorrências",mes(function(l){return l.length;})),
+          linha("Dias de afastamento (todas)",mes(function(l){return l.reduce(function(s,a){return s+cpDias(a);},0);})),
+          linha("Acidentes c/ afastamento (típico/doença)",nA),linha("Dias perdidos (típico/doença)",dA),
+          linha("Horas-homem trabalhadas (HHT)",H.map(function(h){return h?h.toLocaleString("pt-BR"):"—";}),sH?sH.toLocaleString("pt-BR"):"—"),
+          linha("Taxa de frequência (TF)",TF,sH?f2(snA*1e6/sH):"—"),linha("Taxa de gravidade (TG)",TG,sH?f2(sdA*1e6/sH):"—")]),
+      nota:"TF = acidentes com afastamento × 1.000.000 ÷ HHT  ·  TG = dias perdidos × 1.000.000 ÷ HHT (NBR 14280). Contam acidentes típicos e doenças ocupacionais com afastamento; trajeto e incidentes ficam fora das taxas."};
+  }
+  else if(t==="afast"){
+    var Lf=L.filter(function(a){return cpDias(a)>0||a.inss==="sim";}).sort(cpOrd);
+    R={land:true,cols:[["Nº","c"],["Colaborador",""],["Função",""],["Data","c"],["Tipo",""],["Parte atingida","w"],["Atestado (dias)","c"],["INSS","c"],["Total dias","c"],["CAT","c"],["ASO retorno","c"],["Retorno","c"],["Observação","w"]],
+      rows:Lf.map(function(a){return [a.num||"",cpNome(a),cpFunc(a),fmtD(a.data),cpTipo(a).lb,a.parte||"",+a.diasAt||0,a.inss==="sim"?(+a.diasInss?a.diasInss+" dias":"Sim"):"Não",cpDias(a),cpSN(a.cat),fmtD(a.aso),fmtD(a.ret),a.obs||""];}),
+      foot:["Total",Lf.length+" colab.","","","","",Lf.reduce(function(s,a){return s+(+a.diasAt||0);},0),Lf.reduce(function(s,a){return s+(+a.diasInss||0);},0)+" dias",sD(Lf),"","","",""]};
+  }
+  else if(t==="pend"){
+    var Lp=L.map(function(a){var dp=cpDocProg(a),ac=cpAcoesDe(a.id);return {a:a,dp:dp,ab:ac.filter(cpAberta).length,at:ac.filter(cpAtrasada).length,n:ac.length};})
+      .filter(function(x){return x.dp.pend.length||x.ab||!x.n;}).sort(function(x,y){return cpOrd(x.a,y.a);});
+    R={land:true,cols:[["Nº","c"],["Data","c"],["Colaborador",""],["Tipo",""],["Documentos pendentes","w"],["Docs","c"],["Ações abertas","c"],["Ações atrasadas","c"],["Situação",""]],
+      rows:Lp.map(function(x){return [x.a.num||"",fmtD(x.a.data),cpNome(x.a),cpTipo(x.a).lb,x.dp.pend.join(", ")||"—",x.dp.ok+"/"+x.dp.tot,x.ab,x.at,!x.n?"Sem plano de ação":x.at?"Ação atrasada":x.dp.pend.length?"Documentação pendente":"Ações em aberto"];}),
+      foot:["Total","",Lp.length+" acidente(s)","","",Lp.reduce(function(s,x){return s+x.dp.pend.length;},0)+" pend.",Lp.reduce(function(s,x){return s+x.ab;},0),Lp.reduce(function(s,x){return s+x.at;},0),""]};
+  }
+  var info=CP_RELS.find(function(x){return x[0]===t;})||CP_RELS[0];
+  R.k=t;R.tit=info[1];R.ic=info[2];
+  R.per=t==="mensal"?"Ano "+R.ano+(cpF.tipo?" · "+CP_TIPOS[cpF.tipo].lb:""):cpPerLb()+(cpF.tipo?" · "+CP_TIPOS[cpF.tipo].lb:"");
+  return R;
+}
+function cpRelTab(R){
+  if(!R.rows.length)return "<div class='empty'><i class='ti ti-report-off'></i>Nenhum dado para este relatório no período.</div>";
+  var al=function(c){return c[1]==="c"?" class='c'":c[1]==="w"?" class='wrap'":"";};
+  var cell=function(v,i){var c=R.cols[i]||["",""],z=v===0||v==="0";return "<td"+al(c)+(z?" style='color:#c3c9d1'":"")+">"+esc(v)+"</td>";};
+  return "<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr>"+R.cols.map(function(c){return "<th"+al(c)+">"+esc(c[0])+"</th>";}).join("")+"</tr></thead><tbody>"
+    +R.rows.map(function(r){var hl=R.k==="mensal"&&/^(Total|Taxa)/.test(r[0]);return "<tr"+(hl?" class='hl'":"")+">"+r.map(cell).join("")+"</tr>";}).join("")+"</tbody>"
+    +(R.foot?"<tfoot><tr>"+R.foot.map(function(v,i){return "<td"+al(R.cols[i]||["",""])+">"+esc(v)+"</td>";}).join("")+"</tr></tfoot>":"")+"</table></div>"
+    +(R.nota?"<div class='hint'>"+esc(R.nota)+"</div>":"");
+}
+function cpRelTela(L){
+  var R=cpRelDados(cpF.rel,L);window._cpRel=R;
+  var seg="<div class='cp-rels'>"+CP_RELS.map(function(r){return "<button class='cp-rel"+(r[0]===cpF.rel?" on":"")+"' onclick=\"cpSet('rel','"+r[0]+"')\"><i class='ti "+r[2]+"'></i>"+r[1]+"</button>";}).join("")+"</div>";
+  var bt="<button class='btng btn-ic cp-ib' onclick='cpRelExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button><button class='btnp btn-ic cp-ib' onclick='cpRelImprimir()'><i class='ti ti-printer'></i>Imprimir / PDF</button>";
+  var h=seg+uxCard(R.tit+" · "+esc(R.per),R.rows.length+" linha"+(R.rows.length!==1?"s":""),"#0A1F4A",R.ic,cpRelTab(R),bt,"margin-bottom:12px");
+  if(R.k==="mensal")h+=cpHHTCard(R.ano);
+  return h;
+}
+function cpHHTCard(ano){
+  var ro=cpRO("cipadash"),hht=cpCfg().hht||{},nAt=DB.emp.filter(function(e){return isAtivo(e)&&empVinc(e)==="CLT";}).length;
+  return uxCard("Horas-homem trabalhadas (HHT) - "+ano,"base para as taxas de frequência e gravidade","#1E5BC6","ti-clock",
+    "<div class='cp-hht'>"+MOSL.map(function(m,i){var k=ano+"-"+String(i+1).padStart(2,"0"),v=hht[k];
+      return "<div class='fr' style='margin:0'><label class='lbl'>"+m+"</label><input type='number' min='0' step='1' value='"+(v?v:"")+"' placeholder='0'"+(ro?" disabled":" onchange=\"cpSetHHT('"+k+"',this.value)\"")+"/></div>";}).join("")+"</div>"
+    +"<div class='hint'>Informe o total de horas trabalhadas no mês (soma de todos os colaboradores). Referência: "+nAt+" colaboradores CLT ativos hoje × 176 h ≈ "+(nAt*176).toLocaleString("pt-BR")+" h/mês.</div>");
+}
+function cpSetHHT(k,v){if(cpRO())return;v=Math.max(0,Math.round(+v||0));cpSetCfg(function(c){if(v)c.hht[k]=v;else delete c.hht[k];});go(pg);}
+// Impressao (A4; relatorios largos em paisagem)
+function cpImprimir(html,titulo,land){
+  var a=document.getElementById("adv-print-area");if(a)a.remove();
+  a=document.createElement("div");a.id="adv-print-area";if(land)a.className="cp-land";a.innerHTML=advPagina(html,false);
+  document.body.appendChild(a);
+  var t0=document.title;document.title=titulo||t0;
+  document.documentElement.classList.add("adv-printing");
+  function fim(){document.documentElement.classList.remove("adv-printing");document.title=t0;var x=document.getElementById("adv-print-area");if(x)x.remove();window.removeEventListener("afterprint",fim);}
+  window.addEventListener("afterprint",fim);
+  var img=a.querySelector("img"),ok=function(){setTimeout(function(){window.print();},60);};
+  if(img&&img.decode)img.decode().then(ok,ok);else ok();
+}
+function cpTabPrint(R){
+  var TH="background:#0A1F4A;color:#fff;font-weight:bold;padding:4px 5px;border:1px solid #0A1F4A;-webkit-print-color-adjust:exact;print-color-adjust:exact";
+  var TD="padding:3px 5px;border:1px solid #c9d1dc;vertical-align:top";
+  var al=function(c){return c&&c[1]==="c"?"text-align:center;":"";};
+  return "<table style='width:100%;border-collapse:collapse;font-size:"+(R.cols.length>12?"7.5pt":"9pt")+";line-height:1.25'><thead><tr>"
+    +R.cols.map(function(c){return "<th style='"+TH+";"+al(c)+"'>"+esc(c[0])+"</th>";}).join("")+"</tr></thead><tbody>"
+    +R.rows.map(function(r,j){return "<tr"+(j%2?" style='background:#f6f8fb;-webkit-print-color-adjust:exact;print-color-adjust:exact'":"")+">"+r.map(function(v,i){return "<td style='"+TD+";"+al(R.cols[i])+"'>"+esc(v)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody>"
+    +(R.foot?"<tfoot><tr>"+R.foot.map(function(v,i){return "<td style='"+TD+";font-weight:bold;background:#eef3fb;-webkit-print-color-adjust:exact;print-color-adjust:exact;"+al(R.cols[i])+"'>"+esc(v)+"</td>";}).join("")+"</tr></tfoot>":"")+"</table>";
+}
+function cpCabPrint(tit,sub){
+  return "<div style='text-align:center;font-weight:bold;font-size:14pt'>"+esc(tit)+"</div>"
+    +"<div style='text-align:center;font-size:9pt;color:#555;margin:2px 0 12px'>"+esc(advEmpDados().razao)+" · "+esc(sub)+" · gerado em "+new Date().toLocaleString("pt-BR")+"</div>";
+}
+function cpRelImprimir(){
+  var R=window._cpRel;if(!R)return;
+  cpImprimir(cpCabPrint("CIPA - "+R.tit,R.per)+cpTabPrint(R)+(R.nota?"<div style='font-size:8pt;color:#555;margin-top:6px'>"+esc(R.nota)+"</div>":""),"CIPA - "+R.tit,R.land);
+}
+function cpXlsx(nome,tit,sub,R){
+  showSync("Gerando Excel...",false);
+  loadExcelJS().then(function(){
+    var AZ="FF00348F",BRD={style:"thin",color:{argb:"FFDFE5EE"}},n=R.cols.length;
+    var wb=new ExcelJS.Workbook();wb.created=new Date();
+    var ws=wb.addWorksheet(tit.slice(0,30).replace(/[\\\/\?\*\[\]:]/g,"-"),{views:[{state:"frozen",ySplit:4}]});
+    ws.pageSetup={paperSize:9,orientation:R.land?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.5,bottom:.5,header:.25,footer:.25}};
+    ws.columns=R.cols.map(function(c,i){var mx=String(c[0]).length;R.rows.forEach(function(r){mx=Math.max(mx,String(r[i]==null?"":r[i]).length);});return {width:Math.min(c[1]==="w"?60:40,Math.max(8,mx+2))};});
+    ws.mergeCells(1,1,1,n);var c1=ws.getCell(1,1);c1.value=tit;c1.font={bold:true,size:14,color:{argb:"FFFFFFFF"}};c1.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0A1F4A"}};ws.getRow(1).height=24;
+    ws.mergeCells(2,1,2,n);var c2=ws.getCell(2,1);c2.value=sub+"  |  Gerado em "+new Date().toLocaleString("pt-BR");c2.font={size:9,color:{argb:"FF666666"}};
+    var hr=ws.getRow(4);R.cols.forEach(function(c,i){var x=hr.getCell(i+1);x.value=c[0];x.font={bold:true,size:9.5,color:{argb:"FFFFFFFF"}};x.fill={type:"pattern",pattern:"solid",fgColor:{argb:AZ}};x.alignment={horizontal:c[1]==="c"?"center":"left",vertical:"middle",wrapText:true};x.border={top:BRD,bottom:BRD,left:BRD,right:BRD};});
+    hr.height=22;var rr=5;
+    R.rows.concat(R.foot?[R.foot]:[]).forEach(function(r,j){
+      var row=ws.getRow(rr++),ft=R.foot&&j===R.rows.length;
+      r.forEach(function(v,i){var x=row.getCell(i+1),c=R.cols[i]||["",""];x.value=v;x.font={size:9.5,bold:ft};x.alignment={horizontal:c[1]==="c"?"center":"left",vertical:"top",wrapText:c[1]==="w"};x.border={top:BRD,bottom:BRD,left:BRD,right:BRD};
+        if(ft)x.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFEEF3FB"}};});
+    });
+    if(R.nota){var nt=ws.getRow(rr+1);ws.mergeCells(nt.number,1,nt.number,n);nt.getCell(1).value=R.nota;nt.getCell(1).font={size:8,italic:true,color:{argb:"FF777777"}};}
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){
+    var blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome+".xlsx";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    showSync("Excel gerado",true);setTimeout(function(){var sb=document.getElementById("sync-bar");if(sb)sb.style.display="none";},2000);
+  }).catch(function(err){showSync("Erro ao gerar Excel",false,true);alert(err&&err.message||"Erro ao gerar o Excel.");});
+}
+function cpSlug(s){return sbNorm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function cpRelExcel(){var R=window._cpRel;if(!R)return;cpXlsx("cipa-"+cpSlug(R.tit)+"-"+cpSlug(R.per),"CIPA - "+R.tit,R.per,R);}
+
+// ═══ TELA: REGISTRO DE ACIDENTES ═══
+function cpFiltraQ(L){
+  var q=sbNorm(cpF.q||"").trim();if(!q)return L;
+  return L.filter(function(a){return sbNorm([a.num,cpNome(a),cpFunc(a),cpSetor(a),a.local,a.maq,a.parte,a.desc,a.turno].join(" ")).indexOf(q)>=0;});
+}
+function rCipaAcid(){
+  cpIni();var ro=cpRO("cipaacid");
+  var L0=cpAcids().filter(function(a){return cpNoPer(a);}),L=cpFiltraQ(L0).sort(cpOrd);
+  var rows=L.map(function(a){
+    var dp=cpDocProg(a),ac=cpAcoesDe(a.id),acA=ac.filter(cpAberta).length,acT=ac.filter(cpAtrasada).length,d=cpDias(a),e=cpEmp(a.eid),st=cpSetor(a);
+    return "<tr><td class='c' style='font-weight:800;color:#0A1F4A'>"+esc(a.num||"")+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+fmtD(a.data)+"<div class='hint' style='margin:0'>"+esc([a.hora,a.turno?(/°$/.test(a.turno)?a.turno+" turno":a.turno):""].filter(Boolean).join(" · "))+"</div></td>"
+      +"<td>"+cpBdgTipo(a)+"</td>"
+      +"<td><div style='font-weight:700'>"+esc(cpNome(a))+(e?"":" <i class='ti ti-user-question' title='Não vinculado ao Cadastro de Colaborador' style='color:#b8820a'></i>")+"</div><div class='hint' style='margin:0'>"+esc(cpFunc(a))+(st?" · "+esc(st):"")+"</div></td>"
+      +"<td><div>"+esc(a.local||"—")+"</div><div class='hint' style='margin:0'>"+esc(a.maq||"")+"</div></td>"
+      +"<td class='wrap'>"+esc(a.parte||"—")+"<div class='hint' style='margin:0'>"+esc(cpReg(a))+"</div></td>"
+      +"<td class='c' style='white-space:nowrap'>"+(d?"<b>"+d+"</b> dia"+(d!==1?"s":""):"<span style='color:#c3c9d1'>0</span>")+(a.inss==="sim"?"<div class='hint' style='margin:0;color:#7b3fa0;font-weight:700'>INSS"+(+a.diasInss?" · "+a.diasInss+" d":"")+"</div>":"")
+      +"<div style='margin-top:2px'>"+(a.cat==="sim"?"<span class='bdg bdg-ok'>CAT</span>":a.cat==="nao"?"<span class='bdg' style='background:#eef1f5;color:#8a94a0'>sem CAT</span>":"")+"</div></td>"
+      +"<td>"+cpProg(dp.ok,dp.tot,null,dp.pend.length?"Pendentes: "+dp.pend.join(", "):"Documentação completa")+"</td>"
+      +"<td class='c'>"+(ac.length?"<span class='bdg' style='background:"+(acA?"#e8f0fc;color:#1E5BC6":"#e4f4ea;color:#1a7a4a")+"'>"+(ac.length-acA)+"/"+ac.length+" concl.</span>"+(acT?"<div class='cp-late' style='font-size:10.5px'>"+acT+" atrasada"+(acT!==1?"s":"")+"</div>":""):"<span class='hint' style='margin:0'>sem ações</span>")+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"
+      +"<button class='ibedt' title='Checklist do acidente' onclick=\"cpCheckDoc('"+a.id+"')\"><i class='ti ti-checklist'></i></button>"
+      +"<button class='ibedt' title='Carta de acidente' onclick=\"cpCarta('"+a.id+"')\"><i class='ti ti-mail'></i></button>"
+      +"<button class='ibedt' title='Plano de ação deste acidente' onclick=\"cpVerPlano('"+a.id+"')\"><i class='ti ti-list-check'></i></button>"
+      +(ro?"":"<button class='ibedt' title='Editar' onclick=\"cpForm('"+a.id+"')\"><i class='ti ti-edit'></i></button><button class='ibdel' title='Excluir' onclick=\"cpDel('"+a.id+"')\"><i class='ti ti-trash'></i></button>")
+      +"</td></tr>";
+  }).join("");
+  var tab=L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th class='c'>Nº</th><th class='c'>Data / turno</th><th>Tipo</th><th>Colaborador</th><th>Local / máquina</th><th>Parte atingida</th><th class='c'>Afastamento</th><th>Documentos</th><th class='c'>Plano de ação</th><th class='c'>Ações</th></tr></thead><tbody>"+rows
+    +"</tbody><tfoot><tr><td></td><td colspan='9'>Total: "+L.length+" registro"+(L.length!==1?"s":"")+" · "+L.reduce(function(s,a){return s+cpDias(a);},0)+" dias de afastamento</td></tr></tfoot></table></div>"
+    :"<div class='empty'><i class='ti ti-shield-check'></i>Nenhum acidente no período"+(cpF.q?" para a busca":"")+".</div>";
+  document.getElementById("p-cipaacid").innerHTML=
+    "<div class='pg-hd'><div><h1 class='h1'>CIPA · Registro de Acidentes</h1><div class='sub'>Acidentes típicos, de trajeto, incidentes e doenças ocupacionais por colaborador</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
+    +(!ro&&cpFaltam().length&&cpCfg().imp==="oculto"?"<button class='btng btn-ic' onclick=\"cpImportar('2026')\" title='Lançar os acidentes de 2026 da planilha'><i class='ti ti-download'></i>Lançar 2026 da planilha</button>":"")
+    +"<button class='btng btn-ic' onclick='cpAcidExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button>"
+    +(ro?"":"<button class='btnp btn-ic' onclick=\"cpForm('')\"><i class='ti ti-plus'></i>Novo acidente</button>")+"</div></div>"
+    +cpBanner()+cpKpis(L0)
+    +uxCard("Acidentes - "+esc(cpPerLb()),"clique nos ícones para checklist, carta e plano de ação","#c0392b","ti-first-aid-kit",tab,
+      "<input type='text' id='cpa-q' value='"+esc(cpF.q||"")+"' placeholder='Buscar colaborador, local, máquina...' "+cpBusca("q","cpa-q")+" style='width:260px'/>");
+}
+function cpAcidExcel(){
+  var L=cpFiltraQ(cpAcids().filter(function(a){return cpNoPer(a);}));
+  cpXlsx("cipa-acidentes-"+cpSlug(cpPerLb()),"CIPA - Registro de Acidentes",cpPerLb(),cpRelDados("geral",L));
+}
+function cpVerPlano(id){cpF.aid=id;cpF.st="";go("cipaplano");}
+function cpDel(id){
+  if(cpRO())return;
+  var a=cpGet(id);if(!a)return;var ac=cpAcoesDe(id);
+  if(!confirm("Excluir o acidente "+(a.num||"")+" de "+cpNome(a)+" ("+fmtD(a.data)+")?"+(ac.length?"\n\nAs "+ac.length+" ação(ões) do plano de ação deste acidente também serão excluídas.":"")))return;
+  DB.cipa=cpAll().filter(function(x){return x.id!==id&&!(x.k==="acao"&&x.aid===id);});
+  dbSave();go(pg);
+}
+// ── Cadastro do acidente ──
+var cpFormTipo="tipico";
+function cpSel(id,v,opts){return "<select id='"+id+"'>"+opts.map(function(o){return "<option value='"+esc(o[0])+"'"+(String(v||"")===o[0]?" selected":"")+">"+esc(o[1])+"</option>";}).join("")+"</select>";}
+var CP_SNO=[["","—"],["sim","Sim"],["nao","Não"]];
+function cpForm(id){
+  if(cpRO())return;
+  var a=id?cpGet(id):null;cpFormTipo=a?a.tipo:"tipico";
+  var emps=DB.emp.filter(function(e){return isAtivo(e)||(a&&e.id===a.eid);}).sort(function(x,y){return x.nome.localeCompare(y.nome);});
+  var outro=!!(a&&!a.eid),L=cpAcids(),dl=function(fn){var s={};L.forEach(function(x){var v=cpTrim(fn(x));if(v)s[v]=1;});return Object.keys(s).sort().map(function(v){return "<option value='"+esc(v)+"'>";}).join("");};
+  pcFechar("md-cpa");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-cpa";div.style.zIndex="9500";
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:860px'>"
+    +"<div class='mdl-hd'><div class='mdl-tt'><i class='ti ti-first-aid-kit'></i>"+(a?"Editar acidente "+esc(a.num||""):"Novo registro de acidente")+"</div><button class='mdl-x' onclick=\"pcFechar('md-cpa')\"><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd'><input type='hidden' id='cpf-id' value='"+(a?a.id:"")+"'/>"
+    +"<div class='fr'><label class='lbl'>Tipo do acidente</label><div class='seg seg-full'>"+Object.keys(CP_TIPOS).map(function(k){var T=CP_TIPOS[k];return "<button type='button' id='cpft-"+k+"' class='seg-b"+(k===cpFormTipo?" on":"")+"' onclick=\"cpSetTipo('"+k+"')\"><i class='ti "+T.ic+"'></i>"+T.lb+"</button>";}).join("")+"</div></div>"
+    +"<div class='cp-fr4'><div class='fr'><label class='lbl'>Nº do registro</label><input type='text' id='cpf-num' value='"+esc(a?a.num||"":cpProxNum(hoje()))+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Data do acidente</label><input type='date' id='cpf-data' value='"+(a?a.data||"":hoje())+"' onchange='cpFormData()'/></div>"
+    +"<div class='fr'><label class='lbl'>Horário</label><input type='time' id='cpf-hora' value='"+esc(a?a.hora||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Turno</label>"+cpSel("cpf-turno",a?a.turno:"",[["","—"]].concat(CP_TURNOS.map(function(t){return [t,t];})))+"</div></div>"
+    +"<div class='cp-sec'><i class='ti ti-user'></i>Colaborador</div>"
+    +"<div class='fr'><div style='display:flex;gap:6px'><input type='text' id='cpf-eq' placeholder='Filtrar...' oninput='cpFiltEmp()' style='width:140px'/>"
+    +"<select id='cpf-eid' onchange='cpFormEmp(true)' style='flex:1;min-width:0'><option value=''>Selecione o colaborador...</option>"
+    +emps.map(function(e){return "<option value='"+e.id+"'"+(a&&a.eid===e.id?" selected":"")+">"+esc(e.nome)+(e.func?" - "+esc(e.func):"")+"</option>";}).join("")
+    +"<option value='__o'"+(outro?" selected":"")+">» Outro (terceiro / não cadastrado)</option></select></div><div id='cpf-hist' class='hint'></div></div>"
+    +"<div class='fr' id='cpf-nomew' style='"+(outro?"":"display:none")+"'><label class='lbl'>Nome do colaborador</label><input type='text' id='cpf-nome' value='"+esc(outro?a.nome||"":"")+"'/></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Função</label><input type='text' id='cpf-func' value='"+esc(a?a.func||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Setor</label><input type='text' id='cpf-setor' value='"+esc(a?a.setor||"":"")+"' list='cpf-setores'/><datalist id='cpf-setores'>"+dl(function(x){return x.setor;})+"</datalist></div></div>"
+    +"<div class='cp-sec'><i class='ti ti-map-pin'></i>Ocorrência</div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Local do acidente</label><input type='text' id='cpf-local' value='"+esc(a?a.local||"":"")+"' list='cpf-locais'/><datalist id='cpf-locais'>"+dl(function(x){return x.local;})+"</datalist></div>"
+    +"<div class='fr'><label class='lbl'>Máquina / equipamento</label><input type='text' id='cpf-maq' value='"+esc(a?a.maq||"":"")+"' list='cpf-maqs'/><datalist id='cpf-maqs'>"+dl(function(x){return x.maq;})+"</datalist></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Parte atingida</label><input type='text' id='cpf-parte' value='"+esc(a?a.parte||"":"")+"' placeholder='Ex.: dedo anelar da mão esquerda' oninput='cpFormReg()'/></div>"
+    +"<div class='fr'><label class='lbl'>Região do corpo <span class='opt' id='cpf-regauto'></span></label>"+cpSel("cpf-reg",a?a.reg:"",[["","Automático (pela parte atingida)"]].concat(CP_REG.map(function(r){return [r,r];})))+"</div></div>"
+    +"<div class='fr'><label class='lbl'>Descrição do ocorrido</label><textarea id='cpf-desc' rows='3' style='width:100%;resize:vertical'>"+esc(a?a.desc||"":"")+"</textarea></div>"
+    +"<div class='cp-sec'><i class='ti ti-stethoscope'></i>Consequências e documentos</div>"
+    +"<div class='cp-fr4'><div class='fr'><label class='lbl'>Estava com EPI?</label>"+cpSel("cpf-epi",a?a.epi:"",CP_SNO)+"</div>"
+    +"<div class='fr'><label class='lbl'>CAT emitida?</label>"+cpSel("cpf-cat",a?a.cat:"",CP_SNO)+"</div>"
+    +"<div class='fr'><label class='lbl'>Houve atestado?</label>"+cpSel("cpf-atest",a?a.atest:"",CP_SNO)+"</div>"
+    +"<div class='fr'><label class='lbl'>Dias de atestado</label><input type='number' id='cpf-diasat' min='0' step='1' value='"+(a&&+a.diasAt?a.diasAt:"")+"' placeholder='0'/></div></div>"
+    +"<div class='cp-fr4'><div class='fr'><label class='lbl'>Afastado INSS?</label>"+cpSel("cpf-inss",a?a.inss:"",CP_SNO)+"</div>"
+    +"<div class='fr'><label class='lbl'>Dias INSS</label><input type='number' id='cpf-diasinss' min='0' step='1' value='"+(a&&+a.diasInss?a.diasInss:"")+"' placeholder='0'/></div>"
+    +"<div class='fr'><label class='lbl'>Data do ASO RT</label><input type='date' id='cpf-aso' value='"+esc(a?a.aso||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Horário do ASO</label><input type='time' id='cpf-asoh' value='"+esc(a?a.asoHora||"":"")+"'/></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Data de retorno</label><input type='date' id='cpf-ret' value='"+esc(a?a.ret||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Observação / status <span class='opt'>(ex.: cirurgia, afastado há X dias)</span></label><input type='text' id='cpf-obs' value='"+esc(a?a.obs||"":"")+"'/></div></div>"
+    +"<div class='hint' style='margin:0'><i class='ti ti-info-circle'></i> Os documentos do checklist (CAT, atestado, INSS, ASO) passam a ser exigidos automaticamente conforme estas respostas.</div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-cpa')\">Cancelar</button>"
+    +"<button class='btng btn-ic' onclick='cpSalvar(true)'><i class='ti ti-list-check'></i>Salvar e criar ação</button>"
+    +"<button class='btnp' onclick='cpSalvar(false)'>Salvar</button></div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-cpa");});
+  cpFormEmp(false);cpFormReg();
+}
+function cpSetTipo(k){cpFormTipo=k;Object.keys(CP_TIPOS).forEach(function(x){var b=document.getElementById("cpft-"+x);if(b)b.classList.toggle("on",x===k);});}
+function cpFiltEmp(){var q=sbNorm(gv("cpf-eq")),s=document.getElementById("cpf-eid");if(!s)return;Array.prototype.forEach.call(s.options,function(o){if(o.value&&o.value!=="__o")o.hidden=!!q&&sbNorm(o.textContent).indexOf(q)<0;});}
+function cpFormData(){
+  var n=document.getElementById("cpf-num"),d=gv("cpf-data"),id=gv("cpf-id");if(!n||!d)return;
+  if(!id||/^\d+\/\d{4}$/.test(n.value)&&n.value.slice(-4)!==d.slice(0,4))n.value=cpProxNum(d,id);
+}
+function cpFormReg(){var r=document.getElementById("cpf-regauto");if(r)r.textContent="(automático: "+cpRegiao(gv("cpf-parte"))+")";}
+function cpFormEmp(mudou){
+  var eid=gv("cpf-eid"),w=document.getElementById("cpf-nomew"),h=document.getElementById("cpf-hist");if(!w)return;
+  w.style.display=eid==="__o"?"":"none";
+  var e=cpEmp(eid);
+  if(e&&mudou){
+    var f=document.getElementById("cpf-func");if(f)f.value=e.func||"";
+    var s=document.getElementById("cpf-setor");if(s)s.value=advCCNome(e)||"";
+    var t=document.getElementById("cpf-turno");if(t&&!t.value)t.value=cpTurnoEmp(e);
+  }
+  if(!h)return;
+  if(!e){h.innerHTML=eid==="__o"?"<i class='ti ti-info-circle'></i> Terceiros e pessoas fora do cadastro ficam registrados só pelo nome.":"";return;}
+  var id=gv("cpf-id"),l=cpAcids().filter(function(x){return x.id!==id&&(x.eid===e.id||(!x.eid&&sbNorm(x.nome)===sbNorm(e.nome)));}).sort(cpOrd);
+  h.innerHTML=l.length?"<span style='color:#c0392b;font-weight:700'><i class='ti ti-history'></i> "+l.length+" ocorrência(s) anterior(es): "+l.slice(0,3).map(function(x){return esc(x.num||"")+" ("+fmtD(x.data)+", "+cpTipo(x).lb.toLowerCase()+")";}).join("; ")+"</span>"
+    :"<i class='ti ti-history'></i> Sem ocorrências anteriores registradas"+(e.adm?" · admissão "+fmtD(e.adm):"")+".";
+}
+function cpSalvar(nova){
+  if(cpRO())return;
+  var id=gv("cpf-id"),data=gv("cpf-data"),eid=gv("cpf-eid"),nome="";
+  if(!data){alert("Informe a data do acidente.");return;}
+  if(eid==="__o"){eid="";nome=cpTrim(gv("cpf-nome"));if(!nome){alert("Informe o nome do colaborador.");return;}}
+  else if(!eid){alert("Selecione o colaborador.");return;}
+  else nome=(cpEmp(eid)||{}).nome||"";
+  var num=cpTrim(gv("cpf-num"))||cpProxNum(data,id);
+  if(cpAcids().some(function(x){return x.id!==id&&x.num===num;})&&!confirm("Já existe um acidente com o nº "+num+". Salvar mesmo assim?"))return;
+  var old=id?cpGet(id):null,ni=function(k){return Math.max(0,parseInt(gv(k),10)||0);};
+  var o=Object.assign({},old||{},{id:id||uid(),k:"acid",num:num,data:data,hora:gv("cpf-hora"),turno:gv("cpf-turno"),tipo:cpFormTipo,eid:eid,nome:nome,
+    func:cpTrim(gv("cpf-func")),setor:cpTrim(gv("cpf-setor")),local:cpTrim(gv("cpf-local")),maq:cpTrim(gv("cpf-maq")),parte:cpTrim(gv("cpf-parte")),reg:gv("cpf-reg"),
+    desc:gv("cpf-desc").trim(),epi:gv("cpf-epi"),cat:gv("cpf-cat"),atest:gv("cpf-atest"),diasAt:ni("cpf-diasat"),inss:gv("cpf-inss"),diasInss:ni("cpf-diasinss"),
+    aso:gv("cpf-aso"),asoHora:gv("cpf-asoh"),ret:gv("cpf-ret"),obs:cpTrim(gv("cpf-obs")),alt:new Date().toISOString()});
+  if(!o.em)o.em=o.alt;if(!o.docs)o.docs={};
+  if(o.diasAt&&!o.atest)o.atest="sim";if(o.diasInss&&!o.inss)o.inss="sim";
+  ["reg","hora","turno","epi","aso","asoHora","ret","obs","setor"].forEach(function(k){if(!o[k])delete o[k];});
+  cpPut(o);dbSave();pcFechar("md-cpa");
+  if(o.data.slice(0,4)!==cpF.ano&&cpF.ano){cpF.ano=o.data.slice(0,4);cpF.mes="";}
+  go(pg);
+  if(nova)cpAcaoForm("",o.id);
+}
+
+// ═══ TELA: CHECKLIST DE ACIDENTES ═══
+function rCipaCheck(){
+  cpIni();var ro=cpRO("cipacheck");
+  var L0=cpAcids().filter(function(a){return cpNoPer(a);}).sort(cpOrd),L=cpFiltraQ(L0);
+  if(cpF.pend)L=L.filter(function(a){return cpDocProg(a).pend.length;});
+  var P=L0.map(cpDocProg),okT=P.reduce(function(s,p){return s+p.ok;},0),tT=P.reduce(function(s,p){return s+p.tot;},0),
+    comp=P.filter(function(p){return !p.pend.length;}).length;
+  var kp="<div class='ux-kpis'>"
+    +uxKpi("Acidentes no período",L0.length,cpPerLb(),"#0A1F4A","ti-first-aid-kit")
+    +uxKpi("Documentação completa",comp,cpPct(comp,L0.length)+" dos acidentes","#1a7a4a","ti-circle-check")
+    +uxKpi("Com pendências",L0.length-comp,"acidentes com documento faltando","#c0392b","ti-alert-circle")
+    +uxKpi("Documentos pendentes",tT-okT,okT+" de "+tT+" entregues","#d35400","ti-files")
+    +uxKpi("Conclusão geral",tT?Math.round(okT/tT*100)+"%":"—","documentos exigidos entregues","#1E5BC6","ti-chart-pie")+"</div>";
+  var ic={ok:"ti-check",pend:"ti-clock",na:"ti-minus"},lbS={ok:"Entregue",pend:"Pendente",na:"Não se aplica"};
+  var rows=L.map(function(a){
+    var dp=cpDocProg(a);
+    return "<tr><td class='c' style='font-weight:800;color:#0A1F4A'>"+esc(a.num||"")+"</td><td class='c'>"+fmtD(a.data)+"</td>"
+      +"<td><div style='font-weight:700'>"+esc(cpNome(a))+"</div><div class='hint' style='margin:0'>"+esc(cpFunc(a))+"</div></td><td>"+cpBdgTipo(a)+"</td>"
+      +CP_DOCS.map(function(d){var s=cpDocSt(a,d.k);return "<td class='c'><button class='cp-doc "+s+"' title='"+esc(d.lb)+": "+lbS[s]+(ro?"":" - clique para alterar")+"'"+(ro?" disabled":" onclick=\"cpDocTog('"+a.id+"','"+d.k+"')\"")+"><i class='ti "+ic[s]+"'></i></button></td>";}).join("")
+      +"<td>"+cpProg(dp.ok,dp.tot)+"</td>"
+      +"<td class='c'><button class='btng btn-ic cp-ib' onclick=\"cpCheckDoc('"+a.id+"')\"><i class='ti ti-printer'></i>Checklist</button></td></tr>";
+  }).join("");
+  var tab=L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab cp-chk'><thead><tr><th class='c'>Nº</th><th class='c'>Data</th><th>Colaborador</th><th>Tipo</th>"
+    +CP_DOCS.map(function(d){return "<th class='c' title='"+esc(d.lb)+"'>"+esc(d.sg)+"</th>";}).join("")+"<th>Progresso</th><th class='c'>Imprimir</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+    :"<div class='empty'><i class='ti ti-checklist'></i>"+(cpF.pend?"Nenhum acidente com documento pendente no período.":"Nenhum acidente no período.")+"</div>";
+  var leg="<div class='cp-leg'><span><button class='cp-doc ok' disabled><i class='ti ti-check'></i></button>Entregue</span><span><button class='cp-doc pend' disabled><i class='ti ti-clock'></i></button>Pendente</span><span><button class='cp-doc na' disabled><i class='ti ti-minus'></i></button>Não se aplica</span>"
+    +"<span class='hint' style='margin:0'>"+(ro?"":"Clique no documento para alternar: Pendente → Entregue → Não se aplica. ")+"CAT, atestado, documentos do INSS e ASO de retorno só são exigidos quando o registro do acidente indicar.</span></div>";
+  document.getElementById("p-cipacheck").innerHTML=
+    "<div class='pg-hd'><div><h1 class='h1'>CIPA · Checklist de Acidentes</h1><div class='sub'>Documentos para anexar em cada acidente (Check List de ACIDENTES - revisão "+CP_REV+")</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
+    +"<div class='seg'><button class='seg-b"+(cpF.pend?"":" on")+"' onclick=\"cpSet('pend',false)\">Todos</button><button class='seg-b"+(cpF.pend?" on":"")+"' onclick=\"cpSet('pend',true)\"><i class='ti ti-alert-circle'></i>Só pendentes</button></div></div></div>"
+    +kp+uxCard("Documentos por acidente - "+esc(cpPerLb()),L.length+" acidente"+(L.length!==1?"s":""),"#0e7c86","ti-checklist",leg+tab,
+      "<input type='text' id='cpc-q' value='"+esc(cpF.q||"")+"' placeholder='Buscar colaborador...' "+cpBusca("q","cpc-q")+" style='width:220px'/>");
+}
+function cpDocTog(id,k){
+  if(cpRO())return;
+  var a=cpGet(id);if(!a)return;
+  var s=cpDocSt(a,k),nx=s==="pend"?"ok":s==="ok"?"na":"pend";
+  a.docs=Object.assign({},a.docs||{});a.docs[k]=nx;
+  if(nx===(cpDocAplic(a,k)?"pend":"na"))delete a.docs[k];
+  dbSave();go(pg);
+}
+function cpCheckPrint(id){var a=cpGet(id);if(a)cpImprimir(cpCheckHtml(a),"Checklist de Acidente "+(a.num||"")+" - "+cpNome(a));}
+// Checklist impresso (modelo da planilha "Checklist de Acidentes")
+function cpMk(c){return "(&nbsp;"+(c?"<b>X</b>":"&nbsp;&nbsp;&nbsp;")+"&nbsp;)";}
+function cpCaixa(s){return "<span style='display:inline-block;width:15px;height:15px;border:1.5px solid #000;text-align:center;line-height:14px;font-size:10pt;font-weight:bold;margin-right:9px;vertical-align:middle'>"+(s==="ok"?"X":s==="na"?"–":"&nbsp;")+"</span>";}
+function cpCheckHtml(a){
+  var E=advEmpDados(),L="padding:6px 8px;border:1px solid #9aa5b4;font-weight:bold;background:#eef2f7;width:24%;-webkit-print-color-adjust:exact;print-color-adjust:exact",V="padding:6px 8px;border:1px solid #9aa5b4";
+  var r=function(l,v){return "<tr><td style='"+L+"'>"+l+"</td><td style='"+V+"' colspan='3'>"+v+"</td></tr>";};
+  var r2=function(l,v,l2,v2){return "<tr><td style='"+L+"'>"+l+"</td><td style='"+V+"'>"+v+"</td><td style='"+L+";width:14%'>"+l2+"</td><td style='"+V+";width:20%'>"+v2+"</td></tr>";};
+  var sp="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+  var dias=function(n){return "(&nbsp;"+(+n?"<b>"+n+"</b>":"_____")+"&nbsp;) dias";};
+  return "<div style='text-align:center;font-weight:bold;font-size:16pt;margin-bottom:14px'>Check List de ACIDENTES</div>"
+    +"<table style='width:100%;border-collapse:collapse;font-size:10.5pt'>"
+    +r2("Empresa:",esc(E.razao),"Registro:",esc(a.num||"")+(a.em?" · "+fmtD(a.em.slice(0,10)):""))
+    +r("Nome:","<b>"+esc(cpNome(a).toUpperCase())+"</b>")+r("Função:",esc(cpFunc(a).toUpperCase()))+r("Setor:",esc(cpSetor(a).toUpperCase()))
+    +r2("Data do Acidente:",fmtD(a.data),"Horário:",esc(a.hora||""))
+    +r("Tipo do Acidente:",cpMk(a.tipo==="tipico")+" Típico"+sp+cpMk(a.tipo==="trajeto")+" Trajeto"+sp+cpMk(a.tipo==="doenca")+" Doença Ocupacional"+sp+cpMk(a.tipo==="incidente")+" Incidente")
+    +r("Local do Acidente:",esc(a.local||"")+(a.maq?" · "+esc(a.maq):""))
+    +r("Parte atingida:",esc((a.parte||"").toUpperCase()))
+    +r("Estava com EPI?",cpMk(a.epi==="sim")+" Sim"+sp+cpMk(a.epi==="nao")+" Não")
+    +r("Houve atestado?",cpMk(a.atest==="sim")+" Sim"+sp+cpMk(a.atest==="nao")+" Não"+sp+dias(a.diasAt))
+    +r("Afastado INSS?",cpMk(a.inss==="sim")+" Sim"+sp+cpMk(a.inss==="nao")+" Não"+sp+dias(a.diasInss))
+    +r("CAT:",cpMk(a.cat==="sim")+" Sim"+sp+cpMk(a.cat==="nao")+" Não")
+    +r2("Data do ASO RT:",a.aso?fmtD(a.aso):"_____ / _____ / ________","Horário:",esc(a.asoHora||""))
+    +r("Data de Retorno:",a.ret?fmtD(a.ret):"_____ / _____ / ________")
+    +"</table>"
+    +(a.desc?"<div style='margin-top:12px;font-size:10.5pt'><b>Descrição do ocorrido:</b> "+esc(a.desc)+"</div>":"")
+    +"<div style='margin:18px 0 8px;font-weight:bold;font-size:11.5pt'>Documentos para Anexar:</div>"
+    +"<table style='width:100%;border-collapse:collapse;font-size:10.5pt'>"+CP_DOCS.map(function(d){var s=cpDocSt(a,d.k);return "<tr><td style='padding:6px 4px;border-bottom:1px solid #d5dbe3'>"+cpCaixa(s)+esc(d.lb)+(s==="na"?" <i style='color:#777'>(não se aplica)</i>":"")+"</td></tr>";}).join("")+"</table>"
+    +"<table style='width:100%;margin-top:46px;font-size:10pt'><tr><td style='width:50%;text-align:center'>__________________________________<br>Responsável pelo preenchimento</td><td style='width:50%;text-align:center'>__________________________________<br>CIPA / Segurança do Trabalho</td></tr></table>"
+    +"<div style='text-align:right;font-size:9pt;margin-top:26px'>Revisão: "+CP_REV+"</div>";
+}
+function cpCheckDoc(id){
+  var a=cpGet(id);if(!a)return;
+  pcFechar("md-cpchk");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-cpchk";div.style.zIndex="9500";
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:900px'>"
+    +"<div class='mdl-hd'><div class='mdl-tt'><i class='ti ti-checklist'></i>Checklist - "+esc(a.num||"")+" - "+esc(cpNome(a))+"</div><button class='mdl-x' onclick=\"pcFechar('md-cpchk')\"><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd' style='background:#eef1f5'><div class='hint' style='margin:0 0 .5rem'>Os dados vêm do registro do acidente e da tela Checklist de Acidentes. Para corrigir, edite o registro.</div>"
+    +"<div class='adv-scroll'>"+advPagina(cpCheckHtml(a),false)+"</div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-cpchk')\">Fechar</button><button class='btnp btn-ic' onclick=\"cpCheckPrint('"+a.id+"')\"><i class='ti ti-printer'></i>Imprimir / salvar PDF</button></div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-cpchk");});
+}
+
+// ═══ TELA: CARTA DE ACIDENTE ═══
+var CP_CAMPOS=[["NUMERO","Nº do registro"],["NOME","Nome do colaborador"],["CPF","CPF"],["FUNCAO","Função"],["SETOR","Setor"],["TURNO","Turno"],
+  ["DATA_ACIDENTE","Data do acidente"],["HORARIO","Horário"],["TIPO","Tipo do acidente"],["TIPO_MARCADO","Tipo com ( X )"],["LOCAL","Local do acidente"],
+  ["MAQUINA","Máquina / equipamento"],["PARTE_ATINGIDA","Parte atingida"],["DESCRICAO","Descrição do ocorrido"],["EPI_MARCADO","Estava com EPI? ( X )"],
+  ["CAT_MARCADO","CAT ( X )"],["ATESTADO_MARCADO","Houve atestado? ( X )"],["DIAS_ATESTADO","Dias de atestado"],["INSS_MARCADO","Afastado INSS? ( X )"],
+  ["DIAS_INSS","Dias INSS"],["DIAS_AFASTAMENTO","Total de dias afastado"],["DATA_ASO","Data do ASO RT"],["DATA_RETORNO","Data de retorno"],
+  ["PLANO_ACAO","Ações do plano (lista)"],["DOCUMENTOS","Documentos (lista)"],["EMPRESA","Razão social"],["CNPJ","CNPJ"],["CIDADE","Cidade"],
+  ["DATA_EXTENSO","Data de hoje por extenso"],["DATA_HOJE","Data de hoje"]];
+function cpModeloPad(){
+  var J="text-indent:1.25cm;text-align:justify",TD="padding:5px 7px;border:1px solid #9aa5b4;vertical-align:top",TL=TD+";font-weight:bold;width:34%";
+  return "<div style='text-align:center;font-weight:bold;font-size:14pt;line-height:1.35'>CARTA DE ACIDENTE DE TRABALHO<br><span style='font-size:11pt'>Comunicação interna da CIPA · Registro nº {{NUMERO}}</span></div><p><br></p>"
+    +"<p><b>De:</b> {{EMPRESA}} - CIPA (Comissão Interna de Prevenção de Acidentes e de Assédio)</p>"
+    +"<p><b>Para:</b> {{NOME}} - {{FUNCAO}} - Setor: {{SETOR}}</p><p><br></p>"
+    +"<p style='"+J+"'>Comunicamos que no dia <b>{{DATA_ACIDENTE}}</b>, horário {{HORARIO}} (turno {{TURNO}}), o(a) colaborador(a) <b>{{NOME}}</b>, ocupante da função de {{FUNCAO}}, envolveu-se em ocorrência classificada como <b>{{TIPO}}</b>, no local <b>{{LOCAL}}</b>, envolvendo {{MAQUINA}}, tendo como parte atingida: <b>{{PARTE_ATINGIDA}}</b>.</p><p><br></p>"
+    +"<p><b>Descrição do ocorrido:</b></p><p style='"+J+"'>{{DESCRICAO}}</p><p><br></p>"
+    +"<table style='width:100%;border-collapse:collapse'><tbody>"
+    +"<tr><td style='"+TL+"'>Tipo do acidente</td><td style='"+TD+"'>{{TIPO_MARCADO}}</td></tr>"
+    +"<tr><td style='"+TL+"'>Estava com EPI?</td><td style='"+TD+"'>{{EPI_MARCADO}}</td></tr>"
+    +"<tr><td style='"+TL+"'>Houve atestado?</td><td style='"+TD+"'>{{ATESTADO_MARCADO}} &nbsp; ({{DIAS_ATESTADO}} dias)</td></tr>"
+    +"<tr><td style='"+TL+"'>Afastado INSS?</td><td style='"+TD+"'>{{INSS_MARCADO}} &nbsp; ({{DIAS_INSS}} dias)</td></tr>"
+    +"<tr><td style='"+TL+"'>CAT</td><td style='"+TD+"'>{{CAT_MARCADO}}</td></tr>"
+    +"<tr><td style='"+TL+"'>Data do ASO RT / retorno</td><td style='"+TD+"'>{{DATA_ASO}} / {{DATA_RETORNO}}</td></tr>"
+    +"</tbody></table><p><br></p>"
+    +"<p><b>Medidas corretivas e preventivas (plano de ação):</b></p>{{PLANO_ACAO}}<p><br></p>"
+    +"<p style='"+J+"'>A CIPA reforça a importância do cumprimento das normas e procedimentos de segurança, do uso correto dos Equipamentos de Proteção Individual (EPI) e da comunicação imediata ao líder ou à CIPA de qualquer condição insegura, a fim de evitar novas ocorrências.</p>"
+    +"<p style='"+J+"'>Declaro que recebi as orientações sobre as causas deste acidente e sobre as medidas de prevenção adotadas.</p><p><br></p>"
+    +"<p style='text-align:right;font-weight:bold'>{{CIDADE}}, {{DATA_EXTENSO}}.</p><p><br></p><p><br></p>"
+    +"<table style='width:100%;border-collapse:collapse'><tbody><tr>"
+    +"<td style='width:50%;vertical-align:top;text-align:center;padding-bottom:34px'>__________________________________<br><b>{{NOME}}</b><br>Colaborador(a)</td>"
+    +"<td style='width:50%;vertical-align:top;text-align:center;padding-bottom:34px'>__________________________________<br>Presidente da CIPA</td></tr><tr>"
+    +"<td style='width:50%;vertical-align:top;text-align:center'>__________________________________<br>Técnico(a) de Segurança do Trabalho</td>"
+    +"<td style='width:50%;vertical-align:top;text-align:center'>__________________________________<br>Líder imediato / Testemunha</td>"
+    +"</tr></tbody></table>";
+}
+function cpModelo(){return cpCfg().modelo||cpModeloPad();}
+function cpVals(a){
+  var e=cpEmp(a.eid)||{},E=advEmpDados(),ni="não informado",sn=function(v){return v||ni;};
+  return {NUMERO:a.num||"",NOME:cpNome(a),CPF:e.cpf||"___.___.___-__",FUNCAO:sn(cpFunc(a)),SETOR:sn(cpSetor(a)),TURNO:sn(a.turno),
+    DATA_ACIDENTE:fmtD(a.data),HORARIO:sn(a.hora),TIPO:cpTipo(a).lb.toUpperCase(),LOCAL:sn(a.local),MAQUINA:sn(a.maq),PARTE_ATINGIDA:sn(a.parte),
+    DESCRICAO:a.desc||"(descrever o ocorrido)",DIAS_ATESTADO:String(+a.diasAt||0),DIAS_INSS:String(+a.diasInss||0),DIAS_AFASTAMENTO:String(cpDias(a)),
+    DATA_ASO:a.aso?fmtD(a.aso):"___/___/_____",DATA_RETORNO:a.ret?fmtD(a.ret):"___/___/_____",EMPRESA:E.razao,CNPJ:E.cnpj,CIDADE:E.cidade,
+    DATA_EXTENSO:advExtenso(hoje()),DATA_HOJE:fmtD(hoje())};
+}
+function cpRaw(a){
+  var sp=" &nbsp; &nbsp; ",sn=function(v){return cpMk(v==="sim")+" Sim"+sp+cpMk(v==="nao")+" Não";};
+  var ac=cpAcoesDe(a.id).filter(function(p){return p.st!=="canc";});
+  return {TIPO_MARCADO:Object.keys(CP_TIPOS).map(function(k){return cpMk(a.tipo===k)+" "+CP_TIPOS[k].lb;}).join(sp),
+    EPI_MARCADO:sn(a.epi),CAT_MARCADO:sn(a.cat),ATESTADO_MARCADO:sn(a.atest),INSS_MARCADO:sn(a.inss),
+    PLANO_ACAO:ac.length?"<ul>"+ac.map(function(p){var r=cpRespNome(p);return "<li>"+esc(p.oque||"")+(r?" - responsável: "+esc(r):"")+(p.prazo?" - prazo: "+fmtD(p.prazo):"")+" ("+(CP_ST[p.st||"pend"]||CP_ST.pend).lb.toLowerCase()+")</li>";}).join("")+"</ul>"
+      :"<p>Medidas em definição pela CIPA.</p>",
+    DOCUMENTOS:"<ul>"+CP_DOCS.map(function(d){var s=cpDocSt(a,d.k);return "<li>"+esc(d.lb)+": "+(s==="ok"?"entregue":s==="na"?"não se aplica":"pendente")+"</li>";}).join("")+"</ul>"};
+}
+function cpPreencher(html,v,raw){
+  return html.replace(/\{\{([A-Z_]+)\}\}/g,function(m,k){
+    if(raw&&k in raw)return raw[k];
+    if(k in v)return esc(v[k]).replace(/\n/g,"<br>");
+    return m;
+  });
+}
+function cpCartaBase(a){return cpPreencher(cpModelo(),cpVals(a),cpRaw(a));}
+function cpCartaHtml(a){return a.html?advSan(a.html):cpCartaBase(a);}
+function rCipaCarta(){
+  cpIni();var ro=cpRO("cipacarta");
+  var L=cpFiltraQ(cpAcids().filter(function(a){return cpNoPer(a);})).sort(cpOrd);
+  var rows=L.map(function(a){
+    return "<tr><td class='c' style='font-weight:800;color:#0A1F4A'>"+esc(a.num||"")+"</td><td class='c'>"+fmtD(a.data)+"</td>"
+      +"<td><div style='font-weight:700'>"+esc(cpNome(a))+"</div><div class='hint' style='margin:0'>"+esc(cpFunc(a))+"</div></td><td>"+cpBdgTipo(a)+"</td>"
+      +"<td>"+esc(a.local||"—")+"</td><td class='wrap'>"+esc(a.parte||"—")+"</td>"
+      +"<td class='c'>"+(a.html?"<span class='bdg bdg-inat'>Texto editado</span>":"<span class='bdg' style='background:#eef1f5;color:#6b7580'>Modelo padrão</span>")+"</td>"
+      +"<td class='c' style='white-space:nowrap'><button class='btng btn-ic cp-ib' onclick=\"cpCarta('"+a.id+"')\"><i class='ti ti-mail-opened'></i>Abrir carta</button></td></tr>";
+  }).join("");
+  var tab=L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th class='c'>Nº</th><th class='c'>Data</th><th>Colaborador</th><th>Tipo</th><th>Local</th><th>Parte atingida</th><th class='c'>Carta</th><th class='c'>Ações</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+    :"<div class='empty'><i class='ti ti-mail'></i>Nenhum acidente no período.</div>";
+  document.getElementById("p-cipacarta").innerHTML=
+    "<div class='pg-hd'><div><h1 class='h1'>CIPA · Carta de Acidente</h1><div class='sub'>Comunicação do acidente ao colaborador, com ciência e assinaturas</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+cpFiltros()
+    +"<button class='btng btn-ic' onclick='cpModelos()'><i class='ti ti-template'></i>Modelo da carta</button></div></div>"
+    +uxCard("Cartas - "+esc(cpPerLb()),"a carta é montada com os dados do registro, do checklist e do plano de ação","#1E5BC6","ti-mail",tab,
+      "<input type='text' id='cpk-q' value='"+esc(cpF.q||"")+"' placeholder='Buscar colaborador...' "+cpBusca("q","cpk-q")+" style='width:220px'/>");
+}
+var cpCartaId=null;
+function cpCarta(id){
+  var a=cpGet(id);if(!a)return;
+  cpCartaId=id;var ro=cpRO();
+  pcFechar("md-cpcarta");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-cpcarta";div.style.zIndex="9500";
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:900px'>"
+    +"<div class='mdl-hd'><div class='mdl-tt'><i class='ti ti-mail'></i>Carta de acidente - "+esc(a.num||"")+" - "+esc(cpNome(a))+"</div><button class='mdl-x' onclick=\"pcFechar('md-cpcarta')\"><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd' style='background:#eef1f5'>"+(ro?"":advTb())
+    +"<div class='hint' style='margin:0 0 .5rem'>"+(ro?"Somente visualização.":"Clique no texto para editar. As alterações valem só para esta carta"+(a.html?" (esta carta já tem texto editado)":"")+". Para mudar o padrão de todas, use \"Modelo da carta\".")+"</div>"
+    +"<div class='adv-scroll'>"+advPagina(cpCartaHtml(a),!ro,"cp-ed")+"</div>"
+    +"<div class='mdl-ft'>"+(ro?"":"<button class='btng btn-ic' onclick='cpCartaRestaurar()'><i class='ti ti-restore'></i>Restaurar do modelo</button><span style='flex:1'></span><button class='btng' onclick='cpCartaSalvar(false)'>Salvar texto</button>")
+    +"<button class='btnp btn-ic' onclick='cpCartaImprimir()'><i class='ti ti-printer'></i>Imprimir / salvar PDF</button></div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-cpcarta");});
+}
+function cpCartaSalvar(silencio){
+  if(cpRO())return;
+  var ed=document.getElementById("cp-ed"),a=cpGet(cpCartaId);if(!ed||!a)return;
+  var h=advSan(ed.innerHTML),novo=advSan(cpCartaBase(a))===h?null:h;
+  if((a.html||null)===novo){if(!silencio)showSync("Nada alterado",true);return;}
+  if(novo)a.html=novo;else delete a.html;
+  dbSave();if(pg==="cipacarta"&&!silencio)rCipaCarta();
+}
+function cpCartaRestaurar(){
+  var a=cpGet(cpCartaId);if(!a)return;
+  if(!confirm("Descartar o texto editado e refazer a carta a partir do modelo e dos dados atuais?"))return;
+  var ed=document.getElementById("cp-ed");if(ed)ed.innerHTML=cpCartaBase(a);
+  if(a.html){delete a.html;dbSave();}
+}
+function cpCartaImprimir(){
+  var ed=document.getElementById("cp-ed"),a=cpGet(cpCartaId);if(!a)return;
+  var html=ed?advSan(ed.innerHTML):cpCartaHtml(a);
+  if(ed&&!cpRO())cpCartaSalvar(true);
+  cpImprimir(html,"Carta de Acidente "+(a.num||"")+" - "+cpNome(a));
+}
+function cpModelos(){
+  var ro=cpRO();
+  pcFechar("md-cpmod");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-cpmod";div.style.zIndex="9500";
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:1080px'>"
+    +"<div class='mdl-hd'><div class='mdl-tt'><i class='ti ti-template'></i>Modelo da carta de acidente</div><button class='mdl-x' onclick=\"pcFechar('md-cpmod')\"><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd' style='background:#eef1f5'>"
+    +"<div class='adv-mgrid'><div>"+(ro?"":advTb())+"<div class='adv-scroll' style='max-height:62vh'>"+advPagina(cpModelo(),!ro,"cp-med")+"</div></div>"
+    +"<div class='adv-side'><div class='mon-tt' style='color:#0A1F4A'><i class='ti ti-braces'></i>Campos automáticos</div>"
+    +"<div class='hint' style='margin:0 0 .4rem'>"+(ro?"":"Clique para inserir no texto, onde está o cursor. ")+"Razão social, CNPJ e cidade vêm de Advertências › Modelos do recibo.</div>"
+    +"<div class='adv-campos'>"+CP_CAMPOS.map(function(c){return "<button type='button' class='adv-campo' title='"+esc(c[1])+"' onmousedown='event.preventDefault()'"+(ro?" disabled":" onclick=\"cpInsCampo('"+c[0]+"')\"")+">{{"+c[0]+"}}<small>"+esc(c[1])+"</small></button>";}).join("")+"</div>"
+    +"</div></div>"
+    +"<div class='mdl-ft'>"+(ro?"":"<button class='btng btn-ic' onclick='cpModPadrao()'><i class='ti ti-restore'></i>Restaurar modelo padrão</button><span style='flex:1'></span>")
+    +"<button class='btng' onclick=\"pcFechar('md-cpmod')\">Fechar</button>"+(ro?"":"<button class='btnp' onclick='cpModSalvar()'>Salvar modelo</button>")+"</div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-cpmod");});
+}
+function cpInsCampo(k){
+  var ed=document.getElementById("cp-med");if(!ed)return;
+  var s=window.getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))ed.focus();
+  try{document.execCommand("insertText",false,"{{"+k+"}}");}catch(e){}
+}
+function cpModPadrao(){if(!confirm("Voltar ao modelo padrão da carta?"))return;var ed=document.getElementById("cp-med");if(ed)ed.innerHTML=cpModeloPad();}
+function cpModSalvar(){
+  if(cpRO())return;
+  var ed=document.getElementById("cp-med");if(!ed)return;
+  var h=advSan(ed.innerHTML);
+  cpSetCfg(function(c){if(advSan(cpModeloPad())===h)delete c.modelo;else c.modelo=h;});
+  pcFechar("md-cpmod");showSync("Modelo salvo",true);
+}
+
+// ═══ TELA: PLANO DE ACAO (5W2H) ═══
+function cpAcaoLista(base){
+  var q=sbNorm(cpF.qp||"").trim();
+  return base.filter(function(p){
+    var st=p.st||"pend";
+    if(cpF.st==="abertas"&&!cpAberta(p))return false;
+    if(cpF.st==="atr"&&!cpAtrasada(p))return false;
+    if(cpF.st&&cpF.st!=="abertas"&&cpF.st!=="atr"&&st!==cpF.st)return false;
+    if(q){var a=cpGet(p.aid);if(sbNorm([p.oque,p.porque,p.onde,p.como,cpRespNome(p),a?a.num+" "+cpNome(a):"CIPA geral"].join(" ")).indexOf(q)<0)return false;}
+    return true;
+  }).sort(function(x,y){var ox=cpAberta(x)?0:1,oy=cpAberta(y)?0:1;return ox-oy||(x.prazo||"9999").localeCompare(y.prazo||"9999");});
+}
+function rCipaPlano(){
+  cpIni();var ro=cpRO("cipaplano"),hj=hoje();
+  if(cpF.aid&&!cpGet(cpF.aid))cpF.aid="";
+  var base=cpAcoes().filter(function(p){return !cpF.aid||p.aid===cpF.aid;}),L=cpAcaoLista(base);
+  var n=function(k){return base.filter(function(p){return (p.st||"pend")===k;}).length;},at=base.filter(cpAtrasada).length,
+    ev=base.filter(function(p){return p.st==="ok"&&p.efic;}),evOk=ev.filter(function(p){return p.efic==="sim";}).length;
+  var kp="<div class='ux-kpis'>"
+    +uxKpi("Ações",base.length,cpF.aid?"deste acidente":"no plano da CIPA","#0A1F4A","ti-list-check")
+    +uxKpi("Pendentes",n("pend"),"aguardando início",CP_ST.pend.c,"ti-clock")
+    +uxKpi("Em andamento",n("and"),"em execução",CP_ST.and.c,"ti-progress")
+    +uxKpi("Concluídas",n("ok"),cpPct(n("ok"),base.length-n("canc"))+" do plano",CP_ST.ok.c,"ti-circle-check")
+    +uxKpi("Atrasadas",at,"prazo vencido e não concluída",at?"#7f1d1d":"#1a7a4a","ti-alarm")
+    +uxKpi("Eficácia",ev.length?Math.round(evOk/ev.length*100)+"%":"—",ev.length?evOk+" de "+ev.length+" avaliadas eficazes":"nenhuma avaliada","#0e7c86","ti-target-arrow")+"</div>";
+  var rows=L.map(function(p){
+    var a=cpGet(p.aid),st=CP_ST[p.st||"pend"]||CP_ST.pend,atr=cpAtrasada(p),r=cpRespNome(p),re=cpEmp(p.resp);
+    return "<tr"+(atr?" style='background:#fff6f5'":"")+"><td>"+(a?"<div style='font-weight:800;color:#0A1F4A'>"+esc(a.num||"")+"</div><div class='hint' style='margin:0'>"+esc(cpNome(a))+"</div>":"<span class='bdg' style='background:#e4f4ea;color:#1a7a4a'>CIPA geral</span>")+"</td>"
+      +"<td class='wrap' style='font-weight:700'>"+esc(p.oque||"")+(p.sug?" <span class='bdg' style='background:#f3eaf8;color:#7b3fa0' title='Ação sugerida: revise e defina responsável e prazo'>Sugerida</span>":p.sk?" <span class='bdg' style='background:#eef1f5;color:#5d6d7e' title='Veio da planilha'>Planilha</span>":"")+"</td><td class='wrap'>"+esc(p.porque||"")+"</td><td>"+esc(p.onde||"")+"</td>"
+      +"<td>"+(r?"<div style='display:flex;align-items:center;gap:6px'><span class='ux-rk-av' style='--c:#1E5BC6;width:24px;height:24px;font-size:10px'>"+esc(uxIni(r))+"</span><div><div style='font-weight:700'>"+esc(r)+"</div>"+(re&&re.func?"<div class='hint' style='margin:0'>"+esc(re.func)+"</div>":"")+"</div></div>":"<span class='hint'>—</span>")+"</td>"
+      +"<td class='c'"+(atr?" style='color:#c0392b;font-weight:800'":"")+">"+(p.prazo?fmtD(p.prazo):"—")+(atr?"<div style='font-size:10px'>atrasada</div>":"")+"</td>"
+      +"<td class='wrap'>"+esc(p.como||"")+"</td><td class='c'>"+esc(p.quanto||"—")+"</td>"
+      +"<td class='c'><span class='bdg' style='background:"+st.bg+";color:"+st.c+"'>"+st.lb+"</span>"+(p.st==="ok"&&p.concl?"<div class='hint' style='margin:0'>"+fmtD(p.concl)+"</div>":"")+"</td>"
+      +"<td class='c'>"+(p.efic==="sim"?"<span class='bdg bdg-ok'>Eficaz</span>":p.efic==="nao"?"<span class='bdg bdg-dem'>Não eficaz</span>":"—")+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+(ro?"":(cpAberta(p)?"<button class='ibedt' title='Marcar como concluída' onclick=\"cpAcaoConcluir('"+p.id+"')\"><i class='ti ti-circle-check'></i></button>":"")
+        +"<button class='ibedt' title='Editar' onclick=\"cpAcaoForm('"+p.id+"')\"><i class='ti ti-edit'></i></button><button class='ibdel' title='Excluir' onclick=\"cpAcaoDel('"+p.id+"')\"><i class='ti ti-trash'></i></button>")+"</td></tr>";
+  }).join("");
+  var tab=L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th>Acidente</th><th>O quê (ação)</th><th>Por quê</th><th>Onde</th><th>Quem</th><th class='c'>Quando</th><th>Como</th><th class='c'>Quanto</th><th class='c'>Status</th><th class='c'>Eficácia</th><th class='c'>Ações</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+    :"<div class='empty'><i class='ti ti-list-check'></i>Nenhuma ação "+(cpF.st?"com este filtro":"cadastrada")+(cpF.aid?" para este acidente":"")+".</div>";
+  // por responsavel
+  var R={};base.forEach(function(p){var r=cpRespNome(p)||"Sem responsável";if(!R[r])R[r]={nome:r,t:0,ab:0,at:0,ok:0,e:cpEmp(p.resp)};R[r].t++;if(cpAberta(p))R[r].ab++;if(cpAtrasada(p))R[r].at++;if(p.st==="ok")R[r].ok++;});
+  var rr=Object.values(R).sort(function(a,b){return b.at-a.at||b.ab-a.ab||a.nome.localeCompare(b.nome);});
+  var resp=rr.length?"<div style='overflow-x:auto'><table class='ux-tab'><thead><tr><th>Responsável</th><th class='c'>Ações</th><th class='c'>Em aberto</th><th class='c'>Atrasadas</th><th class='c'>Concluídas</th></tr></thead><tbody>"
+    +rr.map(function(x){return "<tr><td><div style='font-weight:700'>"+esc(x.nome)+"</div>"+(x.e&&x.e.func?"<div class='hint' style='margin:0'>"+esc(x.e.func)+"</div>":"")+"</td><td class='c'>"+x.t+"</td><td class='c'>"+x.ab+"</td><td class='c'"+(x.at?" style='color:#c0392b;font-weight:800'":"")+">"+x.at+"</td><td class='c'>"+x.ok+"</td></tr>";}).join("")+"</tbody></table></div>"
+    :"<div class='empty' style='padding:1.4rem'>Sem ações.</div>";
+  var acOpts="<option value=''>Todos os acidentes</option>"+cpAcids().sort(cpOrd).map(function(a){return "<option value='"+a.id+"'"+(a.id===cpF.aid?" selected":"")+">"+esc((a.num||"")+" - "+cpNome(a))+"</option>";}).join("");
+  var stOpts=[["abertas","Em aberto"],["atr","Atrasadas"],["","Todos os status"]].concat(Object.keys(CP_ST).map(function(k){return [k,CP_ST[k].lb];}))
+    .map(function(o){return "<option value='"+o[0]+"'"+(o[0]===cpF.st?" selected":"")+">"+o[1]+"</option>";}).join("");
+  var acSel=cpF.aid?cpGet(cpF.aid):null;
+  document.getElementById("p-cipaplano").innerHTML=
+    "<div class='pg-hd'><div><h1 class='h1'>CIPA · Plano de Ação</h1><div class='sub'>Ações corretivas e preventivas (5W2H) com responsável, prazo e eficácia</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"
+    +"<div class='mes-fil'><i class='ti ti-first-aid-kit'></i><select onchange=\"cpSet('aid',this.value)\" style='max-width:260px'>"+acOpts+"</select></div>"
+    +"<div class='mes-fil'><i class='ti ti-filter'></i><select onchange=\"cpSet('st',this.value)\">"+stOpts+"</select></div>"
+    +"<button class='btng btn-ic' onclick='cpPlanoExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button>"
+    +"<button class='btng btn-ic' onclick='cpPlanoImprimir()'><i class='ti ti-printer'></i>Imprimir</button>"
+    +(ro?"":"<button class='btnp btn-ic' onclick=\"cpAcaoForm('',cpF.aid)\"><i class='ti ti-plus'></i>Nova ação</button>")+"</div></div>"
+    +(acSel?"<div class='cp-chip'><i class='ti ti-filter'></i>Acidente <b>"+esc(acSel.num||"")+"</b> · "+esc(cpNome(acSel))+" · "+fmtD(acSel.data)+" · "+esc(acSel.local||"")+"<button onclick=\"cpSet('aid','')\" title='Limpar filtro'><i class='ti ti-x'></i></button></div>":"")
+    +cpPlanoBanner()+kp
+    +uxCard("Ações do plano",L.length+" ação(ões) no filtro","#1a7a4a","ti-list-check",tab,
+      "<input type='text' id='cpp-q' value='"+esc(cpF.qp||"")+"' placeholder='Buscar ação, responsável...' "+cpBusca("qp","cpp-q")+" style='width:240px'/>","margin-bottom:12px")
+    +uxCard("Ações por responsável","colaboradores responsáveis pelas ações","#1E5BC6","ti-users",resp);
+  cpBadge();
+}
+function cpPlanoDados(){
+  var base=cpAcoes().filter(function(p){return !cpF.aid||p.aid===cpF.aid;}),L=cpAcaoLista(base);
+  return {land:true,tit:"Plano de Ação",cols:[["Acidente",""],["Colaborador acidentado",""],["O quê (ação)","w"],["Por quê","w"],["Onde",""],["Quem",""],["Quando","c"],["Como","w"],["Quanto","c"],["Status","c"],["Concluída em","c"],["Eficácia","c"]],
+    rows:L.map(function(p){var a=cpGet(p.aid);return [a?a.num||"":"CIPA geral",a?cpNome(a):"",(p.oque||"")+(p.sug?" [sugerida]":""),p.porque||"",p.onde||"",cpRespNome(p),fmtD(p.prazo)+(cpAtrasada(p)?" (atrasada)":""),p.como||"",p.quanto||"",(CP_ST[p.st||"pend"]||CP_ST.pend).lb,fmtD(p.concl),p.efic==="sim"?"Eficaz":p.efic==="nao"?"Não eficaz":""];}),
+    per:(cpF.aid&&cpGet(cpF.aid)?"Acidente "+cpGet(cpF.aid).num:"Todos os acidentes")+" · "+(cpF.st==="abertas"?"em aberto":cpF.st==="atr"?"atrasadas":cpF.st?(CP_ST[cpF.st]||{}).lb:"todos os status")};
+}
+function cpPlanoImprimir(){var R=cpPlanoDados();cpImprimir(cpCabPrint("CIPA - Plano de Ação",R.per)+cpTabPrint(R),"CIPA - Plano de Ação",true);}
+function cpPlanoExcel(){var R=cpPlanoDados();cpXlsx("cipa-plano-de-acao-"+hoje(),"CIPA - Plano de Ação",R.per,R);}
+function cpAcaoForm(id,aid){
+  if(cpRO())return;
+  var p=id?cpGet(id):null;aid=p?p.aid:(aid||"");
+  var emps=DB.emp.filter(function(e){return isAtivo(e);}).sort(function(x,y){return x.nome.localeCompare(y.nome);});
+  pcFechar("md-cpp");
+  var div=document.createElement("div");div.className="mdl-bg open";div.id="md-cpp";div.style.zIndex="9600";
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:720px'>"
+    +"<div class='mdl-hd'><div class='mdl-tt'><i class='ti ti-list-check'></i>"+(p?"Editar ação":"Nova ação do plano")+"</div><button class='mdl-x' onclick=\"pcFechar('md-cpp')\"><i class='ti ti-x'></i></button></div>"
+    +"<div class='mdl-bd'><input type='hidden' id='cpp-id' value='"+(p?p.id:"")+"'/>"
+    +"<div class='fr'><label class='lbl'>Acidente vinculado</label><select id='cpp-aid' onchange='cpAcaoAid()'><option value=''>Ação geral da CIPA (sem acidente)</option>"
+    +cpAcids().sort(cpOrd).map(function(a){return "<option value='"+a.id+"'"+(a.id===aid?" selected":"")+">"+esc((a.num||"")+" - "+cpNome(a)+" - "+fmtD(a.data)+(a.local?" - "+a.local:""))+"</option>";}).join("")+"</select><div id='cpp-ainfo' class='hint'></div></div>"
+    +"<div class='fr'><label class='lbl'>O quê? <span class='opt'>(ação a executar)</span></label><textarea id='cpp-oque' rows='2' style='width:100%;resize:vertical'>"+esc(p?p.oque||"":"")+"</textarea></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Por quê?</label><input type='text' id='cpp-porque' value='"+esc(p?p.porque||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Onde?</label><input type='text' id='cpp-onde' value='"+esc(p?p.onde||"":"")+"'/></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Quem? <span class='opt'>(responsável)</span></label><input type='text' id='cpp-resp' list='cpp-emps' value='"+esc(p?cpRespNome(p):"")+"' placeholder='Digite ou escolha o colaborador'/>"
+    +"<datalist id='cpp-emps'>"+emps.map(function(e){return "<option value='"+esc(e.nome)+"'>"+esc(e.func||"")+"</option>";}).join("")+"</datalist></div>"
+    +"<div class='fr'><label class='lbl'>Quando? <span class='opt'>(prazo)</span></label><input type='date' id='cpp-prazo' value='"+esc(p?p.prazo||"":advAddDias(hoje(),30))+"'/></div></div>"
+    +"<div class='fr'><label class='lbl'>Como?</label><textarea id='cpp-como' rows='2' style='width:100%;resize:vertical'>"+esc(p?p.como||"":"")+"</textarea></div>"
+    +"<div class='cp-fr4'><div class='fr'><label class='lbl'>Quanto? <span class='opt'>(custo)</span></label><input type='text' id='cpp-quanto' value='"+esc(p?p.quanto||"":"")+"' placeholder='R$ 0,00'/></div>"
+    +"<div class='fr'><label class='lbl'>Status</label>"+cpSel("cpp-st",p?p.st||"pend":"pend",Object.keys(CP_ST).map(function(k){return [k,CP_ST[k].lb];}))+"</div>"
+    +"<div class='fr'><label class='lbl'>Concluída em</label><input type='date' id='cpp-concl' value='"+esc(p?p.concl||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Eficácia</label>"+cpSel("cpp-efic",p?p.efic:"",[["","Não avaliada"],["sim","Eficaz"],["nao","Não eficaz"]])+"</div></div>"
+    +"<div class='fr'><label class='lbl'>Observação</label><input type='text' id='cpp-obs' value='"+esc(p?p.obs||"":"")+"'/></div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-cpp')\">Cancelar</button>"+(p?"":"<button class='btng' onclick='cpAcaoSalvar(true)'>Salvar e nova</button>")+"<button class='btnp' onclick='cpAcaoSalvar(false)'>Salvar</button></div></div></div>";
+  document.body.appendChild(div);
+  div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar("md-cpp");});
+  cpAcaoAid(!p);
+}
+function cpAcaoAid(pre){
+  var a=cpGet(gv("cpp-aid")),i=document.getElementById("cpp-ainfo");
+  if(i)i.innerHTML=a?"<i class='ti ti-info-circle'></i> "+esc(cpTipo(a).lb)+" · "+esc(a.parte||"")+(a.desc?" · "+esc(a.desc.length>140?a.desc.slice(0,140)+"…":a.desc):""):"";
+  if(!a||pre===false)return;
+  var o=document.getElementById("cpp-onde"),w=document.getElementById("cpp-porque");
+  if(o&&!o.value)o.value=a.local||"";
+  if(w&&!w.value)w.value="Evitar reincidência do acidente nº "+(a.num||"")+" ("+cpTipo(a).lb.toLowerCase()+")";
+}
+function cpAcaoSalvar(nova){
+  if(cpRO())return;
+  var id=gv("cpp-id"),oque=gv("cpp-oque").trim();
+  if(!oque){alert("Descreva a ação (O quê?).");return;}
+  var rn=cpTrim(gv("cpp-resp")),re=rn?DB.emp.find(function(e){return sbNorm(e.nome)===sbNorm(rn);}):null;
+  var st=gv("cpp-st")||"pend",concl=gv("cpp-concl");if(st==="ok"&&!concl)concl=hoje();
+  var old=id?cpGet(id):null;
+  var o=Object.assign({},old||{},{id:id||uid(),k:"acao",aid:gv("cpp-aid"),oque:oque,porque:cpTrim(gv("cpp-porque")),onde:cpTrim(gv("cpp-onde")),
+    resp:re?re.id:"",respNome:re?re.nome:rn,prazo:gv("cpp-prazo"),como:gv("cpp-como").trim(),quanto:cpTrim(gv("cpp-quanto")),st:st,concl:st==="ok"?concl:"",
+    efic:gv("cpp-efic"),obs:cpTrim(gv("cpp-obs")),alt:new Date().toISOString()});
+  if(!o.em)o.em=o.alt;delete o.sug;
+  cpPut(o);
+  // marca o documento "Plano de Acoes" do checklist como entregue ao criar a primeira acao
+  var a=cpGet(o.aid);if(a&&!old&&cpDocSt(a,"plano")==="pend"){a.docs=Object.assign({},a.docs||{});a.docs.plano="ok";}
+  dbSave();pcFechar("md-cpp");go(pg);
+  if(nova)cpAcaoForm("",o.aid);
+}
+function cpAcaoConcluir(id){
+  if(cpRO())return;var p=cpGet(id);if(!p)return;
+  p.st="ok";p.concl=hoje();p.alt=new Date().toISOString();dbSave();go(pg);
+}
+function cpAcaoDel(id){
+  if(cpRO())return;var p=cpGet(id);if(!p)return;
+  if(!confirm("Excluir a ação \""+(p.oque||"").slice(0,80)+"\"?"))return;
+  DB.cipa=cpAll().filter(function(x){return x.id!==id;});dbSave();go(pg);
+}
+// Contador de acoes atrasadas no menu
+function cpBadge(){
+  var b=document.getElementById("nb-bdg-cipa");if(!b)return;
+  var n=cpAcoes().filter(cpAtrasada).length;b.textContent=n?n:"";b.title=n?n+" ação(ões) atrasada(s)":"";
+}
+(function(){var o=window.sbBadge;window.sbBadge=function(){try{if(o)o();}catch(e){}try{cpBadge();}catch(e){}};})();
+
+// ═══ TELA: QUADRO DE SEGURANCA (dias sem acidente) ═══
+// Conta dentro do ano: comeca em 01/01 e zera a cada acidente que entra no criterio.
+// "Ultimo periodo" = dias do periodo que terminou no ultimo acidente. Acidente marcado com qIgn nao zera o quadro.
+var CP_QCRIT={
+  afast:{lb:"Acidentes com afastamento (típico e doença ocupacional)",sh:"sem acidente com afastamento",fn:function(a){return (a.tipo==="tipico"||a.tipo==="doenca")&&(cpDias(a)>0||a.inss==="sim");}},
+  afastTodos:{lb:"Qualquer ocorrência com afastamento (inclui trajeto e incidentes)",sh:"sem acidente com afastamento",fn:function(a){return cpDias(a)>0||a.inss==="sim";}},
+  tipico:{lb:"Todo acidente típico (com ou sem afastamento)",sh:"sem acidente típico",fn:function(a){return a.tipo==="tipico";}},
+  todos:{lb:"Qualquer ocorrência registrada",sh:"sem acidentes",fn:function(){return true;}}};
+var CP_QFRASE="O custo do cuidado é sempre menor que o custo do reparo";
+var cpQAno=null;
+function cpDD(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);}
+function cpQuadroCalc(ano){
+  var cfg=cpCfg(),ck=CP_QCRIT[cfg.qCrit]?cfg.qCrit:"afast",crit=CP_QCRIT[ck],hj=hoje();
+  var ini=ano+"-01-01",fimAno=ano+"-12-31",ate=hj<fimAno?hj:fimAno,futuro=ini>hj;
+  var doAno=cpAcids().filter(function(a){return a.data&&a.data.slice(0,4)===ano&&a.data<=ate&&crit.fn(a);}).sort(function(a,b){return a.data.localeCompare(b.data)||(a.num||"").localeCompare(b.num||"");});
+  var acs=doAno.filter(function(a){return !a.qIgn;});
+  // agrupa acidentes do mesmo dia
+  var datas=[],por={};acs.forEach(function(a){if(!por[a.data]){por[a.data]=[];datas.push(a.data);}por[a.data].push(a);});
+  var per=[],cur=null;
+  datas.forEach(function(d){per.push({de:cur||ini,ate:d,dias:cur?cpDD(cur,d):cpDD(ini,d),acs:por[d],doIni:!cur});cur=d;});
+  var atual={de:cur||ini,ate:ate,dias:futuro?0:(cur?cpDD(cur,ate):cpDD(ini,ate)+1),doIni:!cur};
+  var ultimo=per.length?per[per.length-1].dias:null,ultAno=null;
+  if(ultimo===null&&+ano>2000){var P=cpQuadroCalcSimples(String(+ano-1),crit);if(P!==null){ultimo=P;ultAno=String(+ano-1);}}
+  var rec=Math.max.apply(null,[atual.dias].concat(per.map(function(p){return p.dias;})));
+  return {ano:ano,ck:ck,crit:crit,ate:ate,acs:acs,doAno:doAno,per:per,atual:atual,ultimo:ultimo,ultAno:ultAno,rec:rec,
+    ultAc:acs.length?acs[acs.length-1]:null,frase:cfg.qFrase||CP_QFRASE};
+}
+// ultimo periodo do ano anterior (usado em janeiro, antes do primeiro acidente do ano)
+function cpQuadroCalcSimples(ano,crit){
+  var ds={};cpAcids().forEach(function(a){if(a.data&&a.data.slice(0,4)===ano&&crit.fn(a)&&!a.qIgn)ds[a.data]=1;});
+  var l=Object.keys(ds).sort();if(!l.length)return null;
+  return l.length>1?cpDD(l[l.length-2],l[l.length-1]):cpDD(ano+"-01-01",l[0]);
+}
+var CP_SELO="<svg viewBox='0 0 100 100' aria-label='CIPA Segurança'><defs><path id='cpq-t' d='M15,50 A35,35 0 0 1 85,50'/><path id='cpq-b' d='M8,50 A42,42 0 0 0 92,50'/></defs>"
+  +"<circle cx='50' cy='50' r='49' fill='#1a9a48'/><circle cx='50' cy='50' r='46' fill='none' stroke='#fff' stroke-width='1.2'/><circle cx='50' cy='50' r='27' fill='#fff'/>"
+  +"<path d='M43 31h14v12h12v14H57v12H43V57H31V43h12z' fill='#1a9a48'/>"
+  +"<text font-family='Arial,Helvetica,sans-serif' font-size='12' font-weight='800' fill='#fff' letter-spacing='1'><textPath href='#cpq-t' startOffset='50%' text-anchor='middle'>CIPA</textPath></text>"
+  +"<text font-family='Arial,Helvetica,sans-serif' font-size='8.6' font-weight='800' fill='#fff'><textPath href='#cpq-b' startOffset='50%' text-anchor='middle'>SEGURANÇA</textPath></text></svg>";
+function cpQuadroPoster(Q){
+  var n=Q.atual.dias,u=Q.ultimo;
+  return "<div class='cp-q' id='cpq-poster'><div class='cp-q-in'>"
+    +"<div class='cp-q-hd'><div class='cp-q-logo'>"+(window.LOGO_EMPRESA?"<img src='"+window.LOGO_EMPRESA+"' alt='Timbó'/>":"")+"</div>"
+    +"<div class='cp-q-tt'>CIPA - SEGURANÇA</div><div class='cp-q-selo'>"+CP_SELO+"</div></div>"
+    +"<div class='cp-q-l'>Estamos trabalhando há <span class='cp-q-box' id='cpq-n'>"+n+"</span> dia"+(n!==1?"s":"")+"</div>"
+    +"<div class='cp-q-l'>"+esc(Q.crit.sh)+".</div>"
+    +"<div class='cp-q-l'>Nosso último período sem</div>"
+    +"<div class='cp-q-l'>Acidentes é de <span class='cp-q-box wide' id='cpq-u'>"+(u===null?"—":u)+"</span> dias.</div>"
+    +"<div class='cp-q-fr'>\""+esc(Q.frase)+"\"</div></div></div>";
+}
+function rCipaQuadro(){
+  var ro=cpRO("cipaquadro"),anos=cpAnos();if(!cpQAno||anos.indexOf(cpQAno)<0)cpQAno=hoje().slice(0,4);
+  var Q=cpQuadroCalc(cpQAno),atualAno=cpQAno===hoje().slice(0,4);
+  var anoOpts=anos.map(function(a){return "<option value='"+a+"'"+(a===cpQAno?" selected":"")+">"+a+"</option>";}).join("");
+  var crOpts=Object.keys(CP_QCRIT).map(function(k){return "<option value='"+k+"'"+(k===Q.ck?" selected":"")+">"+esc(CP_QCRIT[k].lb)+"</option>";}).join("");
+  var med=Q.per.length?Math.round(Q.per.reduce(function(s,p){return s+p.dias;},0)/Q.per.length):null;
+  var kp="<div class='ux-kpis'>"
+    +uxKpi(atualAno?"Dias sem acidente hoje":"Dias sem acidente em 31/12",Q.atual.dias,"desde "+(Q.atual.doIni?"01/01/"+Q.ano+" (início do ano)":fmtD(Q.atual.de)),"#1a7a4a","ti-shield-check")
+    +uxKpi("Acidentes que zeraram",Q.acs.length,"em "+Q.ano+" · "+esc(Q.crit.sh.replace(/^sem /,"")),"#c0392b","ti-refresh-alert")
+    +uxKpi("Último período",Q.ultimo===null?"—":Q.ultimo+" dias",Q.ultAno?"ano de "+Q.ultAno+" (sem acidente em "+Q.ano+")":Q.per.length?"terminou em "+fmtD(Q.per[Q.per.length-1].ate):"nenhum acidente","#d35400","ti-history")
+    +uxKpi("Recorde do ano",Q.rec+" dias",Q.rec===Q.atual.dias&&Q.atual.dias>0?"período atual é o recorde!":"maior período sem acidente","#1E5BC6","ti-trophy")
+    +uxKpi("Média entre acidentes",med===null?"—":med+" dias",Q.per.length+" período(s) encerrado(s)","#7b3fa0","ti-chart-line")+"</div>";
+  // periodos
+  var rows=Q.per.map(function(p,i){
+    return "<tr><td class='c'>"+(i+1)+"</td><td class='c' style='white-space:nowrap'>"+(p.doIni?"01/01 (início do ano)":fmtD(p.de))+" → "+fmtD(p.ate)+"</td>"
+      +"<td class='c' style='font-weight:800;font-size:14px;color:#1a7a4a'>"+p.dias+"</td>"
+      +"<td>"+p.acs.map(function(a){return "<div><b>"+esc(a.num||"")+"</b> · "+esc(cpNome(a))+" · "+cpBdgTipo(a)+" <span class='hint' style='margin:0'>"+cpDias(a)+" dia(s) de afastamento · "+esc(a.local||"")+"</span></div>";}).join("")+"</td></tr>";
+  }).join("")
+    +"<tr class='hl'><td class='c'>"+(Q.per.length+1)+"</td><td class='c' style='white-space:nowrap'>"+(Q.atual.doIni?"01/01 (início do ano)":fmtD(Q.atual.de))+" → "+(atualAno?"hoje":fmtD(Q.atual.ate))+"</td>"
+    +"<td class='c' style='font-weight:800;font-size:14px;color:#1E5BC6'>"+Q.atual.dias+"</td><td><span class='bdg bdg-ok'>"+(atualAno?"Período atual, em andamento":"Período final do ano")+"</span></td></tr>";
+  var tabP="<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th class='c'>#</th><th class='c'>Período</th><th class='c'>Dias sem acidente</th><th>Acidente que zerou o quadro</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+  // acidentes do criterio (podem ser desconsiderados)
+  var ign=Q.doAno.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th class='c'>Nº</th><th class='c'>Data</th><th>Colaborador</th><th>Tipo</th><th class='c'>Afastamento</th><th class='c'>Zera o quadro?</th></tr></thead><tbody>"
+    +Q.doAno.map(function(a){return "<tr"+(a.qIgn?" style='opacity:.6'":"")+"><td class='c' style='font-weight:800;color:#0A1F4A'>"+esc(a.num||"")+"</td><td class='c'>"+fmtD(a.data)+"</td><td><div style='font-weight:700'>"+esc(cpNome(a))+"</div><div class='hint' style='margin:0'>"+esc(cpFunc(a))+"</div></td><td>"+cpBdgTipo(a)+"</td>"
+      +"<td class='c'>"+cpDias(a)+" dia(s)</td><td class='c'><div class='seg'><button class='seg-b"+(a.qIgn?"":" on")+"'"+(ro?" disabled":" onclick=\"cpQIgn('"+a.id+"',false)\"")+">Sim</button><button class='seg-b"+(a.qIgn?" on":"")+"'"+(ro?" disabled":" onclick=\"cpQIgn('"+a.id+"',true)\"")+">Não</button></div></td></tr>";}).join("")
+    +"</tbody></table></div><div class='hint'>Marque \"Não\" para um acidente que a CIPA decidiu não considerar no quadro (ex.: terceirizado, ocorrência fora da empresa). O registro continua nos relatórios.</div>"
+    :"<div class='empty' style='padding:1.4rem'><i class='ti ti-mood-happy' style='color:#1a7a4a'></i>Nenhum acidente que zere o quadro em "+Q.ano+".</div>";
+  document.getElementById("p-cipaquadro").innerHTML=
+    "<div class='pg-hd'><div><h1 class='h1'>CIPA · Quadro de Segurança</h1><div class='sub'>Dias trabalhados sem acidente no ano. A contagem começa em 01/01 e zera a cada acidente.</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"
+    +"<div class='mes-fil'><i class='ti ti-calendar'></i><select onchange='cpQAno=this.value;go(pg)' aria-label='Ano'>"+anoOpts+"</select></div>"
+    +"<button class='btng btn-ic' onclick='cpQuadroImprimir()'><i class='ti ti-printer'></i>Imprimir</button>"
+    +"<button class='btnp btn-ic' onclick='cpQuadroTela()'><i class='ti ti-maximize'></i>Tela cheia (TV)</button></div></div>"
+    +cpBanner()+"<div class='cp-q-wrap' id='cpq-fs'>"+cpQuadroPoster(Q)+"</div>"
+    +kp
+    +uxCard("Períodos sem acidente - "+Q.ano,"cada acidente encerra um período e zera o quadro","#1a7a4a","ti-timeline",tabP,"","margin-bottom:12px")
+    +uxCard("Acidentes de "+Q.ano+" que entram na regra","escolha se cada um zera ou não o quadro","#c0392b","ti-first-aid-kit",ign,"","margin-bottom:12px")
+    +uxCard("Configuração do quadro","vale para todos os anos","#5d6d7e","ti-settings",
+      "<div class='fr'><label class='lbl'>O que zera o quadro</label><select id='cpq-crit'"+(ro?" disabled":" onchange='cpQCfg()'")+">"+crOpts+"</select></div>"
+      +"<div class='fr'><label class='lbl'>Frase do rodapé</label><div style='display:flex;gap:6px'><input type='text' id='cpq-frase' value='"+esc(Q.frase)+"'"+(ro?" disabled":"")+" style='flex:1'/>"+(ro?"":"<button class='btng' onclick='cpQCfg()'>Aplicar</button>")+"</div></div>"
+      +"<div class='hint' style='margin:0'>Em janeiro, antes do primeiro acidente do ano, o \"último período\" mostra o último período do ano anterior.</div>");
+}
+function cpQCfg(){
+  if(cpRO())return;
+  var c=gv("cpq-crit"),f=cpTrim(gv("cpq-frase"));
+  cpSetCfg(function(x){if(c&&c!=="afast")x.qCrit=c;else delete x.qCrit;if(f&&f!==CP_QFRASE)x.qFrase=f;else delete x.qFrase;});
+  go(pg);
+}
+function cpQIgn(id,v){if(cpRO())return;var a=cpGet(id);if(!a)return;if(v)a.qIgn=true;else delete a.qIgn;dbSave();go(pg);}
+function cpQuadroTela(){
+  var el=document.getElementById("cpq-fs");if(!el)return;
+  var rq=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(rq){var r=rq.call(el);if(r&&r.catch)r.catch(function(){});}
+}
+function cpQuadroImprimir(){
+  var Q=cpQuadroCalc(cpQAno||hoje().slice(0,4));
+  var a=document.getElementById("adv-print-area");if(a)a.remove();
+  a=document.createElement("div");a.id="adv-print-area";a.className="cp-land cp-qprint";a.innerHTML=cpQuadroPoster(Q);
+  document.body.appendChild(a);
+  var t0=document.title;document.title="Quadro de Segurança CIPA";
+  document.documentElement.classList.add("adv-printing");
+  function fim(){document.documentElement.classList.remove("adv-printing");document.title=t0;var x=document.getElementById("adv-print-area");if(x)x.remove();window.removeEventListener("afterprint",fim);}
+  window.addEventListener("afterprint",fim);
+  var img=a.querySelector("img"),ok=function(){setTimeout(function(){window.print();},60);};
+  if(img&&img.decode)img.decode().then(ok,ok);else ok();
+}
+// Atualiza os numeros do quadro na virada do dia (TV ligada o dia todo), sem sair da tela cheia
+setInterval(function(){
+  if(typeof pg==="undefined"||pg!=="cipaquadro"||!window._dbLoaded)return;
+  var Q=cpQuadroCalc(cpQAno||hoje().slice(0,4)),n=document.getElementById("cpq-n"),u=document.getElementById("cpq-u");
+  if(n&&n.textContent!==String(Q.atual.dias)){
+    if(document.fullscreenElement){n.textContent=Q.atual.dias;if(u)u.textContent=Q.ultimo===null?"—":Q.ultimo;}
+    else go("cipaquadro");
+  }
+},5*60*1000);
+
+// ═══ PLANO DE ACAO DA PLANILHA ═══
+// "pl": acao registrada na coluna STATUS DO PLANO DE ACAO da planilha. "sug": acao sugerida para a CIPA revisar (responsavel e prazo em aberto).
+var CP_PLANO_SEED=[
+  {sk:"pl-010/2026",num:"010/2026",fonte:"pl",oque:"Verificar e corrigir as telas da esteira do secador 6 (ferro soltando da tela)",porque:"Corte no dedo ao colocar papel na esteira com a tela soltando",onde:"Secador 6",resp:"Neri Pereira",respNome:"Neri (Manutenção)",como:"Encaminhado para a Manutenção (Neri) verificar as telas",st:"and",obs:"Planilha: Foi passado para Neri (manutenção) verificar as telas"},
+  {sk:"pl-013/2026",num:"013/2026",fonte:"pl",oque:"Primeiros socorros: curativo no dedo do colaborador",porque:"Dedo prensado ao cortar papel",onde:"Marcenaria",respNome:"Phillipe",como:"Curativo no local; não foi necessário atendimento médico",st:"ok",concl:"2026-07-20",obs:"Planilha: Phillipe fez curativo e não foi necessário atendimento médico"},
+  {sk:"sg-001/2026",num:"001/2026",fonte:"sug",oque:"Instalar proteção fixa na rosca do queimador da caldeira e aplicar bloqueio e etiquetagem antes de qualquer intervenção",porque:"Lesão no dedo na rosca do queimador (60 dias de afastamento)",onde:"Caldeira",como:"Enclausurar a parte móvel e incluir o bloqueio no procedimento de manutenção"},
+  {sk:"sg-002/2026",num:"002/2026",fonte:"sug",oque:"Tornar obrigatório o uso de óculos de proteção ou protetor facial ao colocar corante no hidrapulper",porque:"Corante respingou no olho do operador",onde:"Hidrapulper",como:"Revisar o procedimento de adição de corante e orientar os operadores"},
+  {sk:"sg-003/2026",num:"003/2026",fonte:"sug",oque:"Proibir a abertura da tampa do radiador com o motor quente e incluir a regra no checklist diário da empilhadeira",porque:"Radiador estourou e jogou água quente no operador",onde:"Empilhadeira",como:"Orientação dos operadores de empilhadeira e atualização do checklist"},
+  {sk:"sg-004/2026",num:"004/2026",fonte:"sug",oque:"Inspecionar os paletes antes do uso e separar os que tiverem prego exposto",porque:"Prego do palete perfurou a perna",onde:"Circular",como:"Definir local para paletes danificados e orientar a equipe"},
+  {sk:"sg-005/2026",num:"005/2026",fonte:"sug",oque:"Substituir a faca por ferramenta de corte com lâmina retrátil e fornecer luva anticorte",porque:"Faca escapou da mão e cortou o dedo",onde:"ETE",como:"Compra da ferramenta adequada e orientação de uso"},
+  {sk:"sg-006/2026",num:"006/2026",fonte:"sug",oque:"Organizar e demarcar a área de paletes de papel na expedição, mantendo os corredores livres",porque:"Colaborador esbarrou no palete de papel ao passar",onde:"Expedição",como:"Demarcação no piso e 5S da área"},
+  {sk:"sg-007/2026",num:"007/2026",fonte:"sug",oque:"Retirar o tambor de cinzas só após o resfriamento e usar luva e perneira de proteção térmica",porque:"Queimadura na perna com brasa no tambor de cinzas",onde:"Caldeira",como:"Atualizar o procedimento de limpeza da caldeira e fornecer o EPI"},
+  {sk:"sg-008/2026",num:"008/2026",fonte:"sug",oque:"Verificar a proteção e o intertravamento do facão de corte da MP06",porque:"Lesão no dedo no facão de corte",onde:"Folhadeira - MP06",como:"Inspeção da Manutenção e reforço do bloqueio antes de intervenções"},
+  {sk:"sg-009/2026",num:"009/2026",fonte:"sug",oque:"Realizar DDS sobre segurança no trajeto casa-empresa",porque:"Queda em buraco no trajeto para casa",onde:"Todos os setores",como:"DDS com orientações de atenção no trajeto, iluminação e calçado"},
+  {sk:"sg-011/2026",num:"011/2026",fonte:"sug",oque:"Orientar a movimentação de paletes em dupla (comunicação e posição das mãos) e demarcar distância da parede",porque:"Dedo prensado entre o palete e a parede",onde:"Equalização",como:"DDS no setor e demarcação no piso"},
+  {sk:"sg-012/2026",num:"012/2026",fonte:"sug",oque:"Instalar proteção no ponto de prensagem do rolo da carimbadeira e integrar os terceiros nas regras de segurança da máquina",porque:"Ponta do dedo prensada no rolo da carimbadeira",onde:"Carimbadeira",como:"Proteção física no rolo e integração de segurança para terceirizados"},
+  {sk:"sg-014/2026",num:"014/2026",fonte:"sug",oque:"Manter as áreas de circulação livres de paletes e obstáculos (5S) na equalização",porque:"Colaborador tropeçou e teve trinca no braço (45 dias, cirurgia)",onde:"Equalização",como:"Inspeção de 5S semanal e demarcação de área para paletes"},
+  {sk:"sg-015/2026",num:"015/2026",fonte:"sug",oque:"Consertar o buraco no piso da equalização e sinalizar o local até o reparo",porque:"Paleteira passou no buraco e torceu o pé do operador",onde:"Equalização",como:"Solicitar reparo do piso à Manutenção e isolar a área"},
+  {sk:"sg-016/2026",num:"016/2026",fonte:"sug",oque:"Avaliar a tarefa de retirada de papel do secador 5 (espaço, postura e trabalho em dupla) e orientar a equipe",porque:"Queda da própria altura ao retirar papel do secador",onde:"Secador 5",como:"Análise da tarefa pela CIPA e DDS com a equipe"},
+  {sk:"sg-017/2026",num:"017/2026",fonte:"sug",oque:"Manter os corredores da calandra 1 e 2 livres de paletes e demarcar a área de armazenagem",porque:"Colaborador tropeçou em palete e caiu",onde:"Calandra 1 e 2",como:"Demarcação no piso e inspeção de 5S"}];
+function cpPlanoFaltam(fonte){
+  var ja={};cpAcoes().forEach(function(p){if(p.sk)ja[p.sk]=1;});
+  var porNum={};cpAcids().forEach(function(a){if(a.num)porNum[a.num]=a;});
+  return CP_PLANO_SEED.filter(function(s){return !ja[s.sk]&&porNum[s.num]&&(!fonte||s.fonte===fonte);}).map(function(s){return {s:s,a:porNum[s.num]};});
+}
+function cpPlanoTrazer(fonte,silencio){
+  if(cpRO())return 0;
+  var f=cpPlanoFaltam(fonte),agora=new Date().toISOString(),n=0;
+  f.forEach(function(x){
+    var s=x.s,e=s.resp?cpAchaEmp(s.resp):null;
+    var o={id:uid()+"_p"+n,k:"acao",sk:s.sk,aid:x.a.id,oque:s.oque,porque:s.porque||"",onde:s.onde||"",resp:e?e.id:"",respNome:e?e.nome:(s.respNome||""),
+      prazo:"",como:s.como||"",quanto:"",st:s.st||"pend",concl:s.concl||"",efic:"",obs:s.obs||(s.fonte==="sug"?"Sugestão da CIPA: definir responsável e prazo":""),em:agora,alt:agora};
+    if(s.fonte==="sug")o.sug=1;
+    cpAll().push(o);n++;
+  });
+  if(n&&!silencio){
+    dbSave();go(pg);
+    setTimeout(function(){showSync(n+" ação(ões) trazida(s) para o plano de ação",true);setTimeout(function(){document.getElementById("sync-bar").style.display="none";},4000);},900);
+  }
+  return n;
+}
+function cpPlanoBanner(){
+  if(cpRO())return "";
+  var pl=cpPlanoFaltam("pl").length,sg=cpPlanoFaltam("sug").length;if(!pl&&!sg)return "";
+  return "<div class='cp-imp'><i class='ti ti-list-check'></i><div><b>Plano de ação dos acidentes de 2026 pronto para trazer"+(pl?" · "+pl+" da planilha":"")+(sg?" · "+sg+" sugerida(s)":"")+"</b>"
+    +"<small>Da planilha vêm as ações registradas na coluna \"Status do plano de ação\" (010/2026 e 013/2026). As sugeridas são ações corretivas montadas a partir da descrição de cada acidente, ficam marcadas como <span style='font-weight:800'>Sugerida</span> e precisam de responsável e prazo.</small></div>"
+    +(pl&&sg?"<button class='btng' onclick=\"cpPlanoTrazer('pl')\">Só as da planilha ("+pl+")</button>":"")
+    +"<button class='btnp btn-ic' onclick=\"cpPlanoTrazer('')\"><i class='ti ti-download'></i>Trazer plano de ação ("+(pl+sg)+")</button></div>";
+}
+
+// ═══════════════════════════════════════
+// CONTROLE DE EPI'S
+// DB.epi: {id:"cfg",k:"cfg",seed,aviso}
+//   {id,k:"prod",nome,cat,ca,caVal,un,vida(dias),custo,fid,ativo,obs}      EPI
+//   {id,k:"forn",nome,cnpj,contato,fone,email,obs}                          fornecedor
+//   {id,k:"ent",eid,pid,data,qtd,custo,troca,mot,obs,cie:{por,em},em}       entrega ao colaborador
+// Uma entrega fica "em uso" ate existir outra entrega do mesmo EPI para o mesmo colaborador.
+// ═══════════════════════════════════════
+var EPI_CATS=["Cabeça","Olhos e face","Auditiva","Respiratória","Mãos e braços","Pés e pernas","Tronco e corpo","Trabalho em altura"];
+var EPI_CAT_COR={"Cabeça":"#1E5BC6","Olhos e face":"#0e7c86","Auditiva":"#7b3fa0","Respiratória":"#16a085","Mãos e braços":"#d35400","Pés e pernas":"#5d6d7e","Tronco e corpo":"#b8820a","Trabalho em altura":"#c0392b"};
+var EPI_MOT={prim:"Primeira entrega",troca:"Troca por vencimento",dano:"Dano / desgaste",perda:"Perda / extravio",outro:"Outro"};
+// EPIs padrao de industria (valores de referencia: ajuste CA, vida util e custo conforme o seu fornecedor)
+var EPI_PAD=[
+  ["Capacete de segurança com jugular","Cabeça","unid",730,35],
+  ["Óculos de proteção incolor","Olhos e face","unid",90,12],["Óculos de proteção fumê","Olhos e face","unid",90,14],
+  ["Óculos ampla visão (contra respingos)","Olhos e face","unid",180,28],["Protetor facial incolor","Olhos e face","unid",180,45],["Máscara de solda","Olhos e face","unid",730,90],
+  ["Protetor auricular tipo plug (silicone)","Auditiva","par",30,3.5],["Protetor auricular descartável (espuma)","Auditiva","par",7,0.9],["Protetor auricular tipo concha","Auditiva","unid",365,45],
+  ["Respirador PFF2 sem válvula","Respiratória","unid",7,4.5],["Respirador PFF2 com válvula","Respiratória","unid",7,7],
+  ["Respirador semifacial (peça)","Respiratória","unid",365,120],["Filtro químico/combinado para respirador","Respiratória","par",90,60],
+  ["Luva de vaqueta","Mãos e braços","par",30,18],["Luva nitrílica","Mãos e braços","par",15,12],["Luva de látex","Mãos e braços","par",15,8],
+  ["Luva anticorte nível 5","Mãos e braços","par",60,35],["Luva de raspa cano longo","Mãos e braços","par",60,25],["Luva térmica (alta temperatura)","Mãos e braços","par",90,60],
+  ["Mangote de raspa","Mãos e braços","unid",180,25],["Creme de proteção para as mãos","Mãos e braços","unid",30,25],
+  ["Botina de segurança com bico composite","Pés e pernas","par",180,110],["Bota de PVC cano longo","Pés e pernas","par",180,60],["Perneira de raspa","Pés e pernas","par",365,40],
+  ["Avental de raspa","Tronco e corpo","unid",180,45],["Avental de PVC","Tronco e corpo","unid",180,30],["Capa de chuva","Tronco e corpo","unid",365,40],["Colete refletivo","Tronco e corpo","unid",365,20],
+  ["Cinto de segurança tipo paraquedista","Trabalho em altura","unid",1095,250],["Talabarte duplo com absorvedor de energia","Trabalho em altura","unid",1095,180]];
+var epiF={ano:null,mes:"",q:"",cat:"",tab:"prod",etab:"trocas",fe:"",dash:{}};
+
+function epiAll(){if(!DB.epi)DB.epi=[];return DB.epi;}
+function epiK(k){return epiAll().filter(function(x){return x.k===k;});}
+function epiGet(id){return id?epiAll().find(function(x){return x.id===id;})||null:null;}
+function epiPut(o){var l=epiAll(),i=l.findIndex(function(x){return x.id===o.id;});if(i>=0)l[i]=o;else l.push(o);}
+function epiCfg(){return epiAll().find(function(x){return x.id==="cfg";})||{id:"cfg",k:"cfg"};}
+function epiSetCfg(fn){var l=epiAll(),c=l.find(function(x){return x.id==="cfg";});if(!c){c={id:"cfg",k:"cfg"};l.push(c);}fn(c);}
+function epiRO(t){return !!ACESSO&&permTela(t||pg)!=="editar";}
+function epiProdNome(id){var p=epiGet(id);return p?p.nome:"EPI removido";}
+function epiEmpNome(id){var e=cpEmp(id);return e?e.nome:"Colaborador removido";}
+function epiCC(eid){var e=cpEmp(eid),c=e&&e.ccid?DB.cc.find(function(x){return x.id===e.ccid;}):null;return c?c.cod+" - "+c.desc:"Sem C.C. Senior";}
+function epiVal(x){return (+x.qtd||0)*(+x.custo||0);}
+function epiMoney(v){return fmtBRL(v);}
+function epiAddDias(d,n){return advAddDias(d,Math.round(+n||0));}
+function epiAviso(){return Math.max(0,+epiCfg().aviso||0);}
+// entrega mais recente de cada colaborador + EPI (as anteriores ficam "substituidas")
+function epiIdx(){
+  var M={};epiK("ent").forEach(function(x){var k=x.eid+"|"+x.pid;(M[k]=M[k]||[]).push(x);});
+  Object.keys(M).forEach(function(k){M[k].sort(function(a,b){return (a.data||"").localeCompare(b.data||"")||(a.em||"").localeCompare(b.em||"");});});
+  return M;
+}
+function epiAtivas(M){M=M||epiIdx();return Object.keys(M).map(function(k){return M[k][M[k].length-1];}).filter(function(x){var e=cpEmp(x.eid);return e&&isAtivo(e)&&x.troca;});}
+function epiSit(x,subst){
+  if(subst)return {k:"sub",lb:"Substituída",c:"#6b7580",bg:"#eef1f5"};
+  if(!x.troca)return {k:"uso",lb:"Em uso",c:"#1a7a4a",bg:"#e4f4ea"};
+  var d=cpDD(hoje(),x.troca);
+  if(d<0)return {k:"venc",lb:"Vencida há "+(-d)+" dia"+(d!==-1?"s":""),c:"#c0392b",bg:"#fbe9e7",d:d};
+  if(d===0)return {k:"hoje",lb:"Trocar hoje",c:"#d35400",bg:"#fdebd9",d:0};
+  if(d<=7)return {k:"prox",lb:"Em "+d+" dia"+(d!==1?"s":""),c:"#b8820a",bg:"#fdf3e1",d:d};
+  return {k:"uso",lb:"Em uso · "+d+" dias",c:"#1a7a4a",bg:"#e4f4ea",d:d};
+}
+function epiBdg(s){return "<span class='bdg' style='background:"+s.bg+";color:"+s.c+"'>"+esc(s.lb)+"</span>";}
+// trocas que pedem aviso (vencidas ou no dia, ou dentro da antecedencia configurada) e ainda sem ciencia
+function epiPendentes(){var lim=epiAddDias(hoje(),epiAviso());return epiAtivas().filter(function(x){return x.troca<=lim&&!x.cie;}).sort(function(a,b){return a.troca.localeCompare(b.troca);});}
+function epiSalvar(tela){var p0=pg;if(tela&&ACESSO&&permTela(tela)==="editar")pg=tela;try{dbSave();}finally{pg=p0;}}
+function epiSeed(){
+  if(epiK("prod").length||epiCfg().seed||epiRO("epicad"))return 0;
+  EPI_PAD.forEach(function(p,i){epiAll().push({id:uid()+"_e"+i,k:"prod",nome:p[0],cat:p[1],un:p[2],vida:p[3],custo:p[4],ca:"",caVal:"",fid:"",ativo:true,pad:1});});
+  epiSetCfg(function(c){c.seed=new Date().toISOString();});
+  epiSalvar("epicad");
+  return EPI_PAD.length;
+}
+function epiCaVenc(p){return p.caVal&&p.caVal<hoje();}
+
+// ═══ TELA: CADASTRO DE EPI E FORNECEDORES ═══
+function rEpiCad(){
+  var n=epiSeed();if(n)setTimeout(function(){showSync(n+" EPIs padrão de indústria carregados. Ajuste CA, custo e fornecedor.",true);setTimeout(function(){document.getElementById("sync-bar").style.display="none";},4500);},800);
+  var ro=epiRO("epicad"),forn=epiF.tab==="forn";
+  var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Cadastro de EPI e Fornecedores</h1><div class='sub'>Produtos, certificado de aprovação (CA), vida útil para troca, custo e fornecedor</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><div class='seg'><button class='seg-b"+(forn?"":" on")+"' onclick=\"epiF.tab='prod';go(pg)\"><i class='ti ti-shield-half'></i>EPIs</button><button class='seg-b"+(forn?" on":"")+"' onclick=\"epiF.tab='forn';go(pg)\"><i class='ti ti-truck-delivery'></i>Fornecedores</button></div>"
+    +(ro?"":"<button class='btnp btn-ic' onclick=\""+(forn?"epiFornForm('')":"epiProdForm('')")+"\"><i class='ti ti-plus'></i>"+(forn?"Novo fornecedor":"Novo EPI")+"</button>")+"</div></div>";
+  document.getElementById("p-epicad").innerHTML=head+(forn?epiFornTela(ro):epiProdTela(ro));
+}
+function epiProdTela(ro){
+  var M=epiIdx(),q=sbNorm(epiF.q||"").trim(),P=epiK("prod");
+  var L=P.filter(function(p){return (!epiF.cat||p.cat===epiF.cat)&&(!q||sbNorm([p.nome,p.cat,p.ca,(epiGet(p.fid)||{}).nome].join(" ")).indexOf(q)>=0);})
+    .sort(function(a,b){return EPI_CATS.indexOf(a.cat)-EPI_CATS.indexOf(b.cat)||a.nome.localeCompare(b.nome);});
+  var nEnt={};epiK("ent").forEach(function(x){nEnt[x.pid]=(nEnt[x.pid]||0)+1;});
+  var caV=P.filter(epiCaVenc).length,semCA=P.filter(function(p){return p.ativo!==false&&!p.ca;}).length,semF=P.filter(function(p){return p.ativo!==false&&!p.fid;}).length;
+  var kp="<div class='ux-kpis'>"+uxKpi("EPIs cadastrados",P.filter(function(p){return p.ativo!==false;}).length,P.length+" no total","#1E5BC6","ti-shield-half")
+    +uxKpi("Fornecedores",epiK("forn").length,"cadastrados","#0e7c86","ti-truck-delivery")
+    +uxKpi("CA vencido",caV,"verificar com o fornecedor",caV?"#c0392b":"#1a7a4a","ti-certificate-off")
+    +uxKpi("Sem nº de CA",semCA,"EPI sem CA não pode ser entregue (NR-6)",semCA?"#d35400":"#1a7a4a","ti-certificate")
+    +uxKpi("Sem fornecedor",semF,"EPIs ativos","#5d6d7e","ti-building-store")+"</div>";
+  var rows=L.map(function(p){
+    var f=epiGet(p.fid),cor=EPI_CAT_COR[p.cat]||"#5d6d7e";
+    return "<tr"+(p.ativo===false?" style='opacity:.5'":"")+"><td><div style='font-weight:700'>"+esc(p.nome)+(p.ativo===false?" <span class='bdg bdg-inat'>Inativo</span>":"")+"</div></td>"
+      +"<td><span class='bdg' style='background:color-mix(in srgb,"+cor+" 12%,#fff);color:"+cor+"'>"+esc(p.cat||"—")+"</span></td>"
+      +"<td class='c'>"+(p.ca?esc(p.ca):"<span class='cp-late' style='font-size:11px'>sem CA</span>")+(p.caVal?"<div class='hint' style='margin:0"+(epiCaVenc(p)?";color:#c0392b;font-weight:800":"")+"'>"+(epiCaVenc(p)?"vencido ":"val. ")+fmtD(p.caVal)+"</div>":"")+"</td>"
+      +"<td class='c'>"+esc(p.un||"")+"</td><td class='c'>"+(+p.vida||0)+" dias</td><td class='c' style='font-weight:700'>"+epiMoney(+p.custo||0)+"</td>"
+      +"<td>"+(f?esc(f.nome):"<span class='hint' style='margin:0'>—</span>")+"</td><td class='c'>"+(nEnt[p.id]||0)+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+(ro?"":"<button class='ibedt' title='Editar' onclick=\"epiProdForm('"+p.id+"')\"><i class='ti ti-edit'></i></button><button class='ibdel' title='Excluir' onclick=\"epiProdDel('"+p.id+"')\"><i class='ti ti-trash'></i></button>")+"</td></tr>";
+  }).join("");
+  var catOpts="<option value=''>Todas as categorias</option>"+EPI_CATS.map(function(c){return "<option"+(c===epiF.cat?" selected":"")+">"+c+"</option>";}).join("");
+  return kp+uxCard("EPIs",L.length+" item(ns) · valores padrão são referência: ajuste para o preço do seu fornecedor","#1E5BC6","ti-shield-half",
+    L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th>EPI</th><th>Categoria</th><th class='c'>CA</th><th class='c'>Unid.</th><th class='c'>Vida útil (troca)</th><th class='c'>Custo unit.</th><th>Fornecedor</th><th class='c'>Entregas</th><th class='c'>Ações</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+      :"<div class='empty'><i class='ti ti-shield-half'></i>Nenhum EPI encontrado.</div>",
+    "<div class='mes-fil'><i class='ti ti-filter'></i><select onchange=\"epiF.cat=this.value;go(pg)\">"+catOpts+"</select></div><input type='text' id='epi-q' value='"+esc(epiF.q||"")+"' placeholder='Buscar EPI, CA...' "+epiBusca("q","epi-q")+" style='width:200px'/>");
+}
+function epiBusca(campo,id){return "oninput=\"epiF."+campo+"=this.value;clearTimeout(window._epiQ);window._epiQ=setTimeout(function(){go(pg);var i=document.getElementById('"+id+"');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250)\"";}
+function epiFornTela(ro){
+  var F=epiK("forn").sort(function(a,b){return a.nome.localeCompare(b.nome);}),M={};
+  epiK("ent").forEach(function(x){var p=epiGet(x.pid);if(p&&p.fid)M[p.fid]=(M[p.fid]||0)+epiVal(x);});
+  var rows=F.map(function(f){var np=epiK("prod").filter(function(p){return p.fid===f.id;}).length;
+    return "<tr><td style='font-weight:700'>"+esc(f.nome)+"</td><td>"+esc(f.cnpj||"")+"</td><td>"+esc(f.contato||"")+"</td><td>"+esc(f.fone||"")+"</td><td>"+esc(f.email||"")+"</td>"
+      +"<td class='c'>"+np+"</td><td class='c' style='font-weight:700'>"+epiMoney(M[f.id]||0)+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+(ro?"":"<button class='ibedt' title='Editar' onclick=\"epiFornForm('"+f.id+"')\"><i class='ti ti-edit'></i></button><button class='ibdel' title='Excluir' onclick=\"epiFornDel('"+f.id+"')\"><i class='ti ti-trash'></i></button>")+"</td></tr>";}).join("");
+  return uxCard("Fornecedores",F.length+" cadastrado(s)","#0e7c86","ti-truck-delivery",
+    F.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th>Fornecedor</th><th>CNPJ</th><th>Contato</th><th>Telefone</th><th>E-mail</th><th class='c'>EPIs</th><th class='c'>Total entregue</th><th class='c'>Ações</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+      :"<div class='empty'><i class='ti ti-truck-delivery'></i>Nenhum fornecedor cadastrado."+(ro?"":" Use <b>Novo fornecedor</b> e depois vincule-o aos EPIs.")+"</div>");
+}
+function epiMdl(id,tt,ic,w,body,z){
+  pcFechar(id);var div=document.createElement("div");div.className="mdl-bg open";div.id=id;div.style.zIndex=String(z||9500);
+  div.innerHTML="<div class='mdl' role='dialog' aria-modal='true' style='width:"+w+"px'><div class='mdl-hd'><div class='mdl-tt'><i class='ti "+ic+"'></i>"+tt+"</div><button class='mdl-x' onclick=\"pcFechar('"+id+"')\"><i class='ti ti-x'></i></button></div><div class='mdl-bd'>"+body+"</div></div>";
+  document.body.appendChild(div);div.addEventListener("mousedown",function(ev){if(ev.target===div)pcFechar(id);});return div;
+}
+function epiProdForm(id){
+  if(epiRO())return;var p=epiGet(id);
+  var fo="<option value=''>— sem fornecedor —</option>"+epiK("forn").sort(function(a,b){return a.nome.localeCompare(b.nome);}).map(function(f){return "<option value='"+f.id+"'"+(p&&p.fid===f.id?" selected":"")+">"+esc(f.nome)+"</option>";}).join("");
+  epiMdl("md-epip",(p?"Editar EPI":"Novo EPI"),"ti-shield-half",640,
+    "<input type='hidden' id='ep-id' value='"+(p?p.id:"")+"'/>"
+    +"<div class='fr'><label class='lbl'>Nome do EPI</label><input type='text' id='ep-nome' value='"+esc(p?p.nome:"")+"'/></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Categoria</label>"+cpSel("ep-cat",p?p.cat:EPI_CATS[0],EPI_CATS.map(function(c){return [c,c];}))+"</div>"
+    +"<div class='fr'><label class='lbl'>Unidade</label>"+cpSel("ep-un",p?p.un:"unid",[["unid","Unidade"],["par","Par"],["cx","Caixa"],["kit","Kit"]])+"</div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Nº do CA</label><input type='text' id='ep-ca' value='"+esc(p?p.ca||"":"")+"' placeholder='Certificado de Aprovação'/></div>"
+    +"<div class='fr'><label class='lbl'>Validade do CA</label><input type='date' id='ep-caval' value='"+esc(p?p.caVal||"":"")+"'/></div></div>"
+    +"<div class='cp-fr4' style='grid-template-columns:1fr 1fr 2fr'><div class='fr'><label class='lbl'>Vida útil (dias)</label><input type='number' id='ep-vida' min='0' step='1' value='"+(p?+p.vida||0:30)+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Custo unitário (R$)</label><input type='number' id='ep-custo' min='0' step='0.01' value='"+(p?+p.custo||0:0)+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Fornecedor</label><select id='ep-fid'>"+fo+"</select></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Situação</label>"+cpSel("ep-ativo",p&&p.ativo===false?"0":"1",[["1","Ativo"],["0","Inativo (não aparece na entrega)"]])+"</div>"
+    +"<div class='fr'><label class='lbl'>Observação</label><input type='text' id='ep-obs' value='"+esc(p?p.obs||"":"")+"'/></div></div>"
+    +"<div class='hint' style='margin:0'>A vida útil define a data prevista de troca na entrega (data da entrega + vida útil).</div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-epip')\">Cancelar</button><button class='btnp' onclick='epiProdSalvar()'>Salvar</button></div>");
+}
+function epiProdSalvar(){
+  if(epiRO())return;var id=gv("ep-id"),nome=cpTrim(gv("ep-nome"));if(!nome){alert("Informe o nome do EPI.");return;}
+  var o=Object.assign({},epiGet(id)||{},{id:id||uid(),k:"prod",nome:nome,cat:gv("ep-cat"),un:gv("ep-un"),ca:cpTrim(gv("ep-ca")),caVal:gv("ep-caval"),vida:Math.max(0,parseInt(gv("ep-vida"),10)||0),
+    custo:Math.max(0,+gv("ep-custo")||0),fid:gv("ep-fid"),ativo:gv("ep-ativo")!=="0",obs:cpTrim(gv("ep-obs"))});
+  epiPut(o);dbSave();pcFechar("md-epip");go(pg);
+}
+function epiProdDel(id){
+  if(epiRO())return;var p=epiGet(id);if(!p)return;
+  var n=epiK("ent").filter(function(x){return x.pid===id;}).length;
+  if(n){if(confirm(p.nome+" tem "+n+" entrega(s) registrada(s) e não pode ser excluído.\n\nDeseja marcá-lo como inativo?")){p.ativo=false;dbSave();go(pg);}return;}
+  if(!confirm("Excluir o EPI "+p.nome+"?"))return;
+  DB.epi=epiAll().filter(function(x){return x.id!==id;});dbSave();go(pg);
+}
+function epiFornForm(id){
+  if(epiRO())return;var f=epiGet(id);
+  epiMdl("md-epif",(f?"Editar fornecedor":"Novo fornecedor"),"ti-truck-delivery",560,
+    "<input type='hidden' id='ef-id' value='"+(f?f.id:"")+"'/>"
+    +"<div class='fr'><label class='lbl'>Nome / razão social</label><input type='text' id='ef-nome' value='"+esc(f?f.nome:"")+"'/></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>CNPJ</label><input type='text' id='ef-cnpj' value='"+esc(f?f.cnpj||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>Contato</label><input type='text' id='ef-contato' value='"+esc(f?f.contato||"":"")+"'/></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Telefone</label><input type='text' id='ef-fone' value='"+esc(f?f.fone||"":"")+"'/></div>"
+    +"<div class='fr'><label class='lbl'>E-mail</label><input type='email' id='ef-email' value='"+esc(f?f.email||"":"")+"'/></div></div>"
+    +"<div class='fr'><label class='lbl'>Observação</label><input type='text' id='ef-obs' value='"+esc(f?f.obs||"":"")+"'/></div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-epif')\">Cancelar</button><button class='btnp' onclick='epiFornSalvar()'>Salvar</button></div>");
+}
+function epiFornSalvar(){
+  if(epiRO())return;var id=gv("ef-id"),nome=cpTrim(gv("ef-nome"));if(!nome){alert("Informe o nome do fornecedor.");return;}
+  epiPut(Object.assign({},epiGet(id)||{},{id:id||uid(),k:"forn",nome:nome,cnpj:cpTrim(gv("ef-cnpj")),contato:cpTrim(gv("ef-contato")),fone:cpTrim(gv("ef-fone")),email:cpTrim(gv("ef-email")),obs:cpTrim(gv("ef-obs"))}));
+  dbSave();pcFechar("md-epif");go(pg);
+}
+function epiFornDel(id){
+  if(epiRO())return;var f=epiGet(id);if(!f)return;
+  var np=epiK("prod").filter(function(p){return p.fid===id;});
+  if(!confirm("Excluir o fornecedor "+f.nome+"?"+(np.length?"\n\n"+np.length+" EPI(s) ficarão sem fornecedor.":"")))return;
+  np.forEach(function(p){p.fid="";});
+  DB.epi=epiAll().filter(function(x){return x.id!==id;});dbSave();go(pg);
+}
+
+// ═══ TELA: ENTREGA DE EPI ═══
+function epiAnos(){var s={};s[hoje().slice(0,4)]=1;epiK("ent").forEach(function(x){if(x.data)s[x.data.slice(0,4)]=1;});return Object.keys(s).sort().reverse();}
+function epiNoPer(x){var d=x.data||"";if(epiF.ano&&d.slice(0,4)!==epiF.ano)return false;if(epiF.ano&&epiF.mes&&d.slice(5,7)!==epiF.mes)return false;return true;}
+function epiPerLb(){return epiF.ano?(epiF.mes?MOSL[+epiF.mes-1]+"/"+epiF.ano:"Ano "+epiF.ano):"Todos os anos";}
+function epiFiltroPer(){
+  if(epiF.ano===null)epiF.ano=hoje().slice(0,4);
+  return "<div class='mes-fil'><i class='ti ti-calendar'></i><select onchange=\"epiF.mes=this.value;go(pg)\""+(epiF.ano?"":" disabled")+"><option value=''>Ano todo</option>"
+    +MOSL.map(function(m,i){var v=String(i+1).padStart(2,"0");return "<option value='"+v+"'"+(v===epiF.mes?" selected":"")+">"+m+"</option>";}).join("")+"</select>"
+    +"<select onchange=\"epiF.ano=this.value;if(!this.value)epiF.mes='';go(pg)\"><option value=''"+(!epiF.ano?" selected":"")+">Todos os anos</option>"+epiAnos().map(function(a){return "<option value='"+a+"'"+(a===epiF.ano?" selected":"")+">"+a+"</option>";}).join("")+"</select></div>";
+}
+function rEpiEnt(){
+  var ro=epiRO("epient"),t=epiF.etab,M=epiIdx();
+  var at=epiAtivas(M),lim7=epiAddDias(hoje(),7),hj=hoje();
+  var nV=at.filter(function(x){return x.troca<hj;}).length,nH=at.filter(function(x){return x.troca===hj;}).length,n7=at.filter(function(x){return x.troca>hj&&x.troca<=lim7;}).length,nC=epiPendentes().length;
+  var seg=[["trocas","Trocas previstas","ti-calendar-repeat"],["hist","Entregas","ti-list-details"],["ficha","Ficha do colaborador","ti-id-badge-2"]];
+  var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Entrega de EPI</h1><div class='sub'>Entrega ao colaborador, data prevista de troca, aviso e ciência</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><div class='seg'>"+seg.map(function(s){return "<button class='seg-b"+(s[0]===t?" on":"")+"' onclick=\"epiF.etab='"+s[0]+"';go(pg)\"><i class='ti "+s[2]+"'></i>"+s[1]+"</button>";}).join("")+"</div>"
+    +(ro?"":"<button class='btnp btn-ic' onclick=\"epiEntForm('')\"><i class='ti ti-plus'></i>Nova entrega</button>")+"</div></div>";
+  var kp="<div class='ux-kpis'>"+uxKpi("Trocas vencidas",nV,"EPI em uso com prazo passado",nV?"#c0392b":"#1a7a4a","ti-alarm")
+    +uxKpi("Trocar hoje",nH,fmtD(hj),"#d35400","ti-calendar-event")+uxKpi("Próximos 7 dias",n7,"trocas previstas","#b8820a","ti-calendar-week")
+    +uxKpi("Aguardando ciência",nC,"aviso aparece ao abrir o sistema",nC?"#7b3fa0":"#1a7a4a","ti-bell-ringing")
+    +uxKpi("EPIs em uso",at.length,"com colaboradores ativos","#1E5BC6","ti-shield-check")+"</div>";
+  var body=t==="hist"?epiHistTela(ro,M):t==="ficha"?epiFichaTela():epiTrocasTela(ro,at);
+  document.getElementById("p-epient").innerHTML=head+kp+body;
+}
+function epiTrocasTela(ro,at){
+  var lim=epiAddDias(hoje(),30),L=at.filter(function(x){return x.troca<=lim;}).sort(function(a,b){return a.troca.localeCompare(b.troca);});
+  var q=sbNorm(epiF.q||"").trim();if(q)L=L.filter(function(x){return sbNorm(epiEmpNome(x.eid)+" "+epiProdNome(x.pid)).indexOf(q)>=0;});
+  var rows=L.map(function(x){var s=epiSit(x,false),e=cpEmp(x.eid);
+    return "<tr"+(s.k==="venc"?" style='background:#fff6f5'":"")+"><td><div style='font-weight:700'>"+esc(epiEmpNome(x.eid))+"</div><div class='hint' style='margin:0'>"+esc(e&&e.func||"")+" · "+esc(epiCC(x.eid))+"</div></td>"
+      +"<td style='font-weight:700'>"+esc(epiProdNome(x.pid))+"</td><td class='c'>"+fmtD(x.data)+"</td><td class='c' style='font-weight:800'>"+fmtD(x.troca)+"</td><td class='c'>"+epiBdg(s)+"</td>"
+      +"<td class='c'>"+(x.cie?"<span class='bdg bdg-ok' title='"+esc(x.cie.por||"")+"'>Ciente "+fmtD((x.cie.em||"").slice(0,10))+"</span><div class='hint' style='margin:0'>"+esc((x.cie.por||"").split("@")[0])+"</div>":x.troca<=epiAddDias(hoje(),epiAviso())?"<span class='bdg' style='background:#f3eaf8;color:#7b3fa0'>Pendente</span>":"—")+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+(ro?"":"<button class='btnp btn-ic cp-ib' onclick=\"epiTroca('"+x.id+"')\"><i class='ti ti-replace'></i>Registrar troca</button>"+(!x.cie&&x.troca<=epiAddDias(hoje(),epiAviso())?" <button class='btng btn-ic cp-ib' onclick=\"epiCiencia(['"+x.id+"'],'epient')\"><i class='ti ti-checks'></i>Ciente</button>":""))+"</td></tr>";}).join("");
+  return uxCard("Trocas previstas","vencidas e próximos 30 dias · a troca registrada encerra o aviso","#c0392b","ti-calendar-repeat",
+    L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th>Colaborador</th><th>EPI</th><th class='c'>Entregue em</th><th class='c'>Troca prevista</th><th class='c'>Situação</th><th class='c'>Ciência</th><th class='c'>Ações</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+      :"<div class='empty'><i class='ti ti-mood-happy' style='color:#1a7a4a'></i>Nenhuma troca vencida ou prevista para os próximos 30 dias.</div>",
+    "<input type='text' id='epi-qt' value='"+esc(epiF.q||"")+"' placeholder='Buscar colaborador ou EPI...' "+epiBusca("q","epi-qt")+" style='width:230px'/>");
+}
+function epiHistTela(ro,M){
+  var q=sbNorm(epiF.q||"").trim();
+  var L=epiK("ent").filter(epiNoPer).filter(function(x){return !q||sbNorm([epiEmpNome(x.eid),epiProdNome(x.pid),epiCC(x.eid)].join(" ")).indexOf(q)>=0;})
+    .sort(function(a,b){return (b.data||"").localeCompare(a.data||"")||(b.em||"").localeCompare(a.em||"");});
+  var tot=L.reduce(function(s,x){return s+epiVal(x);},0);
+  var rows=L.map(function(x){var l=M[x.eid+"|"+x.pid]||[],sub=l[l.length-1]!==x,s=epiSit(x,sub),p=epiGet(x.pid);
+    return "<tr><td class='c'>"+fmtD(x.data)+"</td><td><div style='font-weight:700'>"+esc(epiEmpNome(x.eid))+"</div><div class='hint' style='margin:0'>"+esc(epiCC(x.eid))+"</div></td>"
+      +"<td><div style='font-weight:700'>"+esc(epiProdNome(x.pid))+"</div><div class='hint' style='margin:0'>"+(p&&p.ca?"CA "+esc(p.ca):"")+"</div></td><td class='c'>"+(+x.qtd||0)+" "+esc(p&&p.un||"")+"</td>"
+      +"<td class='c'>"+epiMoney(epiVal(x))+"</td><td class='c'>"+fmtD(x.troca)+"</td><td>"+esc(EPI_MOT[x.mot]||"")+"</td><td class='c'>"+epiBdg(s)+"</td>"
+      +"<td class='c' style='white-space:nowrap'>"+(ro?"":"<button class='ibedt' title='Editar' onclick=\"epiEntForm('"+x.id+"')\"><i class='ti ti-edit'></i></button><button class='ibdel' title='Excluir' onclick=\"epiEntDel('"+x.id+"')\"><i class='ti ti-trash'></i></button>")+"</td></tr>";}).join("");
+  window._epiHist=L;
+  return uxCard("Entregas - "+esc(epiPerLb()),L.length+" entrega(s) · "+epiMoney(tot),"#1E5BC6","ti-list-details",
+    L.length?"<div style='overflow-x:auto'><table class='ux-tab cp-tab'><thead><tr><th class='c'>Data</th><th>Colaborador</th><th>EPI</th><th class='c'>Qtd.</th><th class='c'>Valor</th><th class='c'>Troca prevista</th><th>Motivo</th><th class='c'>Situação</th><th class='c'>Ações</th></tr></thead><tbody>"+rows
+      +"</tbody><tfoot><tr><td></td><td colspan='3'>Total: "+L.length+" entrega(s)</td><td class='c'>"+epiMoney(tot)+"</td><td colspan='4'></td></tr></tfoot></table></div>"
+      :"<div class='empty'><i class='ti ti-package'></i>Nenhuma entrega no período.</div>",
+    epiFiltroPer()+"<button class='btng btn-ic cp-ib' onclick='epiHistExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button><input type='text' id='epi-qh' value='"+esc(epiF.q||"")+"' placeholder='Buscar...' "+epiBusca("q","epi-qh")+" style='width:180px'/>");
+}
+function epiHistExcel(){
+  var L=window._epiHist||[];
+  cpXlsx("epi-entregas-"+cpSlug(epiPerLb()),"Entregas de EPI",epiPerLb(),{land:true,cols:[["Data","c"],["Colaborador",""],["Função",""],["C.C. Senior",""],["EPI",""],["CA","c"],["Qtd.","c"],["Custo unit.","c"],["Valor","c"],["Troca prevista","c"],["Motivo",""],["Ciência",""]],
+    rows:L.map(function(x){var e=cpEmp(x.eid)||{},p=epiGet(x.pid)||{};return [fmtD(x.data),epiEmpNome(x.eid),e.func||"",epiCC(x.eid),epiProdNome(x.pid),p.ca||"",+x.qtd||0,+x.custo||0,epiVal(x),fmtD(x.troca),EPI_MOT[x.mot]||"",x.cie?(x.cie.por||"")+" "+fmtD((x.cie.em||"").slice(0,10)):""];}),
+    foot:["Total",L.length+" entregas","","","","","","",L.reduce(function(s,x){return s+epiVal(x);},0),"","",""]});
+}
+// ── Formulario de entrega (varios EPIs de uma vez) ──
+var epiLinhas=[];
+function epiEntForm(id,pre){
+  if(epiRO())return;
+  var x=epiGet(id);pre=pre||{};
+  var emps=DB.emp.filter(function(e){return isAtivo(e)||(x&&e.id===x.eid);}).sort(function(a,b){return a.nome.localeCompare(b.nome);});
+  epiLinhas=x?[{pid:x.pid,qtd:x.qtd,custo:x.custo,troca:x.troca}]:pre.pid?[{pid:pre.pid,qtd:1}]:[{pid:"",qtd:1}];
+  var eid=x?x.eid:(pre.eid||"");
+  epiMdl("md-epie",(x?"Editar entrega":"Nova entrega de EPI"),"ti-package",820,
+    "<input type='hidden' id='ee-id' value='"+(x?x.id:"")+"'/>"
+    +"<div class='fr'><label class='lbl'>Colaborador</label><div style='display:flex;gap:6px'><input type='text' id='ee-q' placeholder='Filtrar...' oninput='epiFiltEmp()' style='width:140px'/>"
+    +"<select id='ee-eid' onchange='epiEntEmp()' style='flex:1;min-width:0'><option value=''>Selecione o colaborador...</option>"+emps.map(function(e){return "<option value='"+e.id+"'"+(e.id===eid?" selected":"")+">"+esc(e.nome)+(e.func?" - "+esc(e.func):"")+"</option>";}).join("")+"</select></div>"
+    +"<div id='ee-info' class='hint'></div></div>"
+    +"<div class='fr2'><div class='fr'><label class='lbl'>Data da entrega</label><input type='date' id='ee-data' value='"+(x?x.data:hoje())+"' onchange='epiLinhasRecalc(true)'/></div>"
+    +"<div class='fr'><label class='lbl'>Motivo</label>"+cpSel("ee-mot",x?x.mot:(pre.mot||"prim"),Object.keys(EPI_MOT).map(function(k){return [k,EPI_MOT[k]];}))+"</div></div>"
+    +"<div class='cp-sec'><i class='ti ti-shield-half'></i>EPIs entregues</div><div id='ee-linhas'></div>"
+    +(x?"":"<button class='btng btn-ic cp-ib' onclick='epiLinhaAdd()' style='margin:.2rem 0 .6rem'><i class='ti ti-plus'></i>Adicionar EPI</button>")
+    +"<div class='fr'><label class='lbl'>Observação</label><input type='text' id='ee-obs' value='"+esc(x?x.obs||"":"")+"'/></div>"
+    +"<div class='hint' style='margin:0'>A troca prevista é a data da entrega + vida útil do EPI (pode ajustar). Ao registrar uma nova entrega do mesmo EPI para o colaborador, a anterior passa a \"substituída\" e o aviso de troca é encerrado.</div>"
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-epie')\">Cancelar</button><button class='btnp' onclick='epiEntSalvar()'>Salvar entrega</button></div>",9600);
+  epiLinhasRender(!x);epiEntEmp();
+}
+function epiFiltEmp(){var q=sbNorm(gv("ee-q")),s=document.getElementById("ee-eid");if(!s)return;Array.prototype.forEach.call(s.options,function(o){if(o.value)o.hidden=!!q&&sbNorm(o.textContent).indexOf(q)<0;});}
+function epiEntEmp(){
+  var eid=gv("ee-eid"),i=document.getElementById("ee-info");if(!i)return;
+  if(!eid){i.innerHTML="";return;}
+  var at=epiAtivas().filter(function(x){return x.eid===eid;});
+  i.innerHTML="<i class='ti ti-building'></i> "+esc(epiCC(eid))+(at.length?" · <b>Em uso:</b> "+at.map(function(x){var s=epiSit(x,false);return esc(epiProdNome(x.pid))+" ("+(s.k==="venc"||s.k==="hoje"?"<span style='color:#c0392b;font-weight:700'>"+esc(s.lb.toLowerCase())+"</span>":"troca "+fmtD(x.troca))+")";}).join(", "):" · nenhum EPI em uso registrado");
+}
+function epiLinhasLer(){epiLinhas=epiLinhas.map(function(l,i){return {pid:gv("ee-p"+i),qtd:Math.max(1,parseInt(gv("ee-q"+i),10)||1),custo:+gv("ee-c"+i)||0,troca:gv("ee-t"+i)};});}
+function epiLinhasRecalc(auto){if(document.getElementById("ee-p0"))epiLinhasLer();epiLinhasRender(auto);}
+function epiLinhasRender(auto){
+  var w=document.getElementById("ee-linhas");if(!w)return;
+  var data=gv("ee-data")||hoje(),P=epiK("prod").filter(function(p){return p.ativo!==false||epiLinhas.some(function(l){return l.pid===p.id;});})
+    .sort(function(a,b){return EPI_CATS.indexOf(a.cat)-EPI_CATS.indexOf(b.cat)||a.nome.localeCompare(b.nome);});
+  epiLinhas.forEach(function(l){var p=epiGet(l.pid);if(p&&(auto||!l.troca))l.troca=epiAddDias(data,p.vida||0);if(p&&(l.custo===undefined||l.custo===""))l.custo=+p.custo||0;});
+  w.innerHTML=epiLinhas.map(function(l,i){
+    var opts="<option value=''>Selecione o EPI...</option>"+EPI_CATS.map(function(c){var g=P.filter(function(p){return p.cat===c;});return g.length?"<optgroup label='"+esc(c)+"'>"+g.map(function(p){return "<option value='"+p.id+"'"+(p.id===l.pid?" selected":"")+">"+esc(p.nome)+(p.ca?" (CA "+esc(p.ca)+")":"")+"</option>";}).join("")+"</optgroup>":"";}).join("");
+    return "<div class='epi-lin'><div class='fr' style='margin:0'><label class='lbl'>EPI</label><select id='ee-p"+i+"' onchange='epiLinhaEpi("+i+")'>"+opts+"</select></div>"
+      +"<div class='fr' style='margin:0'><label class='lbl'>Qtd.</label><input type='number' id='ee-q"+i+"' min='1' step='1' value='"+(l.qtd||1)+"'/></div>"
+      +"<div class='fr' style='margin:0'><label class='lbl'>Custo unit.</label><input type='number' id='ee-c"+i+"' min='0' step='0.01' value='"+(l.custo!==undefined&&l.custo!==""?l.custo:"")+"'/></div>"
+      +"<div class='fr' style='margin:0'><label class='lbl'>Troca prevista</label><input type='date' id='ee-t"+i+"' value='"+esc(l.troca||"")+"'/></div>"
+      +"<button class='ibdel' title='Remover' onclick='epiLinhaDel("+i+")'"+(epiLinhas.length<2?" disabled style='opacity:.3'":"")+"><i class='ti ti-x'></i></button></div>";
+  }).join("");
+}
+function epiLinhaEpi(i){epiLinhasLer();var p=epiGet(epiLinhas[i].pid);if(p){epiLinhas[i].custo=+p.custo||0;epiLinhas[i].troca=epiAddDias(gv("ee-data")||hoje(),p.vida||0);}epiLinhasRender(false);}
+function epiLinhaAdd(){epiLinhasLer();epiLinhas.push({pid:"",qtd:1});epiLinhasRender(false);}
+function epiLinhaDel(i){epiLinhasLer();if(epiLinhas.length<2)return;epiLinhas.splice(i,1);epiLinhasRender(false);}
+function epiEntSalvar(){
+  if(epiRO())return;epiLinhasLer();
+  var id=gv("ee-id"),eid=gv("ee-eid"),data=gv("ee-data");
+  if(!eid){alert("Selecione o colaborador.");return;}if(!data){alert("Informe a data da entrega.");return;}
+  var L=epiLinhas.filter(function(l){return l.pid;});if(!L.length){alert("Selecione ao menos um EPI.");return;}
+  var semCA=L.map(function(l){return epiGet(l.pid);}).filter(function(p){return p&&!p.ca;}).map(function(p){return p.nome;});
+  if(semCA.length&&!confirm("Sem nº de CA cadastrado: "+semCA.join(", ")+".\nA NR-6 exige EPI com CA. Salvar mesmo assim?"))return;
+  var agora=new Date().toISOString(),old=epiGet(id);
+  L.forEach(function(l,i){
+    var o=Object.assign({},old&&i===0?old:{},{id:old&&i===0?old.id:uid()+"_"+i,k:"ent",eid:eid,pid:l.pid,data:data,qtd:l.qtd,custo:l.custo,troca:l.troca||"",mot:gv("ee-mot"),obs:cpTrim(gv("ee-obs")),alt:agora});
+    if(!o.em)o.em=agora;
+    if(old&&(old.troca!==o.troca))delete o.cie;
+    epiPut(o);
+  });
+  dbSave();pcFechar("md-epie");pcFechar("md-epialerta");go(pg);
+  showSync(L.length+" EPI(s) registrado(s) para "+epiEmpNome(eid),true);
+}
+function epiEntDel(id){
+  if(epiRO())return;var x=epiGet(id);if(!x)return;
+  if(!confirm("Excluir a entrega de "+epiProdNome(x.pid)+" para "+epiEmpNome(x.eid)+" ("+fmtD(x.data)+")?"))return;
+  DB.epi=epiAll().filter(function(y){return y.id!==id;});dbSave();go(pg);
+}
+function epiTroca(id){var x=epiGet(id);if(!x)return;pcFechar("md-epialerta");if(pg!=="epient"&&permTela("epient")!=="nenhum")go("epient");epiEntForm("",{eid:x.eid,pid:x.pid,mot:"troca"});}
+// ── Ficha de entrega de EPI (NR-6) ──
+function epiFichaTela(){
+  var ids={};epiK("ent").forEach(function(x){ids[x.eid]=1;});
+  var emps=DB.emp.filter(function(e){return ids[e.id]||isAtivo(e);}).sort(function(a,b){return a.nome.localeCompare(b.nome);});
+  if(!epiF.fe||!cpEmp(epiF.fe)){var c=emps.find(function(e){return ids[e.id];});epiF.fe=c?c.id:"";}
+  var sel="<select onchange=\"epiF.fe=this.value;go(pg)\" style='min-width:280px'>"+emps.map(function(e){return "<option value='"+e.id+"'"+(e.id===epiF.fe?" selected":"")+">"+esc(e.nome)+(ids[e.id]?"":" (sem entregas)")+"</option>";}).join("")+"</select>";
+  return uxCard("Ficha de controle de entrega de EPI","documento para assinatura do colaborador (NR-6)","#0e7c86","ti-id-badge-2",
+    epiF.fe?"<div class='adv-scroll' style='background:#eef1f5;padding:12px;border-radius:10px'>"+advPagina(epiFichaHtml(epiF.fe),false)+"</div>":"<div class='empty'>Selecione o colaborador.</div>",
+    sel+(epiF.fe?"<button class='btnp btn-ic cp-ib' onclick=\"epiFichaImprimir()\"><i class='ti ti-printer'></i>Imprimir / PDF</button>":""));
+}
+function epiFichaHtml(eid){
+  var e=cpEmp(eid)||{},E=advEmpDados(),M=epiIdx();
+  var L=epiK("ent").filter(function(x){return x.eid===eid;}).sort(function(a,b){return (a.data||"").localeCompare(b.data||"");});
+  var TH="padding:4px 5px;border:1px solid #777;background:#e9edf2;font-weight:bold;font-size:8.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact",TD="padding:4px 5px;border:1px solid #777;font-size:8.5pt";
+  return "<div style='text-align:center;font-weight:bold;font-size:13pt'>FICHA DE CONTROLE DE ENTREGA DE EPI</div><div style='text-align:center;font-size:9pt;margin-bottom:10px'>Equipamento de Proteção Individual - NR-6</div>"
+    +"<table style='width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:8px'><tr><td style='"+TD+"'><b>Empresa:</b> "+esc(E.razao)+"</td><td style='"+TD+"'><b>CNPJ:</b> "+esc(E.cnpj)+"</td></tr>"
+    +"<tr><td style='"+TD+"'><b>Colaborador:</b> "+esc(e.nome||"")+"</td><td style='"+TD+"'><b>CPF:</b> "+esc(e.cpf||"")+"</td></tr>"
+    +"<tr><td style='"+TD+"'><b>Função:</b> "+esc(e.func||"")+"</td><td style='"+TD+"'><b>Setor:</b> "+esc(epiCC(eid))+"</td></tr>"
+    +"<tr><td style='"+TD+"' colspan='2'><b>Admissão:</b> "+fmtD(e.adm||"")+"</td></tr></table>"
+    +"<p style='text-align:justify;font-size:8.5pt;margin:6px 0 8px'>Declaro ter recebido gratuitamente os Equipamentos de Proteção Individual abaixo, bem como o treinamento sobre o uso correto, guarda e conservação. Comprometo-me a usá-los apenas para a finalidade a que se destinam, responsabilizar-me pela guarda e conservação, comunicar qualquer alteração que os torne impróprios para uso e devolvê-los quando da troca ou do desligamento, ciente de que a recusa injustificada ao uso constitui ato faltoso (art. 158 da CLT e NR-6).</p>"
+    +"<table style='width:100%;border-collapse:collapse;table-layout:fixed'><thead><tr><th style='"+TH+";width:12%'>Data</th><th style='"+TH+"'>EPI</th><th style='"+TH+";width:9%'>CA</th><th style='"+TH+";width:8%'>Qtd.</th><th style='"+TH+";width:15%'>Motivo</th><th style='"+TH+";width:12%'>Troca prevista</th><th style='"+TH+";width:22%'>Assinatura do colaborador</th></tr></thead><tbody>"
+    +(L.length?L.map(function(x){var p=epiGet(x.pid)||{};return "<tr><td style='"+TD+";text-align:center'>"+fmtD(x.data)+"</td><td style='"+TD+"'>"+esc(epiProdNome(x.pid))+"</td><td style='"+TD+";text-align:center'>"+esc(p.ca||"")+"</td><td style='"+TD+";text-align:center'>"+(+x.qtd||0)+" "+esc(p.un||"")+"</td><td style='"+TD+"'>"+esc(EPI_MOT[x.mot]||"")+"</td><td style='"+TD+";text-align:center'>"+fmtD(x.troca)+"</td><td style='"+TD+";height:22px'></td></tr>";}).join("")
+      :"<tr><td colspan='7' style='"+TD+";text-align:center;color:#777'>Nenhuma entrega registrada.</td></tr>")
+    +"</tbody></table>"
+    +"<table style='width:100%;margin-top:38px;font-size:9.5pt'><tr><td style='width:50%;text-align:center'>__________________________________<br>"+esc(e.nome||"")+"<br>Colaborador(a)</td><td style='width:50%;text-align:center'>__________________________________<br>Responsável pela entrega</td></tr></table>"
+    +"<div style='text-align:right;font-size:9pt;margin-top:14px'>"+esc(E.cidade)+", "+advExtenso(hoje())+".</div>";
+}
+function epiFichaImprimir(){if(epiF.fe)cpImprimir(epiFichaHtml(epiF.fe),"Ficha de EPI - "+epiEmpNome(epiF.fe));}
+// ── Aviso de troca (abre ao entrar no sistema ate alguem dar ciencia) ──
+function epiAlerta(){
+  if(!window._dbLoaded||!ACESSO||permTela("epient")==="nenhum")return;
+  var L=epiPendentes();if(!L.length)return;
+  var pode=permTela("epient")==="editar",hj=hoje();
+  var rows=L.map(function(x){var s=epiSit(x,false);
+    return "<tr><td><input type='checkbox' class='epi-ck' value='"+x.id+"' checked"+(pode?"":" disabled")+"/></td><td><div style='font-weight:700'>"+esc(epiEmpNome(x.eid))+"</div><div class='hint' style='margin:0'>"+esc(epiCC(x.eid))+"</div></td>"
+      +"<td style='font-weight:700'>"+esc(epiProdNome(x.pid))+"</td><td class='c'>"+fmtD(x.data)+"</td><td class='c' style='font-weight:800'>"+fmtD(x.troca)+"</td><td class='c'>"+epiBdg(s)+"</td>"
+      +"<td class='c'>"+(pode?"<button class='btng btn-ic cp-ib' onclick=\"epiTroca('"+x.id+"')\"><i class='ti ti-replace'></i>Trocar</button>":"")+"</td></tr>";}).join("");
+  var div=epiMdl("md-epialerta","Troca de EPI: "+L.length+" aviso"+(L.length!==1?"s":"")+" aguardando ciência","ti-bell-ringing",860,
+    "<div class='epi-alerta'><i class='ti ti-alert-triangle'></i><div><b>"+(L.filter(function(x){return x.troca<hj;}).length?"Há EPIs com troca vencida.":"Há EPIs com troca prevista para hoje.")+"</b>"
+    +"<small>Este aviso aparece sempre que o sistema for aberto, até que um responsável dê ciência. Fechar apenas adia o aviso.</small></div></div>"
+    +"<div style='overflow-x:auto;max-height:52vh'><table class='ux-tab cp-tab'><thead><tr><th></th><th>Colaborador</th><th>EPI</th><th class='c'>Entregue em</th><th class='c'>Troca prevista</th><th class='c'>Situação</th><th></th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+    +(pode?"":"<div class='warn' style='margin-top:.6rem'><i class='ti ti-lock'></i> Você tem permissão só de visualização em Entrega de EPI. Peça a um responsável para dar ciência.</div>")
+    +"<div class='mdl-ft'><button class='btng' onclick=\"pcFechar('md-epialerta')\">Fechar (lembrar depois)</button>"
+    +(pode?"<button class='btnp btn-ic' onclick='epiCienciaSel()'><i class='ti ti-checks'></i>Dar ciência nos selecionados</button>":"")+"</div>",9700);
+  return div;
+}
+function epiCienciaSel(){var ids=Array.prototype.map.call(document.querySelectorAll(".epi-ck:checked"),function(c){return c.value;});if(!ids.length){alert("Selecione ao menos um aviso.");return;}epiCiencia(ids,"epient");}
+function epiCiencia(ids,tela){
+  if(!ACESSO||permTela("epient")!=="editar")return;
+  var em=new Date().toISOString(),por=ACESSO.email||ACESSO.nome||"";
+  ids.forEach(function(id){var x=epiGet(id);if(x)x.cie={por:por,em:em};});
+  epiSalvar(tela);pcFechar("md-epialerta");
+  if(pg==="epient"||pg==="epidash")go(pg);
+  try{sbBadge();}catch(e){}
+  showSync("Ciência registrada ("+ids.length+")",true);setTimeout(function(){document.getElementById("sync-bar").style.display="none";},2500);
+}
+function epiBadge(){
+  var b=document.getElementById("nb-bdg-epi");if(!b)return;
+  var n=epiAtivas().filter(function(x){return x.troca<=hoje();}).length;b.textContent=n?n:"";b.title=n?n+" troca(s) de EPI vencida(s) ou para hoje":"";
+}
+(function(){var o=window.sbBadge;window.sbBadge=function(){try{if(o)o();}catch(e){}try{epiBadge();}catch(e){}};})();
+
+// ═══ TELA: DASHBOARD DE EPI ═══
+function epiLead(M){
+  // lead time real de troca: dias entre entregas seguidas do mesmo EPI para o mesmo colaborador
+  var R={};
+  Object.keys(M).forEach(function(k){var l=M[k];for(var i=1;i<l.length;i++){var pid=l[i].pid,d=cpDD(l[i-1].data,l[i].data);if(d<0)continue;(R[pid]=R[pid]||[]).push(d);}});
+  return Object.keys(R).map(function(pid){var v=R[pid],p=epiGet(pid)||{};return {pid:pid,lb:epiProdNome(pid),med:Math.round(v.reduce(function(s,x){return s+x;},0)/v.length),n:v.length,vida:+p.vida||0,min:Math.min.apply(null,v),max:Math.max.apply(null,v)};})
+    .sort(function(a,b){return b.n-a.n||a.lb.localeCompare(b.lb);});
+}
+function epiSoma(L,fn){var M={},o=[];L.forEach(function(x){var k=fn(x)||"Não informado";if(!M[k]){M[k]={lb:k,v:0,q:0,n:0};o.push(M[k]);}M[k].v+=epiVal(x);M[k].q+=(+x.qtd||0);M[k].n++;});return o.sort(function(a,b){return b.v-a.v||b.q-a.q;});}
+function rEpiDash(){
+  if(epiF.ano===null)epiF.ano=hoje().slice(0,4);
+  var M=epiIdx(),L=epiK("ent").filter(epiNoPer),tot=L.reduce(function(s,x){return s+epiVal(x);},0),per=esc(epiPerLb());
+  var colab={};L.forEach(function(x){colab[x.eid]=1;});var nCol=Object.keys(colab).length;
+  var at=epiAtivas(M),venc=at.filter(function(x){return x.troca<hoje();}).length,caV=epiK("prod").filter(function(p){return p.ativo!==false&&epiCaVenc(p);}).length;
+  var porCC=epiSoma(L,function(x){return epiCC(x.eid);}),porEpi=epiSoma(L,function(x){return epiProdNome(x.pid);}),porCol=epiSoma(L,function(x){return epiEmpNome(x.eid);}),
+    porCat=epiSoma(L,function(x){return (epiGet(x.pid)||{}).cat;}),porForn=epiSoma(L,function(x){var p=epiGet(x.pid),f=p&&epiGet(p.fid);return f?f.nome:"Sem fornecedor";}),lead=epiLead(M);
+  var hb=function(n){return Math.max(200,Math.min(n,12)*26+30);};
+  var head="<div class='pg-hd'><div><h1 class='h1'>EPI · Dashboard de EPI</h1><div class='sub'>Gastos com EPI por centro de custo, produto e colaborador, lead time de troca e pendências</div></div>"
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+epiFiltroPer()+"<button class='btng btn-ic' onclick='epiDashExcel()'><i class='ti ti-file-spreadsheet'></i>Excel</button></div></div>";
+  var kp="<div class='ux-kpis cp-k7'>"+uxKpi("Total gasto com EPI",epiMoney(tot),per,"#0A1F4A","ti-report-money")
+    +uxKpi("Itens entregues",L.reduce(function(s,x){return s+(+x.qtd||0);},0),L.length+" entrega(s)","#1E5BC6","ti-package")
+    +uxKpi("Colaboradores atendidos",nCol,"no período","#0e7c86","ti-users")
+    +uxKpi("Custo médio por colaborador",epiMoney(nCol?tot/nCol:0),"no período","#7b3fa0","ti-user-dollar")
+    +uxKpi("Centros de custo",porCC.length,porCC[0]?"maior: "+porCC[0].lb:"—","#d35400","ti-building")
+    +uxKpi("Trocas vencidas",venc,"EPIs em uso hoje",venc?"#c0392b":"#1a7a4a","ti-alarm")
+    +uxKpi("CA vencido",caV,"EPIs ativos",caV?"#c0392b":"#1a7a4a","ti-certificate-off")+"</div>";
+  var el=document.getElementById("p-epidash");
+  if(!epiK("ent").length){el.innerHTML=head+kp+"<div class='ux-card'><div class='empty'><i class='ti ti-package'></i>Nenhuma entrega de EPI registrada ainda. Use <b>Controle de EPI's › Entrega de EPI</b>.</div></div>";return;}
+  var leadTab=lead.length?"<div style='overflow-x:auto'><table class='ux-tab'><thead><tr><th>EPI</th><th class='c'>Lead time médio</th><th class='c'>Vida útil cadastrada</th><th class='c'>Diferença</th><th class='c'>Mín. / máx.</th><th class='c'>Trocas medidas</th></tr></thead><tbody>"
+    +lead.map(function(r){var df=r.med-r.vida,c=!r.vida?"#6b7580":df<-Math.max(3,r.vida*.2)?"#c0392b":df>Math.max(3,r.vida*.2)?"#b8820a":"#1a7a4a";
+      return "<tr><td style='font-weight:700'>"+esc(r.lb)+"</td><td class='c' style='font-weight:800'>"+r.med+" dias</td><td class='c'>"+(r.vida||"—")+(r.vida?" dias":"")+"</td>"
+        +"<td class='c' style='font-weight:800;color:"+c+"'>"+(r.vida?(df>0?"+":"")+df+" dias":"—")+"</td><td class='c'>"+r.min+" / "+r.max+"</td><td class='c'>"+r.n+"</td></tr>";}).join("")
+    +"</tbody></table></div><div class='hint'>Vermelho: troca antes da vida útil (desgaste, perda ou dano). Amarelo: troca depois do previsto. Considera todas as entregas, sem filtro de período.</div>"
+    :"<div class='empty' style='padding:1.6rem'><i class='ti ti-clock-hour-4'></i>O lead time aparece quando o mesmo EPI é entregue mais de uma vez ao mesmo colaborador.</div>";
+  el.innerHTML=head+kp
+    +"<div class='ux-g2'>"+uxCard("Gasto por centro de custo",per,"#d35400","ti-building",cpChBox("ch-epi-cc",hb(porCC.length),porCC.length?"":"Sem entregas no período"))
+    +uxCard("EPIs com maior gasto",per+" · top 12","#c0392b","ti-trophy",cpChBox("ch-epi-epi",hb(porEpi.length),porEpi.length?"":"Sem entregas no período"))+"</div>"
+    +"<div class='ux-g2'>"+uxCard("Gasto por colaborador",per+" · top 12","#7b3fa0","ti-users",cpChBox("ch-epi-col",hb(porCol.length),porCol.length?"":"Sem entregas no período"))
+    +uxCard("Lead time médio de troca por EPI","dias entre entregas seguidas x vida útil cadastrada","#0e7c86","ti-clock-hour-4",cpChBox("ch-epi-lead",hb(lead.length),lead.length?"":"Sem trocas suficientes para medir"))+"</div>"
+    +"<div class='ux-g2'>"+uxCard(epiF.ano?"Gasto por mês - "+epiF.ano:"Gasto por ano","valor entregue (R$)","#1E5BC6","ti-chart-bar",cpChBox("ch-epi-mes",240,""))
+    +uxCard("Gasto por categoria",per,"#16a085","ti-chart-donut",cpChBox("ch-epi-cat",240,porCat.length?"":"Sem entregas no período"))+"</div>"
+    +"<div class='ux-g2'>"+uxCard("Gasto por fornecedor",per,"#5d6d7e","ti-truck-delivery",cpChBox("ch-epi-forn",230,porForn.length?"":"Sem entregas no período"))
+    +uxCard("Situação dos EPIs em uso","colaboradores ativos, hoje","#1a7a4a","ti-shield-check",cpChBox("ch-epi-sit",230,at.length?"":"Nenhum EPI em uso"),"<button class='btng btn-ic cp-ib' onclick=\"epiF.etab='trocas';go('epient')\"><i class='ti ti-arrow-right'></i>Trocas</button>")+"</div>"
+    +uxCard("Lead time de troca - detalhe","comparação com a vida útil do cadastro","#0e7c86","ti-table",leadTab,"","margin-bottom:12px");
+  window._epiDash={porCC:porCC,porEpi:porEpi,porCol:porCol,lead:lead,tot:tot};
+  epiDashCharts(L,porCC,porEpi,porCol,lead,porCat,porForn,at);
+}
+function epiHBarV(id,arr,cor,fmt,tip){
+  var el=document.getElementById(id);if(!el)return;arr=arr.slice(0,12);
+  CH[id]=new Chart(el,{type:"bar",plugins:cpDL(),
+    data:{labels:arr.map(function(x){return x.lb.length>32?x.lb.slice(0,31)+"…":x.lb;}),datasets:[{data:arr.map(function(x){return x.v;}),backgroundColor:shade(cor,.2),hoverBackgroundColor:cor,borderRadius:5,borderSkipped:false,maxBarThickness:20}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:70}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return tip?tip(arr[c.dataIndex]):fmt(c.raw);}}},
+        datalabels:{anchor:"end",align:"right",offset:3,color:cor,font:{size:11,weight:800},formatter:function(v){return fmt(v);}}},
+      scales:{x:{beginAtZero:true,ticks:{font:{size:10},color:"#7a838c",callback:function(v){return fmt(v);}},grid:{color:"#eef1f6"},border:{display:false}},
+        y:{ticks:{font:{size:11,weight:600},color:"#444"},grid:{display:false}}}}});
+}
+function epiDashCharts(L,porCC,porEpi,porCol,lead,porCat,porForn,at){
+  if(typeof Chart==="undefined")return;
+  var R=function(v){return fmtBRLInt(v);};
+  var tq=function(x){return fmtBRL(x.v)+" · "+x.q+" item(ns) em "+x.n+" entrega(s)";};
+  epiHBarV("ch-epi-cc",porCC,"#d35400",R,tq);epiHBarV("ch-epi-epi",porEpi,"#c0392b",R,tq);epiHBarV("ch-epi-col",porCol,"#7b3fa0",R,tq);
+  // lead time x vida util
+  var el=document.getElementById("ch-epi-lead"),ld=lead.slice(0,12);
+  if(el&&ld.length)CH.epilead=new Chart(el,{type:"bar",plugins:cpDL(),
+    data:{labels:ld.map(function(r){return r.lb.length>30?r.lb.slice(0,29)+"…":r.lb;}),datasets:[
+      {label:"Lead time médio (dias)",data:ld.map(function(r){return r.med;}),backgroundColor:"#0e7c86",borderRadius:4,maxBarThickness:14,dlc:"#0e7c86"},
+      {label:"Vida útil cadastrada",data:ld.map(function(r){return r.vida;}),backgroundColor:"#c9d3df",borderRadius:4,maxBarThickness:14,dlc:"#7a838c"}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:30}},
+      plugins:{legend:{position:"top",labels:{boxWidth:11,font:{size:11}}},datalabels:{anchor:"end",align:"right",offset:2,color:function(c){return c.dataset.dlc;},font:{size:10.5,weight:800}}},
+      scales:{x:{beginAtZero:true,ticks:{font:{size:10},color:"#7a838c"},grid:{color:"#eef1f6"}},y:{ticks:{font:{size:11,weight:600},color:"#444"},grid:{display:false}}}}});
+  // por mes/ano
+  var labels,idx,Lb;
+  if(epiF.ano){labels=MOS.slice();Lb=epiK("ent").filter(function(x){return (x.data||"").slice(0,4)===epiF.ano;});idx=function(x){return +x.data.slice(5,7)-1;};}
+  else{labels=epiAnos().slice().reverse();Lb=epiK("ent");idx=function(x){return labels.indexOf(x.data.slice(0,4));};}
+  var v=labels.map(function(){return 0;});Lb.forEach(function(x){var i=idx(x);if(i>=0)v[i]+=epiVal(x);});
+  el=document.getElementById("ch-epi-mes");
+  if(el)CH.epimes=new Chart(el,{type:"bar",plugins:cpDL(),data:{labels:labels,datasets:[{data:v,backgroundColor:vGrad(BL),hoverBackgroundColor:BL,borderRadius:6,borderSkipped:false,maxBarThickness:46}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:8}},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fmtBRL(c.raw);}}},
+      datalabels:{display:function(c){return c.dataset.data[c.dataIndex]>0;},anchor:"end",align:"top",offset:2,color:B,font:{size:10.5,weight:800},formatter:function(x){return fmtBRLInt(x);}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:11.5,weight:600},color:"#555"}},y:{beginAtZero:true,grace:"14%",ticks:{font:{size:10},color:"#7a838c",callback:function(x){return fmtBRLInt(x);}},grid:{color:"#eef1f6"},border:{display:false}}}}});
+  var pal=["#1E5BC6","#0e7c86","#7b3fa0","#d35400","#16a085","#b8820a","#c0392b","#5d6d7e","#2c3e50","#8e44ad"];
+  if(porCat.length)cpPie("ch-epi-cat",porCat.map(function(x){return x.lb;}),porCat.map(function(x){return Math.round(x.v*100)/100;}),porCat.map(function(x,i){return EPI_CAT_COR[x.lb]||pal[i%pal.length];}),fmtBRLInt);
+  if(porForn.length)cpPie("ch-epi-forn",porForn.map(function(x){return x.lb;}),porForn.map(function(x){return Math.round(x.v*100)/100;}),porForn.map(function(x,i){return pal[i%pal.length];}),fmtBRLInt);
+  if(at.length){var c={venc:0,hoje:0,prox:0,uso:0};at.forEach(function(x){c[epiSit(x,false).k]++;});
+    var lb=[],vv=[],cc=[];[["venc","Vencidas","#c0392b"],["hoje","Trocar hoje","#d35400"],["prox","Próximos 7 dias","#b8820a"],["uso","Em dia","#1a7a4a"]].forEach(function(k){if(c[k[0]]){lb.push(k[1]);vv.push(c[k[0]]);cc.push(k[2]);}});
+    cpPie("ch-epi-sit",lb,vv,cc);}
+}
+function epiDashExcel(){
+  var D=window._epiDash;if(!D)return;
+  var rows=[["CENTRO DE CUSTO","","",""]].concat(D.porCC.map(function(x){return [x.lb,x.q,x.n,x.v];}))
+    .concat([["",""," ",""],["EPI","","",""]]).concat(D.porEpi.map(function(x){return [x.lb,x.q,x.n,x.v];}))
+    .concat([["","","",""],["COLABORADOR","","",""]]).concat(D.porCol.map(function(x){return [x.lb,x.q,x.n,x.v];}))
+    .concat([["","","",""],["LEAD TIME (dias) - EPI","Lead time médio","Trocas medidas","Vida útil"]]).concat(D.lead.map(function(r){return [r.lb,r.med,r.n,r.vida];}));
+  cpXlsx("epi-dashboard-"+cpSlug(epiPerLb()),"Dashboard de EPI",epiPerLb()+" · total "+fmtBRL(D.tot),{cols:[["Item",""],["Qtd. itens","c"],["Entregas","c"],["Valor (R$)","c"]],rows:rows,foot:["Total geral","","",D.tot]});
+}
+
 </script>
 </body>
 </html>
